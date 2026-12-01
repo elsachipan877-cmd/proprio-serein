@@ -792,7 +792,7 @@ a.tile em{background:#1d3aa6;color:#fff}
 <section id="confidentialite">
 <h1>Politique de confidentialité</h1>
 <h2>En bref</h2>
-<p>Proprio Serein n'a ni compte utilisateur, ni base de données. Les informations que vous saisissez ne sont pas envoyées sur nos serveurs : tout est calculé dans votre navigateur.</p>
+<p>Proprio Serein n'a pas de compte utilisateur. Les informations que vous saisissez ne sont jamais envoyées sur nos serveurs : tout est calculé dans votre navigateur.</p>
 <h2>Ce qui est conservé, et où</h2>
 <p>Pour vous éviter de tout retaper, vos saisies (noms, adresses, montants, signature dessinée) sont enregistrées dans la mémoire de votre navigateur, sur votre appareil uniquement (stockage local). Elles ne nous sont jamais transmises. Vous pouvez les effacer à tout moment avec le bouton ci-dessous, ou en vidant les données du site dans les réglages de votre navigateur.</p>
 <p><button type="button" class="btn" id="wipeBtn">Effacer toutes mes données de cet appareil</button> <span class="msg" id="wipeMsg" style="display:inline"></span></p>
@@ -801,7 +801,9 @@ a.tile em{background:#1d3aa6;color:#fff}
 <h2>Hébergement et données techniques</h2>
 <p>Comme tout hébergeur, Netlify enregistre des données techniques de connexion (adresse IP, date, page demandée) pour faire fonctionner et sécuriser le service. Ces données sont traitées par Netlify, situé aux États-Unis, selon sa propre politique de confidentialité. Les polices de caractères (Bunny Fonts) et le module de création des PDF (cdnjs, de Cloudflare) sont chargés depuis ces services, qui reçoivent eux aussi l’adresse IP de votre appareil pour vous les transmettre.</p>
 <h2>Cookies</h2>
-<p>Le site n'utilise aucun cookie publicitaire ni outil de mesure d'audience. Le stockage local décrit ci-dessus sert uniquement au fonctionnement des outils que vous utilisez.</p>
+<p>Le site n'utilise aucun cookie. Le stockage local décrit ci-dessus sert uniquement au fonctionnement des outils que vous utilisez.</p>
+<h2>Statistiques de fréquentation</h2>
+<p>Pour savoir quels outils sont utiles, le site compte, de façon anonyme, le nombre de pages vues et de PDF créés par outil et par jour. Rien d'autre n'est enregistré : ni ce que vous saisissez, ni votre adresse IP, ni aucun identifiant. Ce comptage n'utilise ni cookie ni autre traceur sur votre appareil.</p>
 <h2>Vos droits</h2>
 <p>Vos données restant sur votre appareil, vous en gardez le contrôle total. Vous pouvez aussi saisir la Commission nationale de l'informatique et des libertés (cnil.fr) pour toute réclamation.</p>
 </section>
@@ -811,7 +813,7 @@ a.tile em{background:#1d3aa6;color:#fff}
 
 <footer class="band"><div class="wrap">
 <p>La quittance est gratuite : le bailleur doit la transmettre sans frais au locataire qui la demande (article 21 de la loi n° 89-462 du 6 juillet 1989). En cas de paiement partiel, il délivre un reçu.</p>
-<p>Aucune donnée n'est envoyée sur un serveur : tout est calculé et mémorisé dans votre navigateur.</p>
+<p>Vos saisies ne sont jamais envoyées sur un serveur : tout est calculé et mémorisé dans votre navigateur.</p>
 <p class="flinks"><a href="#mentions">Mentions légales</a> · <a href="#confidentialite">Confidentialité</a></p>
 </div></footer>
 
@@ -1586,7 +1588,10 @@ var Q = (function(){
   });
 
   // ---- Outil générique : enregistrer un PDF ----
+  // Compteur anonyme : aucune donnée saisie, aucun cookie, aucune adresse IP conservée. Seulement « telle page vue » et « tel PDF créé ».
+  function track(t,id){try{if(!/(^|\.)proprioserein\.fr$|\.netlify\.app$/.test(location.hostname))return;var u='/.netlify/functions/compte?t='+t+'&p='+encodeURIComponent(String(id||'accueil').slice(0,30));if(navigator.sendBeacon)navigator.sendBeacon(u);else fetch(u,{method:'POST',keepalive:true})}catch(e){}}
   function savePdf(doc,fn,msgId){
+    track('pdf',(location.hash||'').slice(1));
     if(dl){dl.save({filename:fn,data:doc.output('blob')}).then(function(){$(msgId).textContent='PDF enregistré : '+fn}).catch(function(e){$(msgId).textContent=e&&e.code==='declined'?'Téléchargement annulé.':'Le téléchargement n\u2019est pas disponible ici.'})}
     else{try{var u=URL.createObjectURL(doc.output('blob')),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();$(msgId).textContent='PDF prêt : '+fn}catch(e){$(msgId).textContent='Le téléchargement n\u2019est pas disponible ici.'}}
   }
@@ -1847,7 +1852,7 @@ var Q = (function(){
   function route(){
     var h=(location.hash||'').slice(1),tool=h==='quittance'||h==='recu-partiel',rev=h==='revision',rel=h==='relance',att=h==='attestation',dep=h==='depot',chg=h==='charges',edl=h==='edl',bail=h==='bail',lo=h==='louable',leg=h==='mentions'||h==='confidentialite';
     $('v-accueil').hidden=tool||rev||rel||att||dep||chg||edl||bail||lo||leg;$('v-louable').hidden=!lo;$('v-legal').hidden=!leg;$('v-bail').hidden=!bail;$('v-charges').hidden=!chg;$('v-edl').hidden=!edl;$('v-outil').hidden=!tool;$('v-revision').hidden=!rev;$('v-relance').hidden=!rel;$('v-attestation').hidden=!att;$('v-depot').hidden=!dep;
-    syncFields();
+    syncFields();track('page',h||'accueil');
     if(tool){
       S.partiel=h==='recu-partiel';save();render();
       setTimeout(sizeSig,0);window.scrollTo(0,0);
