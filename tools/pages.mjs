@@ -15,11 +15,13 @@ const PAGES = [
   ['logement-louable-dpe-diagnostics', 'louable', 'Mon logement est-il louable ? DPE, décence, diagnostics', 'DPE, logement décent, diagnostics obligatoires, permis de louer : vérifiez en 2 minutes si votre logement peut être loué.']
 ];
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-const src = fs.readFileSync('index.html', 'utf8');
+let src = fs.readFileSync('index.html', 'utf8');
+// Lien vers les guides dans le pied de page (une seule fois)
+if (!src.includes('href="/guides/"')) src = src.replace('<p class="flinks">', '<p class="flinks"><a href="/guides/">Guides du propriétaire</a> · ');
 const desc = /<meta name="description" content="[^"]*">/, title = /<title>[^<]*<\/title>/;
 if (!desc.test(src) || !title.test(src)) throw new Error('index.html : titre ou description introuvable');
 // Page d'accueil : adresse officielle
-if (!src.includes('rel="canonical"')) fs.writeFileSync('index.html', src.replace(title, m => m + `\n<link rel="canonical" href="${SITE}/">`));
+fs.writeFileSync('index.html', src.includes('rel="canonical"') ? src : src.replace(title, m => m + `\n<link rel="canonical" href="${SITE}/">`));
 for (const [slug, hash, t, d] of PAGES) {
   const html = src
     .replace(title, `<title>${esc(t)} – Proprio Serein</title>\n<link rel="canonical" href="${SITE}/${slug}/">\n<script>if(!location.hash)history.replaceState(null,'','#${hash}')</script>`)
@@ -28,7 +30,8 @@ for (const [slug, hash, t, d] of PAGES) {
   fs.writeFileSync(`${slug}/index.html`, html);
 }
 const today = new Date().toISOString().slice(0, 10);
+const GUIDES = fs.existsSync('guides') ? [`${SITE}/guides/`, ...fs.readdirSync('guides', { withFileTypes: true }).filter(d => d.isDirectory() && fs.existsSync(`guides/${d.name}/index.html`)).map(d => `${SITE}/guides/${d.name}/`)] : [];
 fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  [`${SITE}/`, ...PAGES.map(p => `${SITE}/${p[0]}/`)].map(u => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n</urlset>\n');
+  [`${SITE}/`, ...PAGES.map(p => `${SITE}/${p[0]}/`), ...GUIDES].map(u => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 fs.writeFileSync('robots.txt', `User-agent: *\nAllow: /\nDisallow: /.netlify/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log('pages.mjs :', PAGES.length, 'pages + sitemap.xml');

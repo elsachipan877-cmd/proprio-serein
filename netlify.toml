@@ -1,6 +1,6 @@
 [build]
   publish = "."
-  command = "node tools/pages.mjs"
+  command = "node tools/guides.mjs && node tools/pages.mjs"
 
 [functions]
   directory = "netlify/functions"
