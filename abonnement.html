@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proprio Serein+ – Vos quittances partent toutes seules</title>
+<meta name="description" content="Pour 3 € par mois : la quittance envoyée chaque mois à votre locataire, la révision du loyer calculée, les rappels qui comptent. Sans engagement.">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=fraunces:600|public-sans:400,600,700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#fff;--soft:#c9d3ff;--line:rgba(255,255,255,.22);--red:#e0313b}
+*{box-sizing:border-box}body{margin:0;background:#1d3aa6;color:var(--ink);font:17px/1.55 "Public Sans",system-ui,sans-serif}
+a{color:#fff}.wrap{max-width:1040px;margin:auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}nav b{font:600 20px Fraunces,Georgia,serif}
+h1{font:600 clamp(34px,5.2vw,56px)/1.08 Fraunces,Georgia,serif;margin:28px 0 14px;max-width:780px}
+.lead{color:var(--soft);font-size:19px;max-width:640px;margin:0 0 26px}
+.price{display:inline-flex;align-items:baseline;gap:8px;background:#fff;color:#11182e;border-radius:14px;padding:12px 18px;margin-bottom:34px}
+.price b{font:600 40px Fraunces,Georgia,serif}.price span{color:#555c75}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:0 0 40px;padding:0;list-style:none}
+.feats li{background:rgba(0,0,0,.16);border-radius:16px;padding:18px}.feats b{display:block;font-size:18px;margin-bottom:4px}.feats span{color:var(--soft);font-size:15px}
+.cmp{width:100%;border-collapse:collapse;background:#fff;color:#11182e;border-radius:16px;overflow:hidden;margin-bottom:44px;font-size:15px}
+.cmp th,.cmp td{padding:11px 14px;text-align:left;border-bottom:1px solid #e3e6f0}.cmp tr:last-child td{border:0}.cmp .me{background:#eef1fb;font-weight:700}
+form{background:#fff;color:#11182e;border-radius:18px;padding:24px;max-width:720px;margin-bottom:60px}
+form h2{font:600 26px Fraunces,Georgia,serif;margin:0 0 4px}fieldset{border:0;padding:0;margin:18px 0 0}legend{font-weight:700;margin-bottom:8px}
+label{display:block;margin-bottom:10px;font-size:15px}label>span{display:block;color:#555c75;margin-bottom:4px}
+input,textarea,select{width:100%;font:inherit;padding:10px 12px;border:1px solid #cdd3e6;border-radius:10px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:600px){.row{grid-template-columns:1fr}}
+.check{display:flex;gap:10px;align-items:flex-start}.check input{width:auto;margin-top:5px}
+.hint{font-size:13.5px;color:#555c75;margin:-4px 0 10px}
+button{font:700 17px "Public Sans",system-ui;background:#e0313b;color:#fff;border:0;border-radius:12px;padding:14px 22px;cursor:pointer;margin-top:12px}
+#msg{margin-top:12px;font-weight:600}.trap{position:absolute;left:-9999px}
+footer{color:var(--soft);font-size:14px;padding:0 0 40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><b>Proprio Serein<span style="color:#ffcf4a">+</span></b><a href="/">Les outils gratuits</a></nav>
+<h1>Vos quittances partent toutes seules. Vous, vous ne pensez plus à rien.</h1>
+<p class="lead">Chaque mois, on vous demande en un clic si le loyer est arrivé. Si oui, la quittance part chez votre locataire. Si non, on vous aide à relancer. Et on vous prévient pour tout ce qui compte dans l'année.</p>
+<div class="price"><b>3 €</b><span>par logement et par mois · sans engagement</span></div>
+<ul class="feats">
+<li><b>La quittance chaque mois</b><span>Envoyée par email à votre locataire, avec une copie pour vous. Reçu automatique en cas de paiement partiel.</span></li>
+<li><b>Loyer en retard ? On vous guide</b><span>Rappel aimable, puis mise en demeure au bon moment, avec la lettre prête.</span></li>
+<li><b>La révision du loyer calculée</b><span>Un mois avant la date, le nouveau loyer avec le dernier indice officiel et la lettre à envoyer.</span></li>
+<li><b>Les rappels de l'année</b><span>Régularisation des charges, déclaration d'occupation avant le 1er juillet, changements de loi.</span></li>
+</ul>
+<form id="f" novalidate>
+<h2>Activer les envois automatiques</h2>
+<p class="hint">2 minutes. Un email de confirmation vous sera envoyé.</p>
+<fieldset><legend>Vous</legend>
+<div class="row"><label><span>Nom et prénom</span><input name="bNom" required></label><label><span>Email</span><input name="bEmail" type="email" required></label></div>
+<label><span>Adresse</span><textarea name="bAdr" rows="2" required></textarea></label>
+<label><span>Ville (pour « Fait à »)</span><input name="lieu"></label>
+</fieldset>
+<fieldset><legend>Votre locataire et le logement</legend>
+<div class="row"><label><span>Nom du ou des locataires</span><input name="lNom" required></label><label><span>Son email</span><input name="lEmail" type="email" required></label></div>
+<label><span>Adresse du logement</span><textarea name="lAdr" rows="2" required></textarea></label>
+<label class="check"><input type="checkbox" name="accord" required> <span>Mon locataire a donné son accord pour recevoir ses quittances par email. <em style="color:#555c75">(La loi l'exige : article 21 de la loi du 6 juillet 1989.)</em></span></label>
+</fieldset>
+<fieldset><legend>Le loyer</legend>
+<div class="row"><label><span>Loyer hors charges (€)</span><input name="loyer" inputmode="decimal" required></label><label><span>Charges (€)</span><input name="charges" inputmode="decimal"></label></div>
+<div class="row"><label><span>Payé le … de chaque mois</span><input name="jour" inputmode="numeric" value="5" required></label>
+<label><span>Envoi de la quittance</span><select name="mode"><option value="confirm">Après mon clic « loyer reçu » (conseillé)</option><option value="auto">Automatique, sans me demander</option></select></label></div>
+<p class="hint">Une quittance ne se donne que si le loyer est payé en entier. C'est pour cela que nous vous demandons confirmation.</p>
+</fieldset>
+<fieldset><legend>La révision annuelle (facultatif)</legend>
+<label class="check"><input type="checkbox" name="rev"> <span>Mon bail prévoit une révision chaque année</span></label>
+<div class="row"><label><span>Date de révision (jour/mois)</span><input name="dateRev" placeholder="01/02"></label>
+<label><span>Trimestre de l'indice (IRL)</span><select name="tri"><option value="1">1er trimestre</option><option value="2" selected>2e trimestre</option><option value="3">3e trimestre</option><option value="4">4e trimestre</option></select></label></div>
+</fieldset>
+<input class="trap" name="siteweb" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button type="submit">Activer</button>
+<p id="msg" role="status"></p>
+</form>
+<footer>Vos données servent uniquement à envoyer vos documents. Elles ne sont ni revendues, ni utilisées pour de la publicité. Résiliation en un clic depuis chaque email. <a href="/#mentions">Mentions légales</a> · <a href="/#confidentialite">Confidentialité</a></footer>
+</div>
+<script>
+document.getElementById('f').addEventListener('submit',async function(e){
+  e.preventDefault();var f=e.target,v=function(n){return (f.elements[n].value||'').trim()},msg=document.getElementById('msg');
+  var dr=v('dateRev').match(/^(\d{1,2})\/(\d{1,2})$/);
+  var body={siteweb:v('siteweb'),bailleur:{nom:v('bNom'),email:v('bEmail'),adr:v('bAdr'),lieu:v('lieu')},locataire:{nom:v('lNom'),email:v('lEmail'),accordEmail:f.elements.accord.checked},
+    logement:{adr:v('lAdr')},loyer:v('loyer'),charges:v('charges'),jour:+v('jour'),mode:v('mode'),
+    bail:{revision:f.elements.rev.checked,dateRev:dr?String(dr[2]).padStart(2,'0')+'-'+String(dr[1]).padStart(2,'0'):'',tri:v('tri')}};
+  msg.style.color='#11182e';msg.textContent='Envoi…';
+  try{var r=await fetch('/.netlify/functions/abo-inscription',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}),j=await r.json();
+    msg.style.color=r.ok?'#0b6b3a':'#a3121b';msg.textContent=r.ok?j.message:j.erreur;if(r.ok)f.querySelector('button').disabled=true}
+  catch(err){msg.style.color='#a3121b';msg.textContent='Connexion impossible. Réessayez.'}
+});
+</script>
+</body>
+</html>
