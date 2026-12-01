@@ -5,7 +5,7 @@
 <meta name="description" content="Quittance de loyer, révision du loyer, relance, bail, état des lieux, dépôt de garantie : les documents du propriétaire bailleur, gratuits, simples et conformes à la loi.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proprio Serein – La paperasse de votre location</title>
-<style>@font-face{font-family:Fraunces;font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/fraunces-latin-600-normal.woff2) format('woff2')}@font-face{font-family:"Public Sans";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/public-sans-latin-400-normal.woff2) format('woff2')}@font-face{font-family:"Public Sans";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/public-sans-latin-500-normal.woff2) format('woff2')}@font-face{font-family:"Public Sans";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/public-sans-latin-600-normal.woff2) format('woff2')}@font-face{font-family:"Public Sans";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/public-sans-latin-700-normal.woff2) format('woff2')}</style>
+<link rel="preconnect" href="https://fonts.bunny.net"><link href="https://fonts.bunny.net/css?family=fraunces:600|public-sans:400,500,600,700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calme, net, rassurant : un outil administratif qui ne fait pas peur.
    IDEA: le carnet de quittances à souche, avec le tampon « PAYÉ ».
@@ -734,7 +734,7 @@ a.tile em{background:#1d3aa6;color:#fff}
 <h2>Documents PDF et emails</h2>
 <p>Les PDF sont fabriqués directement dans votre navigateur. Le bouton « Ouvrir dans ma messagerie » prépare un message dans votre propre logiciel de messagerie : c'est vous qui l'envoyez, Proprio Serein ne voit pas son contenu.</p>
 <h2>Hébergement et données techniques</h2>
-<p>Comme tout hébergeur, Netlify enregistre des données techniques de connexion (adresse IP, date, page demandée) pour faire fonctionner et sécuriser le service. Ces données sont traitées par Netlify, situé aux États-Unis, selon sa propre politique de confidentialité.</p>
+<p>Comme tout hébergeur, Netlify enregistre des données techniques de connexion (adresse IP, date, page demandée) pour faire fonctionner et sécuriser le service. Ces données sont traitées par Netlify, situé aux États-Unis, selon sa propre politique de confidentialité. Les polices de caractères (Bunny Fonts) et le module de création des PDF (cdnjs, de Cloudflare) sont chargés depuis ces services, qui reçoivent eux aussi l’adresse IP de votre appareil pour vous les transmettre.</p>
 <h2>Cookies</h2>
 <p>Le site n'utilise aucun cookie publicitaire ni outil de mesure d'audience. Le stockage local décrit ci-dessus sert uniquement au fonctionnement des outils que vous utilisez.</p>
 <h2>Vos droits</h2>
@@ -750,7 +750,7 @@ a.tile em{background:#1d3aa6;color:#fff}
 <p class="flinks"><a href="#mentions">Mentions légales</a> · <a href="#confidentialite">Confidentialité</a></p>
 </div></footer>
 
-<script src="/js/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="/irl.js"></script>
 <script>document.addEventListener("DOMContentLoaded",function(){var e=document.getElementById("irlMaj");if(e&&window.IRL_DATA)e.textContent="Indices Insee à jour : "+window.IRL_DATA.maj})</script>
 <script id="core">
