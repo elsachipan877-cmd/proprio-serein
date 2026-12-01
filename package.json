@@ -1,0 +1,10 @@
+{
+  "name": "proprio-serein",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node test/simulation.mjs" },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12",
+    "jspdf": "2.5.1"
+  }
+}
