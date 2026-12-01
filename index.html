@@ -111,7 +111,14 @@ a.tile em{background:#1d3aa6;color:#fff}
 .letter .calc div:last-child{font-weight:700}
 .letter .sn{margin-left:50%}
 .paper.dim{opacity:.35}
-#v-revision .side,#v-relance .side,#v-depot .side,#v-charges .side,#v-edl .side,#v-bail .side{position:static}
+#v-revision .side,#v-relance .side,#v-depot .side,#v-charges .side,#v-edl .side,#v-bail .side,#v-louable .side{position:static}
+.lo-h{font:600 17px/1.25 Fraunces,Georgia,serif;margin:18px 0 8px}.lo-h:first-child{margin-top:0}
+.lo-l{list-style:none;margin:0;padding:0}.lo-l li{border-left:4px solid #1d3aa6;background:#f3f5fc;border-radius:6px;padding:8px 10px;margin:0 0 6px}
+.lo-l li b{display:block}.lo-l li span{display:block;color:#555c75;font-size:12.5px;margin-top:2px}
+.lo-l.red li{border-color:#e0313b;background:#fdeaea}.lo-l.amb li{border-color:#d29b00;background:#fff6dc}
+.lo-t{width:100%;border-collapse:collapse;font-size:12.5px}.lo-t th,.lo-t td{text-align:left;vertical-align:top;padding:6px;border-bottom:1px solid #e3e6f0}.lo-t th{font-size:12px;color:#555c75}
+.lo-l.doc li{border-color:#8fa3ef;background:#fff;border:1px solid #e3e6f0;border-left-width:4px}.lo-l em{font-style:normal;font-weight:600;color:#1d3aa6}
+.lo-src{font-size:12px;color:#555c75;margin-top:14px}.lo-src a{color:#1d3aa6}
 .legal{max-width:760px}.legal h1{font:600 clamp(30px,4vw,42px)/1.1 Fraunces,Georgia,serif;margin:0 0 12px}.legal h2{font-size:19px;margin:26px 0 6px}.legal p{color:var(--soft);margin:0 0 10px}
 .legal section+section{margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
 .flinks a{color:#fff}
@@ -231,7 +238,7 @@ a.tile em{background:#1d3aa6;color:#fff}
 <label><span>Le</span><input id="dateDoc" type="date"></label>
 </div>
 <div class="sig" id="sigBox"><canvas id="sig" aria-label="Zone de signature"></canvas><em id="sigHint">Signez ici avec le doigt ou la souris</em></div>
-<p class="hint" style="margin-top:8px">Facultatif, mais la CAF peut refuser une quittance non signée.</p>
+<p class="hint" style="margin-top:8px">Facultatif, mais une quittance signée a plus de poids si on vous la demande.</p>
 <div class="tools"><button type="button" class="btn" id="sigClear">Effacer la signature</button></div>
 </fieldset>
 </form>
@@ -367,7 +374,7 @@ a.tile em{background:#1d3aa6;color:#fff}
 <ol class="road">
 <li><div class="ph">D'abord</div><div><h3>Rappel aimable</h3><p>Lettre simple, email ou appel, dès le premier retard. Souvent, c'est un oubli.</p></div></li>
 <li><div class="ph">Ensuite</div><div><h3>Mise en demeure</h3><p>En recommandé avec accusé de réception, avec un délai pour payer (souvent 8 jours). C'est la preuve que vous avez réclamé.</p></div></li>
-<li><div class="ph">Si ça ne suffit pas</div><div><h3>Commandement de payer</h3><p>Délivré par un commissaire de justice (ex-huissier), si le bail contient une clause résolutoire. Le locataire a alors six semaines pour payer (deux mois pour certains baux anciens). Le garant doit en être informé dans les 15 jours.</p></div></li>
+<li><div class="ph">Si ça ne suffit pas</div><div><h3>Commandement de payer</h3><p>Délivré par un commissaire de justice (ex-huissier), si le bail contient une clause résolutoire. Le locataire a alors six semaines pour payer (deux mois si le bail a été signé avant le 29 juillet 2023, n’a jamais été reconduit depuis et prévoit ce délai). Le garant doit en être informé dans les 15 jours.</p></div></li>
 <li><div class="ph">En dernier recours</div><div><h3>Le juge</h3><p>Il peut accorder des délais au locataire ou constater la fin du bail. Aucune expulsion n'est possible pendant la trêve hivernale, du 1er novembre au 31 mars.</p></div></li>
 </ol>
 <p class="hint">Vous avez une assurance loyers impayés ? Prévenez-la dès le premier impayé : elle impose souvent ses propres délais.</p>
@@ -709,6 +716,64 @@ a.tile em{background:#1d3aa6;color:#fff}
 </div></div>
 </main>
 
+<main id="v-louable" hidden>
+<div class="band"><div class="wrap">
+<header>
+<h1>Mon logement est-il louable ?</h1>
+<p>Répondez à quelques questions : vous saurez si vous pouvez louer, ce qu'il reste à faire et quels diagnostics joindre au bail.</p>
+</header>
+<div class="grid">
+<form id="flo">
+<fieldset><legend>Le logement</legend>
+<div class="row">
+<label><span>Où est-il ?</span><select id="loZone"><option value="metro">France métropolitaine</option><option value="dom">Guadeloupe, Martinique, Guyane, Réunion, Mayotte</option></select></label>
+<label><span>Type de location</span><select id="loType"><option value="vide">Location vide</option><option value="meuble">Location meublée</option></select></label>
+</div>
+<div class="row">
+<label><span>C'est…</span><select id="loBien"><option value="appart">Un appartement</option><option value="maison">Une maison</option></select></label>
+<label><span>Permis de construire de l'immeuble</span><select id="loPermis"><option value="nsp">Je ne sais pas</option><option value="av49">Avant 1949</option><option value="49_97">De 1949 à juin 1997</option><option value="ap97">Juillet 1997 ou après</option></select></label>
+</div>
+<label class="check"><input type="checkbox" id="loCopro"> <span>Le logement est dans une copropriété</span></label>
+<label><span>Date prévue de signature du bail</span><input id="loDate" type="date"></label>
+</fieldset>
+<fieldset><legend>Le DPE (diagnostic énergie)</legend>
+<div class="row">
+<label><span>Date du DPE</span><input id="loDpeDate" type="date"></label>
+<label><span>Classe</span><select id="loClasse"><option value="">Je ne sais pas / pas de DPE</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></label>
+</div>
+<label class="check"><input type="checkbox" id="loElecChauf"> <span>Le logement est chauffé à l'électricité</span></label>
+</fieldset>
+<fieldset><legend>Électricité et gaz</legend>
+<div class="row">
+<label><span>Installation électrique</span><select id="loElec"><option value="nsp">Je ne sais pas</option><option value="moins15">Moins de 15 ans</option><option value="plus15">Plus de 15 ans</option></select></label>
+<label><span>Installation de gaz</span><select id="loGaz"><option value="non">Pas de gaz</option><option value="moins15">Moins de 15 ans</option><option value="plus15">Plus de 15 ans</option><option value="nsp">Je ne sais pas</option></select></label>
+</div>
+</fieldset>
+<fieldset><legend>La pièce principale</legend>
+<div class="row">
+<label><span>Surface (m²)</span><input id="loSurf" inputmode="decimal" placeholder="Ex. 12"></label>
+<label><span>Hauteur sous plafond (m)</span><input id="loHaut" inputmode="decimal" placeholder="Ex. 2,50"></label>
+</div>
+</fieldset>
+<fieldset><legend>Le logement a…</legend>
+<div id="loEqList"></div>
+<label class="check"><input type="checkbox" id="loEq-detect"> <span>Un détecteur de fumée qui fonctionne</span></label>
+</fieldset>
+<fieldset><legend>La commune</legend>
+<label><span>La mairie impose-t-elle un « permis de louer » ?</span><select id="loPermisLouer"><option value="nsp">Je ne sais pas</option><option value="non">Non</option><option value="oui">Oui</option></select></label>
+<label><span>Adresse du logement (pour la check-list)</span><textarea data-k="lAdr" rows="2"></textarea></label>
+</fieldset>
+</form>
+<aside class="side">
+<div class="result" id="loRes" aria-live="polite"></div>
+<div class="paper letter" id="loPaper"></div>
+<div class="dl"><button type="button" class="btn main" id="loDl">Télécharger ma check-list (PDF)</button></div>
+<p class="msg" id="loMsg"></p>
+</aside>
+</div>
+</div></div>
+</main>
+
 <main id="v-legal" hidden>
 <div class="band"><div class="wrap legal">
 <section id="mentions">
@@ -716,7 +781,7 @@ a.tile em{background:#1d3aa6;color:#fff}
 <h2>Éditeur du site</h2>
 <p>Proprio Serein est édité à titre non professionnel par une personne physique qui, conformément à l'article 1-1 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique, a choisi de préserver son anonymat et a communiqué ses éléments d'identification à l'hébergeur du site.</p>
 <h2>Hébergeur</h2>
-<p>Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis. Contact : privacy@netlify.com.</p>
+<p>Netlify, Inc., 101 2nd Street, Suite 575, San Francisco, CA 94105, États-Unis. Téléphone : +1 415 691 1573. Contact : privacy@netlify.com.</p>
 <h2>Nature du service</h2>
 <p>Proprio Serein met gratuitement à disposition des outils qui aident les propriétaires bailleurs à préparer leurs documents de location (quittances, lettres, calculs, bail, état des lieux). Ces outils s'appuient sur les textes en vigueur à la date de leur mise à jour, notamment la loi n° 89-462 du 6 juillet 1989 et ses décrets d'application.</p>
 <h2>Responsabilité</h2>
@@ -860,7 +925,7 @@ var Q = (function(){
   function revision(R){
     var t=+R.tri||3,z=R.zone||'m',loyer=num(R.loyer),rd=pDate(R.date),ld=pDate(R.dateL)||new Date();
     if(!R.clause) return {stop:'clause',titre:'Pas de révision possible',txt:'Sans clause de révision dans le bail, le loyer ne peut pas être augmenté en cours de bail. Il pourra être revu au renouvellement, selon des règles plus strictes.'};
-    if(R.dpe==='F'||R.dpe==='G') return {stop:'dpe',titre:'Hausse interdite pour ce logement',txt:'Les loyers des logements classés F ou G au DPE sont gelés : ils ne peuvent pas être augmentés, même par la révision annuelle. Des travaux qui font changer la classe énergie lèvent ce blocage.'};
+    if(R.dpe==='F'||R.dpe==='G') return {stop:'dpe',titre:'Hausse interdite pour ce logement',txt:'Les loyers des logements classés F ou G au DPE sont gelés (depuis le 24 août 2022 en métropole, le 1er juillet 2024 outre-mer) : ils ne peuvent pas être augmentés, même par la révision annuelle. Des travaux qui font changer la classe énergie lèvent ce blocage.'};
     if(!loyer||!rd) return {stop:'vide',titre:'Il manque une information',txt:'Indiquez le loyer actuel hors charges et la date de révision.'};
     var y=rd.getFullYear();while(pub(y,t)>rd)y--;
     var vn=irl(z,y,t),vo=irl(z,y-1,t);
@@ -1073,7 +1138,7 @@ var Q = (function(){
     return B;
   }
   // ---- Bail ----
-  var MOBILIER=['Literie avec couette ou couverture','Volets ou rideaux occultants dans les chambres','Plaques de cuisson','Four ou four à micro-ondes','Réfrigérateur avec compartiment congélation (-6 °C au plus)','Vaisselle pour prendre les repas','Ustensiles de cuisine','Table et sièges','Étagères de rangement','Luminaires','Matériel d\u2019entretien ménager'];
+  var MOBILIER=['Literie avec couette ou couverture','Volets ou rideaux occultants dans les chambres','Plaques de cuisson','Four ou four à micro-ondes','Réfrigérateur et congélateur, ou réfrigérateur avec compartiment à -6 °C ou moins','Vaisselle pour prendre les repas','Ustensiles de cuisine','Table et sièges','Étagères de rangement','Luminaires','Matériel d\u2019entretien ménager'];
   function irlRef(dateIso,z){
     var d=pDate(dateIso)||new Date(),best=null;
     for(var y=Y0;y<=d.getFullYear();y++)for(var t=1;t<=4;t++){if(pub(y,t)<=d&&irl(z||'m',y,t)!==undefined)best={y:y,t:t,v:irl(z||'m',y,t)}}
@@ -1205,7 +1270,88 @@ var Q = (function(){
     d.text(L.nom,118,y+28);
     return d;
   }
-  return {model:model,pdf:pdf,MOIS:MOIS,eur:eur,enLettres:enLettres,revision:revision,lettreRevision:lettreRevision,relance:relance,lettreRelance:lettreRelance,depot:depot,lettreDepot:lettreDepot,charges:charges,lettreCharges:lettreCharges,pdfDoc:pdfDoc,edlDoc:edlDoc,ETATS:ETATS,bailDoc:bailDoc,bailCheck:bailCheck,bailAnnexes:bailAnnexes,MOBILIER:MOBILIER,irlRef:irlRef,triLib:triLib,attestation:attestation,pdfAttest:pdfAttest,pdfLettre:pdfLettre,irl:irl,dLong:dLong};
+  // ---- Mon logement est-il louable ? ----
+  // Sources : loi 89-462 art. 3-3 et 6 ; décret 2002-120 (décence) ; décret 2023-796 (décence énergétique) ;
+  // CCH L.126-26 s. et R.126-15 s. (DPE) ; CSP R.1334-29-4 (amiante) ; service-public F33463, F2042, F35978.
+  function louable(L,today){
+    var d=L.date||today,dom=L.zone==='dom',R={bloq:[],faire:[],info:[],docs:[],apres:[]};
+    function add(a,t,s){a.push({t:t,s:s||''})}
+    var c=L.classe||'',dpeOk=false,dd=L.dpeDate||'';
+    // 1. Performance énergétique
+    if(!dom){
+      if(!dd)add(R.faire,'Faire réaliser un DPE','Obligatoire pour louer, à joindre au bail. Valable 10 ans. Comptez un diagnostiqueur certifié.');
+      else if(dd<'2021-07-01')add(R.faire,'Refaire le DPE','Votre DPE date d’avant le 1er juillet 2021 : il n’est plus valable depuis le 1er janvier 2025 au plus tard.');
+      else{var fin=(parseInt(dd.slice(0,4),10)+10)+dd.slice(4);
+        if(fin<=d)add(R.faire,'Refaire le DPE','Votre DPE a plus de 10 ans à la date du bail.');else dpeOk=true}
+      if(c){
+        var seuil=d>='2034-01-01'?'E':d>='2028-01-01'?'F':d>='2025-01-01'?'G':'';
+        if(seuil&&c>=seuil)add(R.bloq,'Classe '+c+' : logement non décent','Depuis le '+(seuil==='G'?'1er janvier 2025':seuil==='F'?'1er janvier 2028':'1er janvier 2034')+', un logement classé '+(seuil==='G'?'G':seuil==='F'?'F ou G':'E, F ou G')+' ne peut plus être loué : nouveau bail, renouvellement ou reconduction. Des travaux sont nécessaires.');
+        else if(c==='F')add(R.info,'Classe F : interdite à partir du 1er janvier 2028','Pour tout bail signé, renouvelé ou reconduit à partir de cette date. Prévoyez les travaux.');
+        else if(c==='E')add(R.info,'Classe E : interdite à partir du 1er janvier 2034','Vous avez le temps, mais pensez-y lors de vos prochains travaux.');
+        if(c==='F'||c==='G')add(R.info,'Loyer gelé (classe F ou G)','Le loyer ne peut pas dépasser celui de l’ancien locataire, ni être révisé chaque année.');
+      }else if(dd)add(R.faire,'Indiquer la classe du DPE','Elle figure en grand sur la première page du diagnostic.');
+      if(L.elecChauf&&(c>='E'))add(R.info,'Chauffage électrique : votre étiquette peut s’améliorer gratuitement','Le calcul du DPE favorise l’électricité depuis le 1er janvier 2026, et encore plus au 1er janvier 2027. Si votre DPE date d’avant, téléchargez une attestation de nouvelle étiquette sur observatoire-dpe-audit.ademe.fr (numéro du DPE à saisir).');
+    }else{
+      add(R.info,'Outre-mer : un calendrier énergie différent','En Guadeloupe, Martinique, Guyane, à La Réunion et à Mayotte, un logement classé G ne sera plus décent à partir du 1er janvier 2028, puis F à partir du 1er janvier 2031. Le DPE n’y est pas encore généralisé : l’ADIL de votre département vous dira ce qui s’applique à vous.');
+      if(c){if((c==='G'&&d>='2028-01-01')||(c>='F'&&d>='2031-01-01'))add(R.bloq,'Classe '+c+' : logement non décent','Ce logement ne peut plus être loué à cette date sans travaux.');
+        if(c==='F'||c==='G')add(R.info,'Loyer gelé (classe F ou G)','Depuis le 1er juillet 2024 outre-mer, le loyer ne peut pas dépasser celui de l’ancien locataire, ni être révisé.')}
+    }
+    // 2. Surface
+    var s=parseFloat(String(L.surf||'').replace(',','.')),h=parseFloat(String(L.haut||'').replace(',','.'));
+    if(s&&h){if(!((s>=9&&h>=2.2)||s*h>=20))add(R.bloq,'Pièce principale trop petite','Il faut au moins 9 m² avec 2,20 m sous plafond, ou un volume de 20 m³. Ici : '+String(Math.round(s*h*10)/10).replace('.',',')+' m³.')}
+    else add(R.faire,'Mesurer la pièce principale','Au moins 9 m² et 2,20 m de hauteur, ou 20 m³.');
+    // 3. Équipements (décret 2002-120)
+    var EQ=louableEq(dom),eq=L.eq||{};
+    EQ.forEach(function(q){if(!eq[q[0]])add(R.bloq,q[2],q[3])});
+    // 4. Sécurité
+    if(!eq.detect)add(R.faire,'Installer un détecteur de fumée','Obligatoire, à la charge du propriétaire. Le locataire l’entretient (en meublé, c’est vous).');
+    // 5. Permis de louer
+    if(L.permisLouer==='oui')add(R.faire,'Faire la démarche « permis de louer » en mairie','Selon la commune : déclaration dans les 15 jours après la signature (Cerfa 15651) ou autorisation avant de louer (Cerfa 15652). Amende jusqu’à 5 000 €, ou 15 000 € si vous louez malgré un refus.');
+    else if(L.permisLouer!=='non')add(R.faire,'Demander à la mairie s’il y a un « permis de louer »','Certaines communes l’imposent dans certaines rues. Il n’existe pas de liste nationale : un coup de fil suffit.');
+    // 6. Dossier de diagnostics
+    var p=L.permis||'nsp';
+    if(!dom)R.docs.push(['Diagnostic de performance énergétique (DPE)','10 ans','Toujours']);
+    if(p==='av49'||p==='nsp')R.docs.push(['Constat de risque d’exposition au plomb (CREP)','6 ans, ou illimité si pas de plomb',p==='nsp'?'Si le permis de construire date d’avant le 1er janvier 1949':'Permis avant 1949']);
+    if(L.elec!=='moins15')R.docs.push(['État de l’installation électrique','6 ans',L.elec==='plus15'?'Installation de plus de 15 ans':'Si l’installation a plus de 15 ans']);
+    if(L.gaz==='plus15'||L.gaz==='nsp')R.docs.push(['État de l’installation de gaz','6 ans',L.gaz==='plus15'?'Installation de plus de 15 ans':'Si l’installation a plus de 15 ans']);
+    R.docs.push(['État des risques (ERP)','Moins de 6 mois','Si la commune est exposée à un risque : vérifiez sur georisques.gouv.fr. Vous pouvez le remplir vous-même.']);
+    R.docs.push(['Diagnostic bruit (aérodrome)','—','Si le logement est dans une zone d’exposition au bruit d’un aéroport. Vous pouvez le remplir vous-même.']);
+    if(L.copro)R.docs.push(['Extraits du règlement de copropriété','—','Destination de l’immeuble, usage des parties communes, répartition des charges']);
+    if(L.type==='meuble')R.docs.push(['Inventaire et état détaillé du mobilier','—','Avec le mobilier minimum obligatoire (décret 2015-981)']);
+    var amiante=p==='49_97'||p==='av49'||p==='nsp';
+    if(amiante)add(R.info,'Amiante : un dossier à garder sous la main',(p==='nsp'?'Si le permis de construire date d’avant le 1er juillet 1997, ':'Permis d’avant le 1er juillet 1997 : ')+(L.bien==='maison'?'faites faire un repérage amiante et tenez-le à disposition du locataire.':'vous devez avoir le « dossier amiante parties privatives » et le tenir à disposition du locataire. Il ne se joint pas au bail.'));
+    if(L.copro)add(R.info,'Copropriété : assurance obligatoire','Comme propriétaire non occupant, vous devez être assuré au moins en responsabilité civile (loi de 1965, art. 9-1).');
+    // 7. Après la signature
+    R.apres.push(['Déclarer l’occupation sur impots.gouv.fr','Avant le 1er juillet suivant, si l’occupant a changé (service « Gérer mes biens immobiliers »). Amende de 150 € en cas d’oubli.']);
+    R.apres.push(['Vérifier le loyer','Dans les communes où l’encadrement des loyers s’applique (Paris, Lyon, Lille, Bordeaux, Montpellier…), le loyer ne doit pas dépasser le plafond.']);
+    R.verdict=R.bloq.length?'non':R.faire.length?'presque':'oui';
+    return R;
+  }
+  function louableEq(dom){return [
+    ['chauf',dom?'Un chauffage, si le climat le justifie':'Un chauffage qui fonctionne','Pas de chauffage suffisant',dom?'Outre-mer, il n’est exigé que si le climat le justifie.':'Un chauffage adapté au logement est obligatoire.'],
+    ['eau','L’eau potable, avec assez de pression','Pas d’eau potable correcte','Il faut l’eau potable à l’intérieur du logement, avec une pression et un débit suffisants.'],
+    ['cuis',dom?'Un coin cuisine avec évier (eau froide) et place pour cuisiner':'Un coin cuisine avec évier (eau chaude et froide) et place pour cuisiner','Pas de vraie cuisine','Il faut au moins un coin cuisine avec un évier raccordé et de la place pour un appareil de cuisson.'],
+    ['sdb',dom?'Une douche ou une baignoire':'Une douche ou une baignoire, avec eau chaude','Pas de douche ni de baignoire','Obligatoire, dans une pièce qui préserve l’intimité. Exception : un studio peut avoir un WC à l’extérieur, dans le même immeuble.'],
+    ['wc','Un WC séparé de la cuisine et du coin repas','Pas de WC séparé','Le WC ne doit pas être dans la cuisine ou la pièce où l’on mange. Un studio peut avoir un WC extérieur, dans le même immeuble et facile d’accès.'],
+    ['elec','L’électricité dans toutes les pièces, sans danger','Électricité insuffisante ou dangereuse','L’éclairage de toutes les pièces et le branchement des appareils courants sont obligatoires, et l’installation doit être sûre.'],
+    ['sain','Pas d’humidité, d’infiltrations ni de nuisibles','Problème d’humidité, d’infiltration ou de nuisibles','Le logement doit être protégé des infiltrations et des remontées d’eau, et sans rats, punaises de lit ou cafards.'],
+    ['air','Aération et lumière naturelle dans les pièces principales','Aération ou lumière insuffisante','Les pièces principales doivent avoir une fenêtre et une aération suffisante. Un sous-sol ne peut pas être loué comme logement.']
+  ]}
+  function loDoc(L,R,today){
+    var B=[{h1:'Mon logement est-il louable ?'},{sub:'Check-list établie le '+dLong(today)+' avec Proprio Serein. Elle aide à faire le point, elle ne remplace pas un diagnostiqueur ni un conseil juridique.'}];
+    B.push({h2:'Verdict'});
+    B.push({p:R.verdict==='non'?'Pas louable en l’état : '+R.bloq.length+' point(s) bloquant(s).':R.verdict==='presque'?'Louable après '+R.faire.length+' point(s) à régler.':'Louable : tout est en ordre d’après vos réponses.',bold:true});
+    if(L.adr)B.push({p:'Logement : '+L.adr.replace(/\n/g,', ')});
+    function list(t,a){if(!a.length)return;B.push({h2:t});a.forEach(function(x){B.push({h3:x.t});if(x.s)B.push({p:x.s})})}
+    list('À corriger avant de louer',R.bloq);list('À faire',R.faire);list('Bon à savoir',R.info);
+    B.push({h2:'Les diagnostics à joindre au bail'});
+    B.push({table:{head:['Document','Validité','Quand'],w:[.38,.2,.42],rows:R.docs}});
+    B.push({h2:'Après la signature'});
+    R.apres.forEach(function(a){B.push({h3:a[0]});B.push({p:a[1]})});
+    B.push({p:'Sources : loi n° 89-462 du 6 juillet 1989 ; décret n° 2002-120 du 30 janvier 2002 ; décret n° 2023-796 du 18 août 2023 ; service-public.gouv.fr (fiches F2042, F33463).',small:true});
+    return B;
+  }
+  return {louable:louable,louableEq:louableEq,loDoc:loDoc,model:model,pdf:pdf,MOIS:MOIS,eur:eur,enLettres:enLettres,revision:revision,lettreRevision:lettreRevision,relance:relance,lettreRelance:lettreRelance,depot:depot,lettreDepot:lettreDepot,charges:charges,lettreCharges:lettreCharges,pdfDoc:pdfDoc,edlDoc:edlDoc,ETATS:ETATS,bailDoc:bailDoc,bailCheck:bailCheck,bailAnnexes:bailAnnexes,MOBILIER:MOBILIER,irlRef:irlRef,triLib:triLib,attestation:attestation,pdfAttest:pdfAttest,pdfLettre:pdfLettre,irl:irl,dLong:dLong};
 })();
 </script>
 <script>
@@ -1303,7 +1449,7 @@ var Q = (function(){
     {id:'depot',t:'Rendre le dépôt de garantie',d:'Délais, retenues et lettre.',i:'key',on:1},
     {id:'bail',t:'Bail de location',d:'Le contrat, vide ou meublé.',i:'doc',on:1},
     {id:'edl',t:'État des lieux',d:'À l’entrée et à la sortie.',i:'house',on:1},
-    {id:'louable',t:'Mon logement est-il louable ?',d:'Diagnostics, DPE, décence : la check-list.',i:'house'}
+    {id:'louable',t:'Mon logement est-il louable ?',d:'Diagnostics, DPE, décence : la check-list.',i:'house',on:1}
   ];
   var byId={};TOOLS.forEach(function(x){byId[x.id]=x});
   $('tiles').innerHTML=TOOLS.map(function(x){
@@ -1662,14 +1808,45 @@ var Q = (function(){
     savePdf(Q.pdfDoc(window.jspdf.jsPDF,Q.bailDoc(S,B),{foot:'Contrat de location – '+(S.lAdr||'').replace(/\n/g,', '),paraphe:true}),'bail-'+(B.type==='meuble'?'meuble':'vide')+'-'+(B.sign||'')+'.pdf','blMsg');
   });
 
+
+  // ---- Mon logement est-il louable ? ----
+  if(S.loZone===undefined){S.loZone='metro';S.loType='vide';S.loBien='appart';S.loPermis='nsp';S.loCopro=false;S.loDate=iso(now);S.loDpeDate='';S.loClasse='';S.loElecChauf=false;S.loElec='nsp';S.loGaz='non';S.loSurf='';S.loHaut='';S.loEq={};S.loPermisLouer='nsp'}
+  function drawLoEq(){var eq=S.loEq||{};$('loEqList').innerHTML=Q.louableEq(S.loZone==='dom').map(function(q){
+    return '<label class="check"><input type="checkbox" data-eq="'+q[0]+'"'+(eq[q[0]]?' checked':'')+'> <span>'+esc(q[1])+'</span></label>'}).join('')}
+  $('loEqList').addEventListener('change',function(e){var k=e.target.dataset.eq;if(!k)return;S.loEq=S.loEq||{};S.loEq[k]=e.target.checked;save();renderLo()});
+  $('loEq-detect').addEventListener('change',function(){S.loEq=S.loEq||{};S.loEq.detect=this.checked;save();renderLo()});
+  bindSimple(['loZone','loType','loBien','loPermis','loDate','loDpeDate','loClasse','loElec','loGaz','loSurf','loHaut','loPermisLouer'],function(){renderLo()});
+  $('loZone').addEventListener('change',drawLoEq);
+  [['loCopro','loCopro'],['loElecChauf','loElecChauf']].forEach(function(a){$(a[0]).checked=!!S[a[1]];$(a[0]).addEventListener('change',function(){S[a[1]]=$(a[0]).checked;save();renderLo()})});
+  function Lst(){return {zone:S.loZone,type:S.loType,bien:S.loBien,permis:S.loPermis,copro:!!S.loCopro,date:S.loDate,dpeDate:S.loDpeDate,classe:S.loClasse,elecChauf:!!S.loElecChauf,elec:S.loElec,gaz:S.loGaz,surf:S.loSurf,haut:S.loHaut,eq:S.loEq||{},permisLouer:S.loPermisLouer,adr:S.lAdr}}
+  function renderLo(){
+    var L=Lst(),R=Q.louable(L,iso(now));$('loEq-detect').checked=!!(S.loEq||{}).detect;
+    var head=R.verdict==='non'?['Pas louable en l’état',R.bloq.length+' point'+(R.bloq.length>1?'s':'')+' bloquant'+(R.bloq.length>1?'s':''),'#fdeaea','#a3121b']:
+      R.verdict==='presque'?['Louable, après quelques démarches',R.faire.length+' point'+(R.faire.length>1?'s':'')+' à régler','#fff6dc','#6b4e00']:['Louable','Tout est en ordre d’après vos réponses','#e7f7ee','#0b6b3a'];
+    $('loRes').className='result'+(R.verdict==='non'?' stop':'');
+    $('loRes').innerHTML='<small>Verdict</small><div class="big" style="white-space:normal;font-size:clamp(30px,4.4vw,42px)">'+esc(head[0])+'</div><span class="plus" style="background:'+head[2]+';color:'+head[3]+'">'+esc(head[1])+'</span>'+
+      '<p class="det">Cette check-list vous aide à faire le point. Elle ne remplace ni le diagnostiqueur, ni votre ADIL (conseil juridique gratuit).</p>';
+    function sec(t,a,cls){return a.length?'<h3 class="lo-h">'+t+'</h3><ul class="lo-l '+cls+'">'+a.map(function(x){return '<li><b>'+esc(x.t)+'</b>'+(x.s?'<span>'+esc(x.s)+'</span>':'')+'</li>'}).join('')+'</ul>':''}
+    $('loPaper').innerHTML=sec('À corriger avant de louer',R.bloq,'red')+sec('À faire',R.faire,'amb')+sec('Bon à savoir',R.info,'blu')+
+      '<h3 class="lo-h">Les diagnostics à joindre au bail</h3><ul class="lo-l doc">'+
+      R.docs.map(function(r){return '<li><b>'+esc(r[0])+'</b><span>'+esc(r[2])+(r[1]!=='—'?' · <em>Validité : '+esc(r[1])+'</em>':'')+'</span></li>'}).join('')+'</ul>'+
+      '<h3 class="lo-h">Après la signature</h3><ul class="lo-l blu">'+R.apres.map(function(a){return '<li><b>'+esc(a[0])+'</b><span>'+esc(a[1])+'</span></li>'}).join('')+'</ul>'+
+      '<p class="lo-src">Sources : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2042" target="_blank" rel="noopener">logement décent</a> · <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F33463" target="_blank" rel="noopener">diagnostics en location</a> · <a href="https://www.georisques.gouv.fr" target="_blank" rel="noopener">Géorisques</a> · <a href="https://observatoire-dpe-audit.ademe.fr" target="_blank" rel="noopener">Observatoire DPE</a> · <a href="https://www.anil.org/lanil-et-les-adil/votre-adil/" target="_blank" rel="noopener">trouver mon ADIL</a></p>';
+  }
+  $('loDl').addEventListener('click',function(){
+    if(!window.jspdf){$('loMsg').textContent='Le module PDF n’a pas pu se charger. Rechargez la page.';return}
+    var L=Lst(),R=Q.louable(L,iso(now));
+    savePdf(Q.pdfDoc(window.jspdf.jsPDF,Q.loDoc(L,R,iso(now)),{foot:'Check-list location – Proprio Serein'}),'check-list-location-'+iso(now)+'.pdf','loMsg');
+  });
+
   // ---- Pages légales ----
   $('wipeBtn').addEventListener('click',function(){try{localStorage.removeItem(KEY)}catch(e){}$('wipeMsg').textContent='Données effacées. La page va se recharger.';setTimeout(function(){location.hash='accueil';location.reload()},1200)});
 
   // ---- Navigation ----
   function syncFields(){ids.forEach(function(k){$(k).value=S[k]||''});document.querySelectorAll('[data-k]').forEach(function(el){el.value=S[el.dataset.k]||''})}
   function route(){
-    var h=(location.hash||'').slice(1),tool=h==='quittance'||h==='recu-partiel',rev=h==='revision',rel=h==='relance',att=h==='attestation',dep=h==='depot',chg=h==='charges',edl=h==='edl',bail=h==='bail',leg=h==='mentions'||h==='confidentialite';
-    $('v-accueil').hidden=tool||rev||rel||att||dep||chg||edl||bail||leg;$('v-legal').hidden=!leg;$('v-bail').hidden=!bail;$('v-charges').hidden=!chg;$('v-edl').hidden=!edl;$('v-outil').hidden=!tool;$('v-revision').hidden=!rev;$('v-relance').hidden=!rel;$('v-attestation').hidden=!att;$('v-depot').hidden=!dep;
+    var h=(location.hash||'').slice(1),tool=h==='quittance'||h==='recu-partiel',rev=h==='revision',rel=h==='relance',att=h==='attestation',dep=h==='depot',chg=h==='charges',edl=h==='edl',bail=h==='bail',lo=h==='louable',leg=h==='mentions'||h==='confidentialite';
+    $('v-accueil').hidden=tool||rev||rel||att||dep||chg||edl||bail||lo||leg;$('v-louable').hidden=!lo;$('v-legal').hidden=!leg;$('v-bail').hidden=!bail;$('v-charges').hidden=!chg;$('v-edl').hidden=!edl;$('v-outil').hidden=!tool;$('v-revision').hidden=!rev;$('v-relance').hidden=!rel;$('v-attestation').hidden=!att;$('v-depot').hidden=!dep;
     syncFields();
     if(tool){
       S.partiel=h==='recu-partiel';save();render();
@@ -1681,6 +1858,8 @@ var Q = (function(){
       renderAtt();window.scrollTo(0,0);document.title='Attestation de loyer – Proprio Serein';
     }else if(leg){
       $(h).scrollIntoView();document.title=(h==='mentions'?'Mentions légales':'Confidentialité')+' – Proprio Serein';
+    }else if(lo){
+      drawLoEq();renderLo();window.scrollTo(0,0);document.title='Mon logement est-il louable ? – Proprio Serein';
     }else if(bail){
       renderBail();window.scrollTo(0,0);document.title='Bail de location – Proprio Serein';
     }else if(edl){
