@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Quittance de loyer, révision du loyer, relance, bail, état des lieux, dépôt de garantie : les documents du propriétaire bailleur, gratuits, simples et conformes à la loi.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proprio Serein – La paperasse de votre location</title>
+<style>@font-face{font-family:Fraunces;font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/fraunces-latin-600-normal.woff2) format('woff2')}@font-face{font-family:"Public Sans";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/public-sans-latin-400-normal.woff2) format('woff2')}@font-face{font-family:"Public Sans";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/public-sans-latin-500-normal.woff2) format('woff2')}@font-face{font-family:"Public Sans";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/public-sans-latin-600-normal.woff2) format('woff2')}@font-face{font-family:"Public Sans";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/public-sans-latin-700-normal.woff2) format('woff2')}</style>
+<style>
+/* VOICE: calme, net, rassurant : un outil administratif qui ne fait pas peur.
+   IDEA: le carnet de quittances à souche, avec le tampon « PAYÉ ».
+   PICTURE: la quittance elle-même, feuille blanche à droite, qui se remplit en direct.
+   COLOUR and TYPE: bleu encre de stylo plume en fond, papier blanc, rouge tampon ; Fraunces + Public Sans.
+   LAYOUT: formulaire en une colonne à gauche, feuille collante à droite ; empilés sous 900px. */
+:root{color-scheme:light dark;--bg:light-dark(#1d3aa6,#0f1f5c);--bg2:light-dark(#2547c0,#16297a);--ink:#fff;--soft:light-dark(#c9d4ff,#aab8f0);--paper:#fff;--pink:#11182e;--red:#e0313b;--line:light-dark(rgba(255,255,255,.22),rgba(255,255,255,.16))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header h1{font:600 clamp(32px,4.4vw,50px)/1.05 Fraunces,Georgia,serif;margin:0 0 10px;text-wrap:balance}
+header p{margin:0;color:var(--soft);max-width:62ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(20px,3vw,36px)}
+fieldset{border:0;margin:0;padding:0 0 18px}
+legend{font-weight:700;font-size:17px;padding:16px 0 10px;width:100%;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-size:14px;color:var(--soft);margin-bottom:12px}
+label>span{display:block;margin-bottom:4px}
+input,select,textarea{width:100%;font:16px "Public Sans",sans-serif;color:#11182e;background:#fff;border:2px solid transparent;border-radius:10px;padding:10px 12px;min-height:46px}
+textarea{resize:vertical;min-height:70px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #ffd24a;outline-offset:2px}
+.seg{display:flex;gap:6px;background:rgba(0,0,0,.18);padding:4px;border-radius:12px;margin-bottom:12px}
+.seg button{flex:1;background:transparent;color:var(--ink);border:0;border-radius:9px;min-height:42px;font:600 15px "Public Sans",system-ui,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:#11182e}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:10px;border:2px solid #fff;background:transparent;color:#fff;font:600 15px "Public Sans",system-ui,sans-serif;cursor:pointer}
+.btn.main{background:#fff;color:#11182e;font-size:16px;min-height:52px;padding:0 24px}
+.btn:hover{filter:brightness(1.08)}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:rgba(0,0,0,.18);border-radius:12px;padding:12px 16px;margin:4px 0 12px}
+.total b{font:600 26px Fraunces,serif;white-space:nowrap}
+.hint{font-size:13px;color:var(--soft);margin:0 0 12px}
+.sig{background:#fff;border-radius:10px;position:relative;height:130px;touch-action:none}
+.sig canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.sig em{position:absolute;left:12px;bottom:8px;color:#8a90a6;font-size:13px;pointer-events:none}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.side{position:sticky;top:20px}
+.paper{background:var(--paper);color:#11182e;border-radius:4px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55),0 2px 0 rgba(0,0,0,.08);padding:clamp(20px,3.4vw,44px);font-size:14px;line-height:1.5;position:relative;aspect-ratio:210/297;overflow:hidden;container-type:inline-size}
+.paper h2{font:600 clamp(18px,5cqi,26px)/1.1 Fraunces,serif;text-align:center;margin:0 0 4px;letter-spacing:.02em}
+.paper .per{text-align:center;color:#555c75;margin:0 0 22px;font-size:13px}
+.parties{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;font-size:13px}
+.parties small{display:block;color:#7a8098;font-size:11.5px;font-weight:600;letter-spacing:.02em}
+.paper p{margin:0 0 12px;font-size:13px}
+.paper table{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:13px}
+.paper td{padding:7px 0;border-bottom:1px solid #e3e6ef}.paper td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.paper tr.t td{font-weight:700;border-bottom:2px solid #11182e}
+.paper .fait{margin-top:14px}
+.paper .sigimg{height:58px;display:block;margin-top:4px}
+.paper .foot{position:absolute;left:clamp(20px,3.4vw,44px);right:clamp(20px,3.4vw,44px);bottom:clamp(14px,2.4vw,28px);font-size:10.5px;color:#7a8098;margin:0}
+.fin{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.stamp{flex:none;margin-top:12px;border:3px solid var(--red);color:var(--red);font:700 clamp(16px,4.6cqi,24px)/1 "Public Sans",system-ui,sans-serif;padding:6px 12px;border-radius:6px;transform:rotate(-12deg);opacity:.85;letter-spacing:.08em}
+.stamp.partiel{border-style:dashed}
+.sample{font-size:13px;color:var(--soft);margin:12px 0 0;text-align:center}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;justify-content:center}
+.msg{min-height:22px;text-align:center;font-size:14px;color:#ffd24a;margin:8px 0 0}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:13px}
+footer p{max-width:80ch;margin:0 0 8px}
+.top{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.navin{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:600 22px Fraunces,Georgia,serif}
+.navlink{color:#fff;text-decoration:none;font-weight:600;padding:10px 4px}
+.navlink:hover,.brand:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid #ffd24a;outline-offset:3px;border-radius:6px}
+.hero h1{font:600 clamp(34px,5vw,54px)/1.05 Fraunces,Georgia,serif;margin:0 0 14px;max-width:22ch;text-wrap:balance}
+.lead{color:var(--soft);font-size:17px;max-width:60ch;margin:0 0 26px}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:820px}
+.door{display:block;text-decoration:none;background:#fff;color:#11182e;border-radius:16px;padding:22px 24px;box-shadow:0 18px 40px -18px rgba(0,0,0,.5);transition:transform .15s}
+.door.alt{background:transparent;color:#fff;border:2px solid #fff;box-shadow:none}
+.door b{display:block;font:600 24px/1.15 Fraunces,Georgia,serif;margin-bottom:6px}
+.door span{font-size:15px;opacity:.85}
+.door:hover{transform:translateY(-2px)}
+.paperband{background:#fff;color:#11182e}
+.paperband h2,#guide h2{font:600 clamp(26px,3.4vw,38px)/1.1 Fraunces,Georgia,serif;margin:0 0 20px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#11182e;background:#f3f5fc;border:2px solid transparent;border-radius:14px;padding:18px;min-height:150px;position:relative}
+a.tile:hover{border-color:#1d3aa6;background:#fff}
+.tile svg{width:34px;height:34px;flex:none}
+.tile b{font-size:17px;line-height:1.25}
+.tile span{font-size:14px;color:#555c75}
+.tile em{position:absolute;top:14px;right:14px;font-style:normal;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:#e6e9f4;color:#555c75}
+a.tile em{background:#1d3aa6;color:#fff}
+.tile.off{opacity:.72}
+.road{list-style:none;margin:0;padding:0;max-width:900px}
+.road li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+.road .ph{font:600 20px/1.2 Fraunces,Georgia,serif;color:#ffd24a}
+.road h3{margin:0 0 4px;font-size:18px}
+.road p{margin:0 0 8px;color:var(--soft)}
+.road .go{display:flex;flex-wrap:wrap;gap:8px}
+.road .go a,.road .go span{font-size:14px;font-weight:600;padding:7px 12px;border-radius:99px;text-decoration:none}
+.road .go a{background:#fff;color:#11182e}
+.road .go span{border:1px dashed var(--line);color:var(--soft)}
+@media(max-width:600px){.doors{grid-template-columns:minmax(0,1fr)}.road li{grid-template-columns:minmax(0,1fr);gap:4px}}
+.result{background:#fff;color:#11182e;border-radius:16px;padding:20px 22px;margin-bottom:18px;box-shadow:0 18px 40px -20px rgba(0,0,0,.5)}
+.result small{display:block;color:#555c75;font-size:14px}
+.result .big{font:600 clamp(40px,6vw,56px)/1 Fraunces,Georgia,serif;margin:6px 0 8px;white-space:nowrap}
+.result .plus{display:inline-block;background:#e7f7ee;color:#0b6b3a;font-weight:700;border-radius:99px;padding:4px 12px;font-size:15px}
+.result .det{margin:12px 0 0;font-size:14px;color:#555c75}
+.result.stop{border-left:6px solid var(--red)}
+.result.stop b{font:600 22px/1.2 Fraunces,Georgia,serif;display:block;margin-bottom:6px}
+.result .warn{margin:10px 0 0;font-size:14px;background:#fff6dc;color:#6b4e00;border-radius:10px;padding:8px 12px}
+.paper.letter{aspect-ratio:auto;min-height:0;font-size:13px}
+.letter .to{margin:18px 0 14px 50%}.letter .obj{font-weight:700;margin:16px 0 12px}
+.letter .calc{background:#f3f5fc;border-radius:6px;padding:10px 12px;margin:0 0 12px;font-variant-numeric:tabular-nums}
+.letter .calc div:last-child{font-weight:700}
+.letter .sn{margin-left:50%}
+.paper.dim{opacity:.35}
+#v-revision .side,#v-relance .side,#v-depot .side,#v-charges .side,#v-edl .side,#v-bail .side{position:static}
+.legal{max-width:760px}.legal h1{font:600 clamp(30px,4vw,42px)/1.1 Fraunces,Georgia,serif;margin:0 0 12px}.legal h2{font-size:19px;margin:26px 0 6px}.legal p{color:var(--soft);margin:0 0 10px}
+.legal section+section{margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
+.flinks a{color:#fff}
+.notice{background:#fff6dc;color:#4d3a00;border-radius:12px;padding:12px 16px;margin:18px 0 0;max-width:900px;font-size:15px}
+.annex{margin:4px 0 8px;padding-left:20px;font-size:14px;color:#11182e}.annex li{margin:3px 0}
+#blMob .check{margin-bottom:8px}
+.lrow{display:grid;gap:8px;margin-bottom:8px}
+.room{background:rgba(0,0,0,.16);border-radius:14px;padding:12px;margin-bottom:12px}
+.roomhead{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:8px;margin-bottom:10px}
+.roomhead input{font-weight:700}
+.irow{display:grid;grid-template-columns:minmax(0,1.3fr) 7.5em minmax(0,1.2fr) 46px;gap:6px;margin-bottom:6px}
+.irow .was{grid-column:1/-1;color:#ffd24a;font-size:13px;margin:-2px 0 4px 4px}
+.paper.doc{aspect-ratio:auto;max-height:860px;overflow:auto;font-size:12.5px}
+.paper.doc .dh2{font-size:14px;margin:18px 0 6px;padding-bottom:4px;border-bottom:2px solid #1d3aa6}
+.paper.doc .dh3{font-size:13px;margin:12px 0 4px}
+.paper.doc .sm{font-size:11px;color:#555c75}
+.paper.doc table{width:100%;border-collapse:collapse;margin:4px 0 8px;font-size:12px}
+.paper.doc th,.paper.doc td{text-align:left;padding:5px 6px;border-bottom:1px solid #e3e6ef;vertical-align:top}
+.paper.doc .dt th{background:#eef1fb}
+.paper.doc .kv th{width:38%;font-weight:700}
+.signs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.signs div{border:1px solid #c8cddc;min-height:90px;padding:8px;border-radius:4px}
+@media(max-width:600px){.irow{grid-template-columns:minmax(0,1fr) 8em 46px;margin-bottom:14px}.irow [data-f="e"]{grid-column:1;grid-row:1}.irow select{grid-column:2;grid-row:1}.irow .rm{grid-column:3;grid-row:1}.irow [data-f="c"]{grid-column:1/-1;grid-row:2}.irow .was{grid-row:3}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:transparent;color:#fff;border:1px dashed rgba(255,255,255,.5);border-radius:99px;padding:8px 12px;font:600 14px "Public Sans",system-ui,sans-serif;cursor:pointer;min-height:40px}
+.chip:hover{border-style:solid}
+.retrow{display:grid;grid-template-columns:minmax(0,1fr) 7.5em 46px;gap:8px;margin-bottom:8px}
+.rm{background:transparent;border:2px solid var(--line);color:#fff;border-radius:10px;font-size:22px;cursor:pointer;min-height:46px}
+.seg3 button{font-size:14px}
+.check{display:flex;gap:10px;align-items:flex-start;color:#fff;font-size:15px;cursor:pointer}
+.check input{width:22px;min-height:22px;height:22px;flex:none;margin-top:1px;accent-color:#ffd24a}
+.mailbox{background:rgba(0,0,0,.18);border-radius:14px;padding:16px 18px;margin-top:18px}
+.mailbox h3{margin:0 0 10px;font-size:17px}
+.mailbox .tools{margin-top:0}
+.mailbox .hint{margin:10px 0 6px}
+.mailbox summary{cursor:pointer;font-size:14px;color:var(--soft)}
+.mailbox pre{white-space:pre-wrap;font:13px/1.5 "Public Sans",system-ui,sans-serif;background:#fff;color:#11182e;border-radius:10px;padding:12px;margin:8px 0 0}
+.letter .mention{font-weight:700;font-size:11px;letter-spacing:.03em;margin:14px 0 0}
+.next{margin-top:clamp(32px,5vw,56px)}
+.next h2{font:600 clamp(26px,3.4vw,36px)/1.1 Fraunces,Georgia,serif;margin:0 0 16px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}.parties{grid-template-columns:1fr}.paper{aspect-ratio:auto;min-height:560px}.paper .foot{position:static;margin-top:16px}}
+@media(prefers-reduced-motion:no-preference){.stamp{animation:pop .35s ease-out}@keyframes pop{from{transform:rotate(-12deg) scale(1.5);opacity:0}}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap navin">
+<a href="#accueil" class="brand"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M7 3h14l6 6v20H7z" fill="#fff"/><path d="M21 3v6h6" fill="#c9d4ff"/><rect x="11" y="14" width="12" height="2" rx="1" fill="#1d3aa6"/><rect x="11" y="19" width="9" height="2" rx="1" fill="#1d3aa6"/><circle cx="22" cy="24" r="4" fill="none" stroke="#e0313b" stroke-width="2"/></svg>Proprio Serein</a>
+<a href="#accueil" class="navlink">Tous les outils</a>
+</div></nav>
+
+<main id="v-accueil">
+<section class="band hero"><div class="wrap">
+<h1>Vous louez votre appartement ? On s'occupe de la paperasse.</h1>
+<p class="lead">Quittances, révision du loyer, relances, dépôt de garantie : chaque document en quelques clics, conforme à la loi, sans jargon. Gratuit.</p>
+<div class="doors">
+<a href="#guide" class="door"><b>Je débute</b><span>Suivez le guide, étape par étape, du premier locataire jusqu'à son départ.</span></a>
+<a href="#outils" class="door alt"><b>Je sais ce qu'il me faut</b><span>Choisissez directement votre document.</span></a>
+</div>
+</div></section>
+
+<section class="band paperband" id="outils"><div class="wrap">
+<h2>Tous les outils</h2>
+<div class="tiles" id="tiles"></div>
+</div></section>
+
+<section class="band" id="guide"><div class="wrap">
+<h2>Louer son appartement, étape par étape</h2>
+<p class="lead">Les étapes d'une location à l'année, dans l'ordre. Chaque étape vous mène au bon outil.</p>
+<ol class="road" id="road"></ol>
+</div></section>
+</main>
+
+<main id="v-outil" hidden>
+<div class="band"><div class="wrap">
+<header>
+<h1 id="toolTitle">Votre quittance de loyer, prête en 30 secondes</h1>
+<p>Remplissez une fois. Le mois prochain, un clic sur « Mois suivant » suffit. Vos informations restent sur votre appareil.</p>
+</header>
+
+<div class="grid">
+<form id="f" autocomplete="on">
+<fieldset><legend>Le bailleur (vous)</legend>
+<label><span>Nom et prénom (ou nom de la SCI)</span><input id="bNom"></label>
+<label><span>Adresse</span><textarea id="bAdr" rows="2"></textarea></label>
+</fieldset>
+
+<fieldset><legend>Le locataire et le logement</legend>
+<label><span>Nom et prénom du ou des locataires</span><input id="lNom"></label>
+<label><span>Adresse du logement loué</span><textarea id="lAdr" rows="2"></textarea></label>
+</fieldset>
+
+<fieldset><legend>Le mois payé</legend>
+<div class="row">
+<label><span>Mois</span><select id="mois"></select></label>
+<label><span>Année</span><input id="annee" inputmode="numeric" maxlength="4"></label>
+</div>
+<div class="row">
+<label><span>Loyer hors charges (€)</span><input id="loyer" inputmode="decimal"></label>
+<label><span>Charges (€)</span><input id="charges" inputmode="decimal"></label>
+</div>
+<div class="total"><span>Total du mois</span><b id="totalOut">0,00 €</b></div>
+
+<div class="seg" role="group" aria-label="Le locataire a-t-il tout payé ?">
+<button type="button" id="segFull" aria-pressed="true">Tout est payé</button>
+<button type="button" id="segPart" aria-pressed="false">Paiement partiel</button>
+</div>
+<div id="partBox" hidden>
+<label><span>Montant réellement reçu (€)</span><input id="recu" inputmode="decimal"></label>
+<p class="hint">Si le loyer n'est pas payé en entier, la loi prévoit un reçu, pas une quittance. L'outil s'adapte tout seul.</p>
+</div>
+<label><span>Date du paiement</span><input id="datePay" type="date"></label>
+</fieldset>
+
+<fieldset><legend>Signature</legend>
+<div class="row">
+<label><span>Fait à</span><input id="lieu"></label>
+<label><span>Le</span><input id="dateDoc" type="date"></label>
+</div>
+<div class="sig" id="sigBox"><canvas id="sig" aria-label="Zone de signature"></canvas><em id="sigHint">Signez ici avec le doigt ou la souris</em></div>
+<p class="hint" style="margin-top:8px">Facultatif, mais la CAF peut refuser une quittance non signée.</p>
+<div class="tools"><button type="button" class="btn" id="sigClear">Effacer la signature</button></div>
+</fieldset>
+</form>
+
+<aside class="side">
+<div class="paper" id="paper" aria-live="polite"></div>
+<p class="sample" id="sampleNote">Exemple fictif : remplacez par vos informations.</p>
+<div class="dl">
+<button type="button" class="btn main" id="dlBtn">Télécharger le PDF</button>
+<button type="button" class="btn" id="nextBtn">Mois suivant →</button>
+</div>
+<p class="msg" id="msg"></p>
+<div class="mailbox" id="qMail"></div>
+</aside>
+</div>
+</div></div>
+</main>
+
+<main id="v-revision" hidden>
+<div class="band"><div class="wrap">
+<header>
+<h1>Révision du loyer : le bon calcul, et la lettre prête à envoyer</h1>
+<p>Indiquez votre loyer et la date anniversaire du bail. L'outil prend le bon indice officiel, vérifie que la hausse est autorisée et rédige le courrier.</p>
+</header>
+<div class="grid">
+<form id="fr">
+<fieldset><legend>Votre bail</legend>
+<div class="seg" role="group" aria-label="Le bail prévoit-il une révision annuelle ?">
+<button type="button" id="rClY" aria-pressed="true">Mon bail prévoit une révision</button>
+<button type="button" id="rClN" aria-pressed="false">Il n'en parle pas</button>
+</div>
+<div class="row">
+<label><span>Loyer actuel hors charges (€)</span><input id="rLoyer" inputmode="decimal"></label>
+<label><span>Charges mensuelles (€)</span><input data-k="charges" inputmode="decimal"></label>
+</div>
+<div class="row">
+<label><span>Trimestre de référence</span><select id="rTri"><option value="1">1er trimestre</option><option value="2">2e trimestre</option><option value="3">3e trimestre</option><option value="4">4e trimestre</option></select></label>
+<label><span>Date de révision</span><input id="rDate" type="date"></label>
+</div>
+<p class="hint">Le trimestre est écrit dans le bail (« IRL du 3e trimestre », par exemple). Sinon, c'est le dernier indice publié le jour de la signature. La date de révision est celle prévue au bail, souvent la date anniversaire.</p>
+<div class="row">
+<label><span>Où se trouve le logement ?</span><select id="rZone"><option value="m">France métropolitaine</option><option value="d">Guadeloupe, Martinique, Guyane, La Réunion, Mayotte</option><option value="c">Corse</option></select></label>
+<label><span>Classe énergie (DPE)</span><select id="rDpe"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option value="?">Je ne sais pas</option></select></label>
+</div>
+</fieldset>
+<fieldset><legend>Pour la lettre</legend>
+<label><span>Votre nom</span><input data-k="bNom"></label>
+<label><span>Votre adresse</span><textarea data-k="bAdr" rows="2"></textarea></label>
+<label><span>Nom du ou des locataires</span><input data-k="lNom"></label>
+<label><span>Adresse du logement</span><textarea data-k="lAdr" rows="2"></textarea></label>
+<div class="row">
+<label><span>Fait à</span><input data-k="lieu"></label>
+<label><span>Date de la lettre</span><input id="rDateL" type="date"></label>
+</div>
+<p class="hint">Ces informations sont partagées avec la quittance : vous ne les tapez qu'une fois.</p>
+</fieldset>
+</form>
+<aside class="side">
+<div class="result" id="rRes" aria-live="polite"></div>
+<div class="paper letter" id="rPaper"></div>
+<div class="dl">
+<button type="button" class="btn main" id="rDl">Télécharger la lettre (PDF)</button>
+<button type="button" class="btn" id="rApply">Utiliser ce loyer dans mes quittances</button>
+</div>
+<p class="msg" id="rMsg"></p>
+<div class="mailbox" id="rMail"></div>
+</aside>
+</div>
+<p class="hint" style="margin-top:28px"><span id="irlMaj">Indices Insee à jour : 3e trimestre 2026, publié le 15 octobre 2026. Prochaine publication : 15 janvier 2027.</span></p>
+</div></div>
+</main>
+
+<main id="v-relance" hidden>
+<div class="band"><div class="wrap">
+<header>
+<h1>Loyer impayé : la bonne lettre, au bon moment</h1>
+<p>Du rappel aimable à la mise en demeure, sans vous tromper d'étape. L'outil calcule la dette et vous dit ce qui vient ensuite.</p>
+</header>
+<div class="grid">
+<form id="fk">
+<fieldset><legend>Quelle lettre ?</legend>
+<div class="seg seg3" role="group" aria-label="Type de lettre">
+<button type="button" data-niv="1">Rappel aimable</button>
+<button type="button" data-niv="2">Mise en demeure</button>
+<button type="button" data-niv="3">Prévenir le garant</button>
+</div>
+<p class="hint" id="kNivHint"></p>
+</fieldset>
+<fieldset><legend>Ce qui n'a pas été payé</legend>
+<div class="row">
+<label><span>Dernier mois impayé</span><select id="kMois"></select></label>
+<label><span>Année</span><input id="kAnnee" inputmode="numeric" maxlength="4"></label>
+</div>
+<div class="row">
+<label><span>Nombre de mois impayés</span><select id="kNb"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<label><span>Loyer + charges par mois (€)</span><input id="kMontant" inputmode="decimal"></label>
+</div>
+<label><span>Déjà reçu sur cette période (€)</span><input id="kRecu" inputmode="decimal" placeholder="0"></label>
+<div class="total"><span>Dette à réclamer</span><b id="kTotal">0,00 €</b></div>
+<label class="check"><input type="checkbox" id="kApl"> <span>Le locataire touche une aide au logement (APL, ALS, ALF)</span></label>
+</fieldset>
+<fieldset id="kMedFs"><legend>Mise en demeure</legend>
+<div class="row">
+<label><span>Délai pour payer</span><select id="kDelai"><option value="8">8 jours</option><option value="15">15 jours</option></select></label>
+<label><span>Date du premier rappel (facultatif)</span><input id="kRelDate" type="date"></label>
+</div>
+</fieldset>
+<fieldset id="kGarFs"><legend>Le garant</legend>
+<label><span>Nom du garant</span><input data-k="gNom"></label>
+<label><span>Adresse du garant</span><textarea data-k="gAdr" rows="2"></textarea></label>
+</fieldset>
+<fieldset><legend>Pour la lettre</legend>
+<label><span>Votre nom</span><input data-k="bNom"></label>
+<label><span>Votre adresse</span><textarea data-k="bAdr" rows="2"></textarea></label>
+<label><span>Nom du ou des locataires</span><input data-k="lNom"></label>
+<label><span>Adresse du logement</span><textarea data-k="lAdr" rows="2"></textarea></label>
+<div class="row">
+<label><span>Fait à</span><input data-k="lieu"></label>
+<label><span>Date de la lettre</span><input id="kDateL" type="date"></label>
+</div>
+</fieldset>
+</form>
+<aside class="side">
+<div class="result" id="kRes" aria-live="polite"></div>
+<div class="paper letter" id="kPaper"></div>
+<div class="dl"><button type="button" class="btn main" id="kDl">Télécharger la lettre (PDF)</button></div>
+<p class="msg" id="kMsg"></p>
+<div class="mailbox" id="kMail"></div>
+</aside>
+</div>
+<section class="next">
+<h2>Et si rien ne bouge ?</h2>
+<ol class="road">
+<li><div class="ph">D'abord</div><div><h3>Rappel aimable</h3><p>Lettre simple, email ou appel, dès le premier retard. Souvent, c'est un oubli.</p></div></li>
+<li><div class="ph">Ensuite</div><div><h3>Mise en demeure</h3><p>En recommandé avec accusé de réception, avec un délai pour payer (souvent 8 jours). C'est la preuve que vous avez réclamé.</p></div></li>
+<li><div class="ph">Si ça ne suffit pas</div><div><h3>Commandement de payer</h3><p>Délivré par un commissaire de justice (ex-huissier), si le bail contient une clause résolutoire. Le locataire a alors six semaines pour payer (deux mois pour certains baux anciens). Le garant doit en être informé dans les 15 jours.</p></div></li>
+<li><div class="ph">En dernier recours</div><div><h3>Le juge</h3><p>Il peut accorder des délais au locataire ou constater la fin du bail. Aucune expulsion n'est possible pendant la trêve hivernale, du 1er novembre au 31 mars.</p></div></li>
+</ol>
+<p class="hint">Vous avez une assurance loyers impayés ? Prévenez-la dès le premier impayé : elle impose souvent ses propres délais.</p>
+</section>
+</div></div>
+</main>
+
+<main id="v-attestation" hidden>
+<div class="band"><div class="wrap">
+<header>
+<h1>Attestation de loyer, prête en 30 secondes</h1>
+<p>Le document que votre locataire vous demande pour la CAF, sa banque ou un dossier administratif. Gratuit, signé, en PDF.</p>
+</header>
+<div class="grid">
+<form id="fa">
+<fieldset><legend>La location</legend>
+<div class="row">
+<label><span>Type de location</span><select id="aType"><option value="vide">Location vide</option><option value="meuble">Location meublée</option></select></label>
+<label><span>Locataire depuis le</span><input id="aEntree" type="date"></label>
+</div>
+<div class="row">
+<label><span>Loyer hors charges (€)</span><input data-k="loyer" inputmode="decimal"></label>
+<label><span>Charges (€)</span><input data-k="charges" inputmode="decimal"></label>
+</div>
+<label class="check"><input type="checkbox" id="aJour"> <span>Le locataire est à jour de ses loyers et charges</span></label>
+<p class="hint">Ne cochez que si c'est vrai : une attestation inexacte est punie par la loi.</p>
+</fieldset>
+<fieldset><legend>Les personnes</legend>
+<label><span>Votre nom</span><input data-k="bNom"></label>
+<label><span>Votre adresse</span><textarea data-k="bAdr" rows="2"></textarea></label>
+<label><span>Nom du ou des locataires</span><input data-k="lNom"></label>
+<label><span>Adresse du logement</span><textarea data-k="lAdr" rows="2"></textarea></label>
+<div class="row">
+<label><span>Fait à</span><input data-k="lieu"></label>
+<label><span>Le</span><input id="aDate" type="date"></label>
+</div>
+</fieldset>
+</form>
+<aside class="side">
+<div class="paper" id="aPaper"></div>
+<div class="dl"><button type="button" class="btn main" id="aDl">Télécharger le PDF</button></div>
+<p class="msg" id="aMsg"></p>
+<div class="mailbox" id="aMail"></div>
+</aside>
+</div>
+</div></div>
+</main>
+
+<main id="v-depot" hidden>
+<div class="band"><div class="wrap">
+<header>
+<h1>Rendre le dépôt de garantie, sans erreur ni pénalité</h1>
+<p>Le locataire part : l'outil calcule la date limite, la somme à rendre et rédige le décompte à lui envoyer.</p>
+</header>
+<div class="grid">
+<form id="fd">
+<fieldset><legend>Le bail</legend>
+<div class="row">
+<label><span>Type de location</span><select id="dType"><option value="vide">Location vide</option><option value="meuble">Location meublée</option></select></label>
+<label><span>Dépôt de garantie versé (€)</span><input id="dVerse" inputmode="decimal"></label>
+</div>
+<label><span>Loyer hors charges (€)</span><input data-k="loyer" inputmode="decimal"></label>
+</fieldset>
+<fieldset><legend>Le départ</legend>
+<label><span>Date de remise des clés</span><input id="dCles" type="date"></label>
+<div class="seg" role="group" aria-label="État des lieux de sortie">
+<button type="button" id="dConfY">Logement comme à l'entrée</button>
+<button type="button" id="dConfN">Des différences constatées</button>
+</div>
+<p class="hint">C'est la comparaison des états des lieux d'entrée et de sortie qui compte : identique, vous avez 1 mois ; des différences, 2 mois.</p>
+</fieldset>
+<fieldset><legend>Les retenues</legend>
+<div id="dRetList"></div>
+<div class="tools"><button type="button" class="btn" id="dRetAdd">Ajouter une retenue</button></div>
+<p class="hint">Uniquement des sommes justifiées : réparations (devis, factures), loyers ou charges impayés. L'usure normale ne se retient pas.</p>
+<label class="check"><input type="checkbox" id="dCopro"> <span>Le logement est en copropriété : je garde une provision en attendant les comptes de l'immeuble</span></label>
+<label id="dProvBox"><span>Provision gardée (% du dépôt, 20 % maximum)</span><input id="dProv" inputmode="decimal"></label>
+</fieldset>
+<fieldset><legend>Le remboursement</legend>
+<div class="row">
+<label><span>Date du remboursement</span><input id="dRest" type="date"></label>
+<label><span>Mode</span><select id="dMode"><option value="virement">Virement</option><option value="chèque">Chèque</option></select></label>
+</div>
+<label><span>Nouvelle adresse du locataire</span><textarea data-k="lNewAdr" rows="2" placeholder="Si vide, l'adresse du logement est utilisée"></textarea></label>
+<label><span>Votre nom</span><input data-k="bNom"></label>
+<label><span>Votre adresse</span><textarea data-k="bAdr" rows="2"></textarea></label>
+<label><span>Nom du ou des locataires</span><input data-k="lNom"></label>
+<label><span>Adresse du logement</span><textarea data-k="lAdr" rows="2"></textarea></label>
+<div class="row">
+<label><span>Fait à</span><input data-k="lieu"></label>
+<label><span>Date de la lettre</span><input id="dDateL" type="date"></label>
+</div>
+</fieldset>
+</form>
+<aside class="side">
+<div class="result" id="dRes" aria-live="polite"></div>
+<div class="paper letter" id="dPaper"></div>
+<div class="dl"><button type="button" class="btn main" id="dDl">Télécharger le décompte (PDF)</button></div>
+<p class="msg" id="dMsg"></p>
+<div class="mailbox" id="dMail"></div>
+</aside>
+</div>
+</div></div>
+</main>
+
+<main id="v-charges" hidden>
+<div class="band"><div class="wrap">
+<header>
+<h1>Régularisation des charges : le décompte de l'année</h1>
+<p>Comparez les provisions versées chaque mois avec les dépenses réelles. L'outil calcule le solde, propose une nouvelle provision et rédige le décompte à envoyer.</p>
+</header>
+<div class="grid">
+<form id="fc">
+<fieldset><legend>L'année</legend>
+<div class="row">
+<label><span>Année des charges</span><input id="cAnnee" inputmode="numeric" maxlength="4"></label>
+<label><span>Provision mensuelle (€)</span><input id="cProv" inputmode="decimal"></label>
+</div>
+<div class="row">
+<label><span>Locataire présent du</span><input id="cDu" type="date"></label>
+<label><span>au</span><input id="cAu" type="date"></label>
+</div>
+<label><span>Nombre de mois de provisions payés</span><input id="cNbMois" inputmode="numeric" placeholder="Calculé automatiquement"></label>
+<label class="check"><input type="checkbox" id="cPro"> <span>Compter les dépenses au prorata de la présence du locataire</span></label>
+</fieldset>
+<fieldset><legend>Les dépenses réelles de l'année</legend>
+<p class="hint">Seules les charges « récupérables » comptent : le relevé annuel du syndic les indique. Montants pour l'année entière.</p>
+<div id="cDepList"></div>
+<div class="tools"><button type="button" class="btn" id="cDepAdd">Ajouter une dépense</button></div>
+<div class="chips" id="cChips"></div>
+</fieldset>
+<fieldset><legend>Le solde</legend>
+<div class="row">
+<label><span>Comment régler le solde ?</span><select id="cMode"><option value="loyer">Avec le prochain loyer</option><option value="separe">À part</option></select></label>
+<label><span>Date de la lettre</span><input id="cDateL" type="date"></label>
+</div>
+<label class="check"><input type="checkbox" id="cAdj"> <span>Ajuster la provision mensuelle pour l'année suivante</span></label>
+</fieldset>
+<fieldset><legend>Pour la lettre</legend>
+<label><span>Votre nom</span><input data-k="bNom"></label>
+<label><span>Votre adresse</span><textarea data-k="bAdr" rows="2"></textarea></label>
+<label><span>Nom du ou des locataires</span><input data-k="lNom"></label>
+<label><span>Adresse du logement</span><textarea data-k="lAdr" rows="2"></textarea></label>
+<label><span>Fait à</span><input data-k="lieu"></label>
+</fieldset>
+</form>
+<aside class="side">
+<div class="result" id="cRes" aria-live="polite"></div>
+<div class="paper letter" id="cPaper"></div>
+<div class="dl"><button type="button" class="btn main" id="cDl">Télécharger le décompte (PDF)</button></div>
+<p class="msg" id="cMsg"></p>
+<div class="mailbox" id="cMail"></div>
+</aside>
+</div>
+</div></div>
+</main>
+
+<main id="v-edl" hidden>
+<div class="band"><div class="wrap">
+<header>
+<h1>État des lieux, pièce par pièce</h1>
+<p>À faire ensemble, le jour de la remise des clés. Remplissez sur votre téléphone en visitant le logement, puis téléchargez le PDF à signer à deux. À la sortie, l'outil reprend l'état d'entrée pour comparer.</p>
+</header>
+<div class="grid">
+<form id="fe">
+<fieldset><legend>Type d'état des lieux</legend>
+<div class="seg" role="group" aria-label="Entrée ou sortie">
+<button type="button" id="eTypeIn">Entrée</button>
+<button type="button" id="eTypeOut">Sortie</button>
+</div>
+<div class="row">
+<label><span>Date</span><input id="eDate" type="date"></label>
+<label id="eDateInBox"><span>Date de l'état des lieux d'entrée</span><input id="eDateIn" type="date"></label>
+</div>
+<label class="check"><input type="checkbox" id="eMeuble"> <span>Location meublée</span></label>
+<div id="eSnapBox"></div>
+</fieldset>
+<fieldset><legend>Compteurs</legend>
+<div id="eCptList"></div>
+<div class="tools"><button type="button" class="btn" id="eCptAdd">Ajouter un compteur</button></div>
+</fieldset>
+<fieldset><legend>Clés et badges</legend>
+<div id="eClesList"></div>
+<div class="tools"><button type="button" class="btn" id="eClesAdd">Ajouter</button></div>
+</fieldset>
+<fieldset><legend>Les pièces</legend>
+<p class="hint">Pour chaque élément, choisissez un état et notez précisément les défauts (taches, trous, rayures). Prenez aussi des photos datées : elles vous protégeront en cas de désaccord.</p>
+<div id="eRooms"></div>
+<p class="hint" style="margin-top:14px">Ajouter une pièce :</p>
+<div class="chips" id="eRoomChips"></div>
+</fieldset>
+<fieldset><legend>Observations générales</legend>
+<textarea id="eObs" rows="3" placeholder="Propreté générale, odeurs, travaux récents…"></textarea>
+</fieldset>
+<fieldset><legend>Les parties</legend>
+<label><span>Votre nom</span><input data-k="bNom"></label>
+<label><span>Votre adresse</span><textarea data-k="bAdr" rows="2"></textarea></label>
+<label><span>Nom du ou des locataires</span><input data-k="lNom"></label>
+<label><span>Adresse du logement</span><textarea data-k="lAdr" rows="2"></textarea></label>
+<label id="eNewAdrBox"><span>Nouvelle adresse du locataire</span><textarea data-k="lNewAdr" rows="2"></textarea></label>
+<label><span>Fait à</span><input data-k="lieu"></label>
+</fieldset>
+</form>
+<aside class="side">
+<div class="result" id="eRes" aria-live="polite"></div>
+<div class="paper doc" id="ePaper"></div>
+<div class="dl"><button type="button" class="btn main" id="eDl">Télécharger l'état des lieux (PDF)</button></div>
+<p class="msg" id="eMsg"></p>
+<div class="mailbox" id="eMail"></div>
+</aside>
+</div>
+</div></div>
+</main>
+
+<main id="v-bail" hidden>
+<div class="band"><div class="wrap">
+<header>
+<h1>Le bail, conforme au modèle officiel</h1>
+<p>Le contrat de location suit le modèle imposé par la loi, dans sa version en vigueur depuis le 1er octobre 2026. Répondez aux questions : l'outil vérifie les points qui posent problème et liste les documents à joindre.</p>
+</header>
+<p class="notice">Un bail engage pour des années. Si votre situation sort de l'ordinaire (colocation à plusieurs baux, logement de fonction, bail mobilité, location saisonnière), ou au moindre doute, faites-le relire gratuitement par l'ADIL de votre département (anil.org).</p>
+<div class="grid">
+<form id="fb">
+<fieldset><legend>Le type de location</legend>
+<div class="seg" role="group" aria-label="Vide ou meublé"><button type="button" id="blVide">Location vide</button><button type="button" id="blMeuble">Location meublée</button></div>
+<label class="check" id="blEtudBox"><input type="checkbox" id="blEtud"> <span>Bail étudiant de 9 mois</span></label>
+<div class="row">
+<label><span>Vous louez en tant que</span><select id="blQual"><option value="pp">Particulier</option><option value="scif">SCI familiale</option><option value="pm">Société (autre)</option></select></label>
+<label><span>Où se trouve le logement ?</span><select data-k="rZone"><option value="m">France métropolitaine</option><option value="d">Guadeloupe, Martinique, Guyane, La Réunion, Mayotte</option><option value="c">Corse</option></select></label>
+</div>
+</fieldset>
+<fieldset><legend>Les parties</legend>
+<label><span>Votre nom (ou nom de la société)</span><input data-k="bNom"></label>
+<label><span>Votre adresse</span><textarea data-k="bAdr" rows="2"></textarea></label>
+<div class="row"><label><span>Votre email (facultatif)</span><input type="email" data-k="bEmail"></label><label><span>Votre portable (facultatif)</span><input data-k="bTel" inputmode="tel"></label></div>
+<label><span>Locataire(s) : un nom par ligne</span><textarea data-k="lNom" rows="2"></textarea></label>
+<div class="row"><label><span>Email du locataire (facultatif)</span><input type="email" data-k="lEmail"></label><label><span>Portable du locataire (facultatif)</span><input data-k="lTel" inputmode="tel"></label></div>
+</fieldset>
+<fieldset><legend>Le logement</legend>
+<label><span>Adresse du logement</span><textarea data-k="lAdr" rows="2"></textarea></label>
+<div class="row"><label><span>Bâtiment, étage, porte</span><input id="blLoc"></label><label><span>Identifiant fiscal du logement</span><input id="blFisc" inputmode="numeric"></label></div>
+<p class="hint">L'identifiant fiscal se trouve sur impots.gouv.fr, rubrique « Gérer mes biens immobiliers ».</p>
+<div class="row">
+<label><span>Type d'habitat</span><select id="blHab"><option value="collectif">Immeuble collectif</option><option value="individuel">Maison individuelle</option></select></label>
+<label><span>Régime</span><select id="blReg"><option value="copro">Copropriété</option><option value="mono">Mono-propriété</option></select></label>
+</div>
+<div class="row">
+<label><span>Construit</span><select id="blPer"><option>avant 1949</option><option>1949 à 1974</option><option>1975 à 1989</option><option>1989 à 2005</option><option>depuis 2005</option></select></label>
+<label><span>Surface habitable (m²)</span><input id="blSurf" inputmode="decimal"></label>
+</div>
+<div class="row">
+<label><span>Pièces principales</span><input id="blPieces" inputmode="numeric"></label>
+<label><span>Usage</span><select id="blDest"><option value="habitation">Habitation</option><option value="mixte">Habitation et professionnel</option></select></label>
+</div>
+<label><span>Autres parties (balcon, grenier, jardin…)</span><input id="blAutres"></label>
+<label><span>Équipements (cuisine équipée, salle de bain…)</span><input id="blEquip"></label>
+<div class="row">
+<label><span>Chauffage</span><select id="blChauf"><option value="individuel">Individuel</option><option value="collectif">Collectif</option></select></label>
+<label><span>Eau chaude</span><select id="blEcs"><option value="individuelle">Individuelle</option><option value="collective">Collective</option></select></label>
+</div>
+<label id="blChaufRepBox"><span>Chauffage collectif : comment la consommation est répartie</span><input id="blChaufRep" placeholder="Ex. : répartiteurs sur chaque radiateur, tantièmes"></label>
+<label><span>Locaux privatifs (cave, parking…)</span><input id="blPriv"></label>
+<label><span>Parties communes (ascenseur, local vélos…)</span><input id="blComm"></label>
+<label><span>Télévision et internet</span><input id="blTic" placeholder="Ex. : fibre optique, antenne collective"></label>
+<label class="check"><input type="checkbox" id="blRp"> <span>La commune impose que ce logement soit une résidence principale (règle du plan local d'urbanisme)</span></label>
+</fieldset>
+<fieldset id="blMobFs"><legend>Le mobilier obligatoire (meublé)</legend>
+<p class="hint">Les 11 équipements imposés par le décret du 31 juillet 2015. Sans eux, la location ne peut pas être qualifiée de meublée.</p>
+<div id="blMob"></div>
+</fieldset>
+<fieldset><legend>Le diagnostic énergie (DPE)</legend>
+<div class="row">
+<label><span>Classe énergie</span><select id="blDpe"><option value="">Choisir…</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></label>
+<label><span>Année des prix de l'énergie</span><input id="blEnAn" inputmode="numeric" placeholder="Indiquée sur le DPE"></label>
+</div>
+<div class="row">
+<label><span>Dépenses d'énergie estimées : de (€/an)</span><input id="blEnMin" inputmode="decimal"></label>
+<label><span>à (€/an)</span><input id="blEnMax" inputmode="decimal"></label>
+</div>
+</fieldset>
+<fieldset><legend>Durée et argent</legend>
+<div class="row">
+<label><span>Début du bail</span><input id="blDebut" type="date"></label>
+<label><span>Date de signature</span><input id="blSign" type="date"></label>
+</div>
+<div class="row">
+<label><span>Loyer hors charges (€)</span><input data-k="loyer" inputmode="decimal"></label>
+<label><span>Charges (€)</span><input data-k="charges" inputmode="decimal"></label>
+</div>
+<div class="row">
+<label><span>Charges payées par</span><select id="blChMode"><option value="provisions">Provisions + régularisation annuelle</option><option value="forfait">Forfait (meublé seulement)</option></select></label>
+<label><span>Dépôt de garantie (€)</span><input id="blDepot" inputmode="decimal"></label>
+</div>
+<div class="row">
+<label><span>Paiement le</span><select id="blJour"></select></label>
+<label><span>Mode de paiement</span><input id="blPayMode"></label>
+</div>
+<label><span>Le loyer se paie</span><select id="blEchoir"><option value="echoir">D'avance, en début de mois</option><option value="echu">À la fin du mois écoulé</option></select></label>
+<label class="check"><input type="checkbox" id="blRev"> <span>Le loyer sera révisé chaque année selon l'indice officiel (IRL)</span></label>
+<p class="hint" id="blIrlHint"></p>
+<label class="check"><input type="checkbox" id="blEncad"> <span>Le logement est dans une ville où les loyers sont encadrés (Paris, Lille, Lyon, Bordeaux, Montpellier…)</span></label>
+<div id="blEncadBox">
+<div class="row"><label><span>Loyer de référence (€/mois)</span><input id="blLref" inputmode="decimal"></label><label><span>Loyer de référence majoré (€/mois)</span><input id="blLmaj" inputmode="decimal"></label></div>
+<div class="row"><label><span>Complément de loyer (€, facultatif)</span><input id="blCompl" inputmode="decimal"></label><label><span>Ce qui le justifie</span><input id="blComplJ"></label></div>
+<p class="hint">Ces montants se trouvent sur le simulateur officiel de votre ville (montant au m² × surface).</p>
+</div>
+<label class="check"><input type="checkbox" id="blPrec"> <span>Le logement était déjà loué avant ce locataire</span></label>
+<div id="blPrecBox"><div class="row"><label><span>Dernier loyer du précédent locataire (€)</span><input id="blPrecLoyer" inputmode="decimal"></label><label><span>Versé le</span><input id="blPrecDate" type="date"></label></div>
+<label><span>Date de sa dernière révision</span><input id="blPrecRev" type="date"></label></div>
+<label><span>Travaux faits depuis le dernier locataire (facultatif)</span><input id="blTravaux"></label>
+<label><span>Montant de ces travaux (€)</span><input id="blTravMt" inputmode="decimal"></label>
+</fieldset>
+<fieldset><legend>Clauses</legend>
+<label class="check"><input type="checkbox" id="blSolid"> <span>Clause de solidarité entre locataires (s'ils sont plusieurs)</span></label>
+<label class="check"><input type="checkbox" id="blClAss"> <span>Résiliation si le locataire n'est pas assuré</span></label>
+<label class="check"><input type="checkbox" id="blClTr"> <span>Résiliation en cas de troubles de voisinage jugés</span></label>
+<label class="check" id="blClRpBox"><input type="checkbox" id="blClRp"> <span>Résiliation si le logement n'est pas occupé en résidence principale</span></label>
+<label class="check"><input type="checkbox" id="blCaution"> <span>Un garant se porte caution</span></label>
+<p class="hint">La clause résolutoire pour impayés (6 semaines après un commandement de payer) est toujours incluse : elle est obligatoire.</p>
+<label><span>Autres conditions particulières (facultatif)</span><textarea id="blAutresCond" rows="2"></textarea></label>
+</fieldset>
+<fieldset><legend>Diagnostics à joindre</legend>
+<label class="check"><input type="checkbox" id="blElec15"> <span>L'installation électrique a plus de 15 ans</span></label>
+<label class="check"><input type="checkbox" id="blGaz15"> <span>Il y a une installation de gaz de plus de 15 ans</span></label>
+<label class="check"><input type="checkbox" id="blErp"> <span>La commune est concernée par l'état des risques (inondation, séisme, radon…)</span></label>
+<label class="check"><input type="checkbox" id="blBruit"> <span>Le logement est près d'un aéroport (zone de bruit)</span></label>
+<label class="check"><input type="checkbox" id="blPermis"> <span>La commune impose un « permis de louer »</span></label>
+<label><span>Fait à</span><input data-k="lieu"></label>
+</fieldset>
+</form>
+<aside class="side">
+<div class="result" id="blRes" aria-live="polite"></div>
+<div class="paper doc" id="blPaper"></div>
+<div class="dl"><button type="button" class="btn main" id="blDl">Télécharger le bail (PDF)</button></div>
+<p class="msg" id="blMsg"></p>
+<div class="mailbox" id="blMail"></div>
+</aside>
+</div>
+</div></div>
+</main>
+
+<main id="v-legal" hidden>
+<div class="band"><div class="wrap legal">
+<section id="mentions">
+<h1>Mentions légales</h1>
+<h2>Éditeur du site</h2>
+<p>Proprio Serein est édité à titre non professionnel par une personne physique qui, conformément à l'article 1-1 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique, a choisi de préserver son anonymat et a communiqué ses éléments d'identification à l'hébergeur du site.</p>
+<h2>Hébergeur</h2>
+<p>Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis. Contact : privacy@netlify.com.</p>
+<h2>Nature du service</h2>
+<p>Proprio Serein met gratuitement à disposition des outils qui aident les propriétaires bailleurs à préparer leurs documents de location (quittances, lettres, calculs, bail, état des lieux). Ces outils s'appuient sur les textes en vigueur à la date de leur mise à jour, notamment la loi n° 89-462 du 6 juillet 1989 et ses décrets d'application.</p>
+<h2>Responsabilité</h2>
+<p>Les informations et documents produits sont fournis à titre d'aide et ne constituent pas un conseil juridique personnalisé. Il revient à chaque utilisateur de vérifier qu'ils correspondent à sa situation avant de les utiliser ou de les signer. Pour un avis gratuit et personnalisé, l'ADIL de votre département (anil.org) peut vous renseigner.</p>
+<h2>Propriété intellectuelle</h2>
+<p>La présentation et le code du site sont protégés. Les documents que vous générez vous appartiennent et vous pouvez les utiliser librement.</p>
+</section>
+<section id="confidentialite">
+<h1>Politique de confidentialité</h1>
+<h2>En bref</h2>
+<p>Proprio Serein n'a ni compte utilisateur, ni base de données. Les informations que vous saisissez ne sont pas envoyées sur nos serveurs : tout est calculé dans votre navigateur.</p>
+<h2>Ce qui est conservé, et où</h2>
+<p>Pour vous éviter de tout retaper, vos saisies (noms, adresses, montants, signature dessinée) sont enregistrées dans la mémoire de votre navigateur, sur votre appareil uniquement (stockage local). Elles ne nous sont jamais transmises. Vous pouvez les effacer à tout moment avec le bouton ci-dessous, ou en vidant les données du site dans les réglages de votre navigateur.</p>
+<p><button type="button" class="btn" id="wipeBtn">Effacer toutes mes données de cet appareil</button> <span class="msg" id="wipeMsg" style="display:inline"></span></p>
+<h2>Documents PDF et emails</h2>
+<p>Les PDF sont fabriqués directement dans votre navigateur. Le bouton « Ouvrir dans ma messagerie » prépare un message dans votre propre logiciel de messagerie : c'est vous qui l'envoyez, Proprio Serein ne voit pas son contenu.</p>
+<h2>Hébergement et données techniques</h2>
+<p>Comme tout hébergeur, Netlify enregistre des données techniques de connexion (adresse IP, date, page demandée) pour faire fonctionner et sécuriser le service. Ces données sont traitées par Netlify, situé aux États-Unis, selon sa propre politique de confidentialité.</p>
+<h2>Cookies</h2>
+<p>Le site n'utilise aucun cookie publicitaire ni outil de mesure d'audience. Le stockage local décrit ci-dessus sert uniquement au fonctionnement des outils que vous utilisez.</p>
+<h2>Vos droits</h2>
+<p>Vos données restant sur votre appareil, vous en gardez le contrôle total. Vous pouvez aussi saisir la Commission nationale de l'informatique et des libertés (cnil.fr) pour toute réclamation.</p>
+</section>
+<p><a class="btn" href="#accueil">← Retour aux outils</a></p>
+</div></div>
+</main>
+
+<footer class="band"><div class="wrap">
+<p>La quittance est gratuite : le bailleur doit la transmettre sans frais au locataire qui la demande (article 21 de la loi n° 89-462 du 6 juillet 1989). En cas de paiement partiel, il délivre un reçu.</p>
+<p>Aucune donnée n'est envoyée sur un serveur : tout est calculé et mémorisé dans votre navigateur.</p>
+<p class="flinks"><a href="#mentions">Mentions légales</a> · <a href="#confidentialite">Confidentialité</a></p>
+</div></footer>
+
+<script src="/js/jspdf.umd.min.js"></script>
+<script src="/irl.js"></script>
+<script>document.addEventListener("DOMContentLoaded",function(){var e=document.getElementById("irlMaj");if(e&&window.IRL_DATA)e.textContent="Indices Insee à jour : "+window.IRL_DATA.maj})</script>
+<script id="core">
+var Q = (function(){
+  var MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  var U=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'];
+  var T=['','dix','vingt','trente','quarante','cinquante','soixante','soixante','quatre-vingt','quatre-vingt'];
+  function lt100(n,noS){
+    if(n<20) return U[n];
+    var t=Math.floor(n/10),u=n%10;
+    if(t===7||t===9) return T[t]+(t===7&&u===1?' et ':'-')+U[10+u];
+    if(u===0) return T[t]+(t===8&&!noS?'s':'');
+    if(u===1&&t!==8) return T[t]+' et un';
+    return T[t]+'-'+U[u];
+  }
+  function lt1000(n,noS){
+    var h=Math.floor(n/100),r=n%100;
+    if(!h) return lt100(r,noS);
+    var s=h===1?'cent':U[h]+' cent';
+    if(!r) return s+(h>1&&!noS?'s':'');
+    return s+' '+lt100(r,noS);
+  }
+  function words(n){
+    if(n===0) return 'zéro';
+    var m=Math.floor(n/1e6),k=Math.floor(n%1e6/1000),r=n%1000,p=[];
+    if(m) p.push(lt1000(m)+' million'+(m>1?'s':''));
+    if(k) p.push(k===1?'mille':lt1000(k,true)+' mille');
+    if(r) p.push(lt1000(r));
+    return p.join(' ');
+  }
+  function enLettres(x){
+    var c=Math.round(x*100),e=Math.floor(c/100);c=c%100;
+    var s=words(e)+' euro'+(e>1?'s':'');
+    if(c) s+=' et '+words(c)+' centime'+(c>1?'s':'');
+    return s;
+  }
+  function num(v){var n=parseFloat(String(v||'').replace(/\s/g,'').replace(',','.'));return isFinite(n)&&n>0?Math.round(n*100)/100:0}
+  function eur(n){
+    var p=n.toFixed(2).split('.'),i=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+    return i+','+p[1]+'\u00a0€';
+  }
+  function dLong(iso){
+    if(!iso) return '';
+    var a=iso.split('-');if(a.length<3) return '';
+    var d=+a[2];return (d===1?'1er':d)+' '+MOIS[+a[1]-1]+' '+a[0];
+  }
+  function model(s){
+    var loyer=num(s.loyer),ch=num(s.charges),tot=Math.round((loyer+ch)*100)/100;
+    var part=!!s.partiel,recu=part?Math.min(num(s.recu),tot):tot,reste=Math.round((tot-recu)*100)/100;
+    var m=+s.mois,y=+s.annee||new Date().getFullYear(),last=new Date(y,m+1,0).getDate();
+    var per='du 1er '+MOIS[m]+' '+y+' au '+last+' '+MOIS[m]+' '+y;
+    var b=s.bNom||'…',l=s.lNom||'…';
+    var corps=part
+      ? 'Je soussigné(e) '+b+', bailleur du logement désigné ci-dessus, déclare avoir reçu de '+l+' la somme de '+eur(recu)+' ('+enLettres(recu)+'), à titre de paiement partiel du loyer et des charges pour la période '+per+'.'
+      : 'Je soussigné(e) '+b+', bailleur du logement désigné ci-dessus, déclare avoir reçu de '+l+' la somme de '+eur(tot)+' ('+enLettres(tot)+'), au titre du paiement du loyer et des charges pour la période '+per+', et lui en donne quittance, sous réserve de tous mes droits.';
+    var lignes=[['Loyer hors charges',eur(loyer)],['Provision pour charges',eur(ch)],['Total dû pour la période',eur(tot)]];
+    if(part){lignes.push(['Montant reçu',eur(recu)]);lignes.push(['Reste dû',eur(reste)])}
+    return {
+      titre:part?'Reçu de paiement partiel':'Quittance de loyer',
+      tampon:part?'PARTIEL':'PAYÉ',partiel:part,
+      periode:'Période '+per,bNom:s.bNom||'',bAdr:s.bAdr||'',lNom:s.lNom||'',lAdr:s.lAdr||'',
+      corps:corps,lignes:lignes,
+      paye:s.datePay?'Paiement reçu le '+dLong(s.datePay)+'.':'',
+      fait:'Fait à '+(s.lieu||'…')+', le '+(dLong(s.dateDoc)||'…'),
+      foot:part?'Ce reçu ne vaut pas quittance : le loyer et les charges de la période ne sont pas intégralement payés.'
+               :'Cette quittance annule tous les reçus qui auraient pu être établis précédemment en cas de paiement partiel du montant du présent terme.',
+      total:tot,file:(part?'recu':'quittance')+'-'+y+'-'+String(m+1).padStart(2,'0')+'-'+((s.lNom||'locataire').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'locataire')+'.pdf'
+    };
+  }
+  function pdf(jsPDF,M,sigData){
+    var d=new jsPDF({unit:'mm',format:'a4'}),x=20,w=170,y=28;
+    d.setTextColor(17,24,46);
+    d.setFont('helvetica','bold');d.setFontSize(20);d.text(M.titre.toUpperCase(),105,y,{align:'center'});y+=8;
+    d.setFont('helvetica','normal');d.setFontSize(10.5);d.setTextColor(85,92,117);d.text(M.periode,105,y,{align:'center'});y+=16;
+    d.setTextColor(17,24,46);
+    function bloc(lbl,nom,adr,bx){
+      var yy=y;d.setFont('helvetica','bold');d.setFontSize(8.5);d.setTextColor(122,128,152);d.text(lbl,bx,yy);yy+=5;
+      d.setTextColor(17,24,46);d.setFontSize(10.5);d.text(d.splitTextToSize(nom||'',78),bx,yy);yy+=5*Math.max(1,d.splitTextToSize(nom||'',78).length);
+      d.setFont('helvetica','normal');var a=d.splitTextToSize(adr||'',78);d.text(a,bx,yy);return yy+5*a.length;
+    }
+    var y1=bloc('BAILLEUR',M.bNom,M.bAdr,x),y2=bloc('LOCATAIRE  ·  LOGEMENT LOUÉ',M.lNom,M.lAdr,112);
+    y=Math.max(y1,y2)+8;
+    d.setFontSize(10.5);var c=d.splitTextToSize(M.corps,w);d.text(c,x,y,{lineHeightFactor:1.45});y+=c.length*5.4+6;
+    M.lignes.forEach(function(r,i){
+      var strong=i===2;d.setFont('helvetica',strong?'bold':'normal');
+      d.text(r[0],x,y);d.text(r[1],x+w,y,{align:'right'});y+=3;
+      d.setDrawColor(strong?17:220,strong?24:224,strong?46:235);d.setLineWidth(strong?0.5:0.2);d.line(x,y,x+w,y);y+=6.5;
+    });
+    d.setFont('helvetica','normal');
+    if(M.paye){y+=2;d.text(M.paye,x,y);y+=7}
+    y+=4;d.text(M.fait,x,y);var yF=y;y+=4;
+    if(sigData){try{d.addImage(sigData,'PNG',x,y,60,24)}catch(e){}}
+    d.setDrawColor(227,49,59);d.setTextColor(224,49,59);d.setLineWidth(0.9);
+    d.setFont('helvetica','bold');d.setFontSize(16);
+    var sw=d.getTextWidth(M.tampon)+10;d.roundedRect(x+w-sw,yF+4,sw,11,1.5,1.5);d.text(M.tampon,x+w-sw/2,yF+11.8,{align:'center'});
+    d.setTextColor(122,128,152);d.setFont('helvetica','normal');d.setFontSize(8.5);
+    d.text(d.splitTextToSize(M.foot,w),x,282);
+    return d;
+  }
+  // Indices de référence des loyers, Insee (Informations rapides n° 246, 15 octobre 2026)
+  var Y0=2022,IRL={m:window.IRL_DATA.m,d:window.IRL_DATA.d,c:window.IRL_DATA.c};
+  function irl(z,y,t){var v=IRL[z][(y-Y0)*4+t-1];return y>=Y0?v:undefined}
+  function triLib(t,y){return (t===1?'1er':t+'e')+' trimestre '+y}
+  function pub(y,t){return t<4?new Date(y,t*3,15):new Date(y+1,0,15)}
+  function pDate(s){if(!s)return null;var a=s.split('-');return a.length<3?null:new Date(+a[0],+a[1]-1,+a[2])}
+  function isoD(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  function revision(R){
+    var t=+R.tri||3,z=R.zone||'m',loyer=num(R.loyer),rd=pDate(R.date),ld=pDate(R.dateL)||new Date();
+    if(!R.clause) return {stop:'clause',titre:'Pas de révision possible',txt:'Sans clause de révision dans le bail, le loyer ne peut pas être augmenté en cours de bail. Il pourra être revu au renouvellement, selon des règles plus strictes.'};
+    if(R.dpe==='F'||R.dpe==='G') return {stop:'dpe',titre:'Hausse interdite pour ce logement',txt:'Les loyers des logements classés F ou G au DPE sont gelés : ils ne peuvent pas être augmentés, même par la révision annuelle. Des travaux qui font changer la classe énergie lèvent ce blocage.'};
+    if(!loyer||!rd) return {stop:'vide',titre:'Il manque une information',txt:'Indiquez le loyer actuel hors charges et la date de révision.'};
+    var y=rd.getFullYear();while(pub(y,t)>rd)y--;
+    var vn=irl(z,y,t),vo=irl(z,y-1,t);
+    if(vn===undefined||vo===undefined){
+      var p=pub(y,t);
+      return {stop:'attente',titre:'Indice pas encore disponible',txt:p>new Date()?'L’indice du '+triLib(t,y)+' sera publié par l’Insee le '+dLong(isoD(p))+'. Revenez à cette date pour faire votre révision.':'Cette date est hors de la période couverte par l’outil.'};
+    }
+    var lim=new Date(rd);lim.setFullYear(lim.getFullYear()+1);
+    if(ld>lim) return {stop:'tard',titre:'Trop tard pour cette révision',txt:'Le bailleur a un an après la date de révision pour la demander. Ce délai est dépassé : cette hausse est perdue, sans rattrapage. Vous pourrez réviser à la prochaine date anniversaire.'};
+    var nl=Math.round(loyer*vn/vo*100)/100,eff=ld>rd?ld:rd;
+    return {ok:true,loyer:loyer,nouveau:nl,delta:Math.round((nl-loyer)*100)/100,pct:(vn/vo-1)*100,
+      idxN:{lib:triLib(t,y),v:vn},idxO:{lib:triLib(t,y-1),v:vo},effet:isoD(eff),retard:ld>rd,dpeInconnu:R.dpe==='?'};
+  }
+  function fr2(n){return n.toFixed(2).replace('.',',')}
+  function lettreRevision(S,R,r){
+    var ch=num(S.charges);
+    return {
+      from:[S.bNom||'…'].concat((S.bAdr||'').split('\n')),
+      to:[S.lNom||'…'].concat((S.lAdr||'').split('\n')),
+      lieuDate:(S.lieu||'…')+', le '+(dLong(R.dateL)||'…'),
+      objet:'Révision annuelle du loyer',
+      paras:[
+        'Madame, Monsieur,',
+        'Conformément à la clause de révision de votre bail et à l’article 17-1 de la loi n° 89-462 du 6 juillet 1989, le loyer hors charges du logement que vous occupez est révisé selon la variation de l’indice de référence des loyers (IRL) publié par l’Insee.',
+        'Loyer actuel hors charges : '+eur(r.loyer)+'\nIndice du '+r.idxN.lib+' : '+fr2(r.idxN.v)+'\nIndice du '+r.idxO.lib+' : '+fr2(r.idxO.v)+'\nNouveau loyer : '+fr2(r.loyer)+' × '+fr2(r.idxN.v)+' / '+fr2(r.idxO.v)+' = '+eur(r.nouveau),
+        'À compter du '+dLong(r.effet)+', le loyer hors charges s’élève donc à '+eur(r.nouveau)+', soit '+eur(r.delta)+' de plus par mois. '+(ch?'La provision pour charges reste de '+eur(ch)+', pour un total mensuel de '+eur(Math.round((r.nouveau+ch)*100)/100)+'.':''),
+        'Je vous prie d’agréer, Madame, Monsieur, l’expression de mes salutations distinguées.'
+      ],
+      nom:S.bNom||''
+    };
+  }
+  function periodeImpayee(m,y,n){
+    var L=[];for(var i=n-1;i>=0;i--){var mm=m-i,yy=y;while(mm<0){mm+=12;yy--}L.push({m:mm,y:yy})}
+    var same=L.every(function(o){return o.y===L[0].y});
+    var parts=L.map(function(o){return MOIS[o.m]+(same?'':' '+o.y)});
+    var txt=parts.length>1?parts.slice(0,-1).join(', ')+' et '+parts[parts.length-1]:parts[0];
+    txt=txt+(same?' '+L[0].y:'');
+    return {txt:txt,phrase:(n>1?'les mois ':'le mois ')+(/^[aeiouyéèâ]/i.test(txt)?'d\u2019':'de ')+txt};
+  }
+  function relance(K){
+    var n=+K.nb||1,mois=num(K.montant),recu=num(K.recu),dette=Math.max(0,Math.round((n*mois-recu)*100)/100);
+    return {n:n,mois:mois,recu:recu,dette:dette,pp:periodeImpayee(+K.mois,+K.annee||new Date().getFullYear(),n),
+      caf:!!K.apl&&mois>0&&dette>=2*mois};
+  }
+  function lettreRelance(S,K,r){
+    var niv=K.niv||'1',b=S.bNom||'…',l=S.lNom||'…',adr=(S.lAdr||'').replace(/\n/g,', ');
+    var detail=['Période : '+r.pp.txt,'Montant mensuel (loyer et charges) : '+eur(r.mois)+' × '+r.n].concat(r.recu?['Déjà reçu : - '+eur(r.recu)]:[]).concat(['Reste dû : '+eur(r.dette)]).join('\n');
+    var base={from:[b].concat((S.bAdr||'').split('\n')),lieuDate:(S.lieu||'…')+', le '+(dLong(K.dateL)||'…'),nom:S.bNom||''};
+    if(niv==='3') return Object.assign(base,{
+      to:[S.gNom||'…'].concat((S.gAdr||'').split('\n')),objet:'Impayés de loyer de '+l,
+      paras:['Madame, Monsieur,',
+        'Vous vous êtes porté(e) caution des obligations de '+l+', locataire du logement situé '+(adr||'…')+'.',
+        'Je vous informe que, malgré mes relances, les sommes suivantes restent impayées à ce jour :',detail,
+        'Conformément à votre engagement de caution, je vous remercie de bien vouloir intervenir auprès de votre proche ou de procéder au règlement de cette somme.',
+        'Je reste à votre disposition pour tout échange et vous prie d\u2019agréer, Madame, Monsieur, l\u2019expression de mes salutations distinguées.']});
+    var to=[l].concat((S.lAdr||'').split('\n'));
+    if(niv==='2') return Object.assign(base,{to:to,mention:'Lettre recommandée avec accusé de réception',objet:'Mise en demeure de payer',
+      paras:['Madame, Monsieur,',
+        (K.relDate?'Malgré mon rappel du '+dLong(K.relDate)+', je':'Je')+' constate que les sommes suivantes restent impayées :',detail,
+        'Conformément à l\u2019article 7 de la loi n° 89-462 du 6 juillet 1989, le locataire est tenu de payer le loyer et les charges aux termes convenus. Je vous mets donc en demeure de me régler la somme de '+eur(r.dette)+' dans un délai de '+(K.delai||8)+' jours à compter de la réception de ce courrier.',
+        'À défaut de paiement dans ce délai, je me verrai contraint(e) d\u2019engager une procédure de recouvrement, notamment par la délivrance d\u2019un commandement de payer par commissaire de justice, et d\u2019en informer votre garant.',
+        'Si vous rencontrez des difficultés, je vous invite à me contacter rapidement afin d\u2019envisager un échéancier.',
+        'Je vous prie d\u2019agréer, Madame, Monsieur, l\u2019expression de mes salutations distinguées.']});
+    return Object.assign(base,{to:to,objet:'Rappel : loyer non réglé',
+      paras:['Madame, Monsieur,',
+        'Sauf erreur de ma part, je n\u2019ai pas reçu le paiement du loyer et des charges pour '+r.pp.phrase+' :',detail,
+        'Il s\u2019agit peut-être d\u2019un simple oubli. Je vous remercie de bien vouloir effectuer ce règlement dans les meilleurs délais.',
+        'Si vous traversez une difficulté, contactez-moi : nous pourrons chercher ensemble une solution, comme un paiement en plusieurs fois. Le numéro gratuit SOS Loyers impayés (0 805 160 075) peut aussi vous conseiller.',
+        'Bien cordialement,']});
+  }
+  function addM(d,n){var r=new Date(d.getFullYear(),d.getMonth()+n,1),last=new Date(r.getFullYear(),r.getMonth()+1,0).getDate();r.setDate(Math.min(d.getDate(),last));return r}
+  function depot(D){
+    var loyer=num(D.loyer),verse=num(D.verse),cles=pDate(D.cles),rest=pDate(D.rest);
+    var ret=(D.ret||[]).filter(function(x){return num(x.v)>0}).map(function(x){return {m:x.m||'Retenue',v:num(x.v)}});
+    var totRet=Math.round(ret.reduce(function(a,x){return a+x.v},0)*100)/100;
+    var pct=D.copro?Math.min(20,Math.max(0,num(D.prov))):0,prov=Math.round(verse*pct)/100;
+    var base=Math.max(0,Math.round((verse-totRet-prov)*100)/100);
+    var lim=cles?addM(cles,D.conforme?1:2):null,k=0;
+    if(lim&&rest&&rest>lim){k=1;while(addM(lim,k)<rest)k++}
+    var pen=Math.round(k*loyer*10)/100,plafond=loyer*(D.type==='meuble'?2:1);
+    return {loyer:loyer,verse:verse,ret:ret,totRet:totRet,pct:pct,prov:prov,base:base,lim:lim?isoD(lim):'',k:k,pen:pen,
+      aRendre:Math.round((base+pen)*100)/100,trop:loyer>0&&verse>plafond+0.001,plafond:plafond,depasse:totRet+prov>verse+0.001,manque:Math.max(0,Math.round((totRet+prov-verse)*100)/100)};
+  }
+  function lettreDepot(S,D,r){
+    var lines=['Dépôt de garantie versé : '+eur(r.verse)].concat(r.ret.map(function(x){return '- '+x.m+' : '+eur(x.v)}));
+    if(r.prov)lines.push('- Provision pour charges de copropriété ('+String(r.pct).replace('.',',')+' %) : '+eur(r.prov));
+    if(r.pen)lines.push('+ Pénalité de retard ('+r.k+' mois × 10 % du loyer) : '+eur(r.pen));
+    lines.push('Montant restitué : '+eur(r.aRendre));
+    var to=(S.lNewAdr||'').trim()?S.lNewAdr:S.lAdr,adr=(S.lAdr||'').replace(/\n/g,', ');
+    var paras=['Madame, Monsieur,',
+      'Suite à votre départ du logement situé '+(adr||'…')+(D.cles?' et à la remise des clés le '+dLong(D.cles):'')+', voici le décompte de votre dépôt de garantie :',lines.join('\n')];
+    if(r.ret.length)paras.push('Les retenues sont justifiées par la comparaison des états des lieux d\u2019entrée et de sortie et par les pièces jointes (devis, factures).');
+    if(r.depasse)paras.push('Les retenues dépassent le montant du dépôt : le solde de '+eur(r.manque)+' reste à votre charge.');
+    else paras.push('La somme de '+eur(r.aRendre)+' vous est versée par '+(D.mode||'virement')+(D.rest?' le '+dLong(D.rest):'')+'.');
+    if(r.prov)paras.push('La provision de '+eur(r.prov)+' sera régularisée dans le mois qui suit l\u2019approbation définitive des comptes de la copropriété : je vous restituerai alors le solde qui vous revient.');
+    paras.push('Je vous prie d\u2019agréer, Madame, Monsieur, l\u2019expression de mes salutations distinguées.');
+    return {from:[S.bNom||'…'].concat((S.bAdr||'').split('\n')),to:[S.lNom||'…'].concat((to||'').split('\n')),
+      lieuDate:(S.lieu||'…')+', le '+(dLong(D.dateL)||'…'),objet:'Restitution du dépôt de garantie',paras:paras,nom:S.bNom||''};
+  }
+  function attestation(S,A){
+    var loyer=num(S.loyer),ch=num(S.charges),adr=(S.lAdr||'').replace(/\n/g,', '),badr=(S.bAdr||'').replace(/\n/g,', ');
+    var paras=['Je soussigné(e) '+(S.bNom||'…')+(badr?', demeurant '+badr:'')+', propriétaire bailleur, atteste que '+(S.lNom||'…')+' est locataire du logement situé '+(adr||'…')+(A.entree?' depuis le '+dLong(A.entree):'')+', au titre d\u2019un bail de location '+(A.type==='meuble'?'meublée':'vide')+' à usage de résidence principale.',
+      'Le loyer mensuel s\u2019élève à '+eur(loyer)+' hors charges'+(ch?', auquel s\u2019ajoute une provision pour charges de '+eur(ch)+', soit un total de '+eur(Math.round((loyer+ch)*100)/100)+' par mois':'')+'.'];
+    if(A.aJour)paras.push('À la date de la présente attestation, le locataire est à jour du paiement de ses loyers et charges.');
+    paras.push('Cette attestation est établie à la demande de l\u2019intéressé(e) pour servir et valoir ce que de droit.');
+    return {titre:'Attestation de loyer',paras:paras,fait:'Fait à '+(S.lieu||'…')+', le '+(dLong(A.date)||'…'),nom:S.bNom||'',
+      foot:'Établir une attestation faisant état de faits matériellement inexacts est puni par l\u2019article 441-7 du Code pénal.'};
+  }
+  function pdfAttest(jsPDF,T,sig){
+    var d=new jsPDF({unit:'mm',format:'a4'}),x=22,w=166,y=40;
+    d.setTextColor(17,24,46);d.setFont('helvetica','bold');d.setFontSize(20);d.text(T.titre.toUpperCase(),105,y,{align:'center'});y+=22;
+    d.setFont('helvetica','normal');d.setFontSize(11);
+    T.paras.forEach(function(p){var t=d.splitTextToSize(p,w);d.text(t,x,y,{lineHeightFactor:1.5});y+=t.length*5.8+6});
+    y+=6;d.text(T.fait,118,y);y+=4;if(sig){try{d.addImage(sig,'PNG',118,y,55,22)}catch(e){}}
+    d.text(T.nom,118,y+28);
+    d.setFontSize(8.5);d.setTextColor(122,128,152);d.text(d.splitTextToSize(T.foot,w),x,282);
+    return d;
+  }
+  // ---- Régularisation des charges ----
+  function charges(C){
+    var y=+C.annee||new Date().getFullYear(),du=pDate(C.du)||new Date(y,0,1),au=pDate(C.au)||new Date(y,11,31);
+    var jours=Math.max(0,Math.round((au-du)/864e5)+1),an=Math.round((new Date(y,11,31)-new Date(y,0,1))/864e5)+1;
+    var ratio=C.prorata?Math.min(1,jours/an):1;
+    var lignes=(C.dep||[]).filter(function(x){return num(x.v)>0}).map(function(x){return {m:x.m||'Charges',brut:num(x.v),v:Math.round(num(x.v)*ratio*100)/100}});
+    var reel=Math.round(lignes.reduce(function(a,x){return a+x.v},0)*100)/100;
+    var nbm=C.nbMois!==''&&C.nbMois!==undefined?+C.nbMois:Math.round(jours/30.44);
+    var prov=Math.round(num(C.provision)*nbm*100)/100,solde=Math.round((reel-prov)*100)/100;
+    var annuel=Math.round(lignes.reduce(function(a,x){return a+x.brut},0)*100)/100;
+    var ld=pDate(C.dateL)||new Date(),reg=new Date(ld.getFullYear(),ld.getMonth()+(ld.getDate()>1?2:1),1);
+    return {y:y,jours:jours,an:an,ratio:ratio,lignes:lignes,reel:reel,nbm:nbm,prov:prov,solde:solde,
+      nouvelle:Math.ceil(annuel/12),tardif:new Date()>new Date(y+1,11,31),prescrit:ld>new Date(y+4,0,1),
+      regMois:MOIS[reg.getMonth()]+' '+reg.getFullYear(),du:isoD(du),au:isoD(au)};
+  }
+  function lettreCharges(S,C,r){
+    var lines=r.lignes.map(function(x){return x.m+' : '+eur(x.v)+(r.ratio<1?' (sur '+eur(x.brut)+' pour l\u2019année)':'')});
+    lines.push('Total des charges réelles : '+eur(r.reel));
+    lines.push('Provisions versées : '+eur(num(C.provision))+' × '+r.nbm+' mois = '+eur(r.prov));
+    lines.push(r.solde>=0?'Reste à payer : '+eur(r.solde):'À vous rembourser : '+eur(-r.solde));
+    var paras=['Madame, Monsieur,',
+      'Comme le prévoit l\u2019article 23 de la loi n° 89-462 du 6 juillet 1989, voici le décompte, par nature, des charges locatives de l\u2019année '+r.y+' pour le logement que vous occupez'+(r.ratio<1?', calculé au prorata de votre période d\u2019occupation (du '+dLong(r.du)+' au '+dLong(r.au)+', soit '+r.jours+' jours)':'')+' :',
+      lines.join('\n')];
+    if(r.solde>0)paras.push(C.mode==='separe'?'Je vous remercie de bien vouloir me régler la somme de '+eur(r.solde)+' en même temps que votre loyer de '+r.regMois+', ou de me contacter si vous souhaitez l\u2019échelonner.':'Cette somme de '+eur(r.solde)+' s\u2019ajoutera à votre loyer de '+r.regMois+'.');
+    else if(r.solde<0)paras.push(C.mode==='separe'?'Je vous rembourserai la somme de '+eur(-r.solde)+' par virement en '+r.regMois+'.':'Cette somme de '+eur(-r.solde)+' sera déduite de votre loyer de '+r.regMois+'.');
+    else paras.push('Les provisions versées couvrent exactement les charges : aucune somme n\u2019est due de part et d\u2019autre.');
+    if(C.ajuste&&r.nouvelle&&Math.abs(r.nouvelle-num(C.provision))>=1)paras.push('Pour mieux correspondre aux dépenses réelles, la provision mensuelle pour charges passera de '+eur(num(C.provision))+' à '+eur(r.nouvelle)+' à compter de '+r.regMois+'.');
+    paras.push('Les pièces justificatives (relevé de charges du syndic, avis de taxe foncière, factures) sont à votre disposition pendant six mois à compter de l\u2019envoi de ce décompte. N\u2019hésitez pas à me demander à les consulter.');
+    paras.push('Je vous prie d\u2019agréer, Madame, Monsieur, l\u2019expression de mes salutations distinguées.');
+    return {from:[S.bNom||'…'].concat((S.bAdr||'').split('\n')),to:[S.lNom||'…'].concat((S.lAdr||'').split('\n')),
+      lieuDate:(S.lieu||'…')+', le '+(dLong(C.dateL)||'…'),objet:'Régularisation des charges '+r.y,paras:paras,nom:S.bNom||''};
+  }
+  // ---- Documents longs (état des lieux, bail) ----
+  function pdfDoc(jsPDF,B,opt){
+    opt=opt||{};var d=new jsPDF({unit:'mm',format:'a4'}),x=18,w=174,y=20,bottom=278;
+    function nl(h){if(y+h>bottom){d.addPage();y=20}}
+    d.setTextColor(17,24,46);
+    B.forEach(function(b){
+      if(b.h1){d.setFont('helvetica','bold');d.setFontSize(18);nl(14);d.text(b.h1.toUpperCase(),105,y+4,{align:'center'});y+=12;return}
+      if(b.sub){d.setFont('helvetica','normal');d.setFontSize(10);d.setTextColor(85,92,117);var t0=d.splitTextToSize(b.sub,w);nl(t0.length*5);d.text(t0,105,y,{align:'center'});y+=t0.length*5+5;d.setTextColor(17,24,46);return}
+      if(b.h2){d.setFont('helvetica','bold');d.setFontSize(12);nl(16);y+=3;d.text(b.h2,x,y);y+=2;d.setDrawColor(29,58,166);d.setLineWidth(0.5);d.line(x,y,x+w,y);y+=6;return}
+      if(b.h3){d.setFont('helvetica','bold');d.setFontSize(10.5);nl(10);d.text(b.h3,x,y);y+=5.5;return}
+      if(b.p!==undefined){d.setFont('helvetica',b.bold?'bold':'normal');d.setFontSize(b.small?8.5:10);if(b.small)d.setTextColor(85,92,117);
+        var t=d.splitTextToSize(b.p,w),lh=b.small?4.1:4.9;
+        for(var i=0;i<t.length;i++){nl(lh);d.text(t[i],x,y);y+=lh}y+=2.5;d.setTextColor(17,24,46);return}
+      if(b.kv){d.setFontSize(10);b.kv.forEach(function(r){d.setFont('helvetica','bold');var k=d.splitTextToSize(r[0],50);d.setFont('helvetica','normal');var v=d.splitTextToSize(r[1]||'—',w-56);var h=Math.max(k.length,v.length)*4.9+1.5;nl(h);
+        d.setFont('helvetica','bold');d.text(k,x,y);d.setFont('helvetica','normal');d.text(v,x+56,y);y+=h});y+=2;return}
+      if(b.table){var T=b.table,cw=T.w.map(function(f){return f*w});d.setFontSize(9);
+        function row(cells,head){d.setFont('helvetica',head?'bold':'normal');var ls=cells.map(function(c,i){return d.splitTextToSize(String(c||''),cw[i]-3)});
+          var h=Math.max.apply(null,ls.map(function(l){return l.length}))*4.2+3;return {ls:ls,h:h,head:head}}
+        function draw(r){var cx=x;if(r.head){d.setFillColor(238,241,251);d.rect(x,y-4,w,r.h,'F')}
+          d.setFont('helvetica',r.head?'bold':'normal');r.ls.forEach(function(l,i){d.text(l,cx+1.5,y);cx+=cw[i]});
+          d.setDrawColor(220,224,235);d.setLineWidth(0.2);d.line(x,y-4+r.h,x+w,y-4+r.h);y+=r.h}
+        var hd=row(T.head,true);nl(hd.h+8);y+=1;draw(hd);
+        T.rows.forEach(function(c){var r=row(c,false);if(y+r.h>bottom){d.addPage();y=21;draw(hd)}draw(r)});y+=4;return}
+      if(b.sign){nl(48);y+=2;if(b.fait){d.setFont('helvetica','normal');d.setFontSize(10);d.text(b.fait,x,y);y+=7}
+        var n=b.sign.length,bw=(w-8*(n-1))/n;
+        b.sign.forEach(function(lbl,i){var bx=x+i*(bw+8);d.setFont('helvetica','bold');d.setFontSize(9.5);d.text(lbl,bx,y);d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(122,128,152);
+          if(b.mention)d.text(d.splitTextToSize(b.mention,bw),bx,y+4.5);d.setTextColor(17,24,46);d.setDrawColor(200,205,220);d.rect(bx,y+8,bw,28);
+          if(i===0&&b.sig){try{d.addImage(b.sig,'PNG',bx+4,y+10,50,20)}catch(e){}}});y+=40;return}
+    });
+    var N=d.getNumberOfPages();for(var i=1;i<=N;i++){d.setPage(i);d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(122,128,152);
+      d.text((opt.foot||'')+'  ·  Page '+i+' / '+N,105,290,{align:'center'});if(opt.paraphe){d.text('Paraphes :',170,290)}}
+    return d;
+  }
+  var ETATS=['Neuf','Très bon','Bon','Usé','Mauvais'];
+  function edlDoc(S,E,snap){
+    var sortie=E.type==='sortie',B=[];
+    B.push({h1:'État des lieux '+(sortie?'de sortie':'d\u2019entrée')});
+    B.push({sub:'Établi contradictoirement'+(E.date?' le '+dLong(E.date):'')+', conformément à l\u2019article 3-2 de la loi n° 89-462 du 6 juillet 1989 et au décret n° 2016-382 du 30 mars 2016.'});
+    B.push({h2:'Le logement et les parties'});
+    var kv=[['Adresse du logement',(S.lAdr||'').replace(/\n/g,', ')],['Type de location',E.meuble?'Meublée':'Vide'],
+      ['Bailleur',(S.bNom||'')+((S.bAdr||'').trim()?', '+S.bAdr.replace(/\n/g,', '):'')],['Locataire(s)',S.lNom||'']];
+    if(sortie){kv.push(['Nouvelle adresse du locataire',(S.lNewAdr||'').replace(/\n/g,', ')]);kv.push(['État des lieux d\u2019entrée du',dLong(E.dateEntree)])}
+    B.push({kv:kv});
+    var cpt=(E.cpt||[]).filter(function(c){return c.t});
+    if(cpt.length){B.push({h2:'Relevés des compteurs'});B.push({table:{head:['Compteur','Numéro','Index relevé'],w:[.4,.3,.3],rows:cpt.map(function(c){return [c.t,c.n,c.i]})}})}
+    var cles=(E.cles||[]).filter(function(c){return c.t});
+    if(cles.length){B.push({h2:'Clés et moyens d\u2019accès remis'});B.push({table:{head:['Désignation','Nombre'],w:[.75,.25],rows:cles.map(function(c){return [c.t,c.nb]})}})}
+    (E.rooms||[]).forEach(function(r){
+      B.push({h2:r.n||'Pièce'});
+      var prev=snap&&snap.rooms?snap.rooms.filter(function(x){return x.n===r.n})[0]:null;
+      var rows=(r.items||[]).filter(function(it){return it.e}).map(function(it){
+        if(sortie){var pi=prev?(prev.items||[]).filter(function(x){return x.e===it.e})[0]:null;return [it.e,pi?pi.s:'',it.s,it.c]}
+        return [it.e,it.s,it.c]});
+      B.push({table:sortie?{head:['Élément','À l\u2019entrée','À la sortie','Observations'],w:[.27,.14,.14,.45],rows:rows}:{head:['Élément','État','Observations'],w:[.3,.15,.55],rows:rows}});
+    });
+    if((E.obs||'').trim()){B.push({h2:'Observations générales'});B.push({p:E.obs})}
+    if(!sortie)B.push({p:'Le locataire peut demander au bailleur de compléter cet état des lieux dans les dix jours suivant sa réalisation, et, pour les éléments de chauffage, pendant le premier mois de la période de chauffe.',small:true});
+    if(E.meuble)B.push({p:'Location meublée : l\u2019inventaire et l\u2019état détaillé du mobilier sont annexés au présent état des lieux.',small:true});
+    B.push({sign:['Le bailleur','Le(s) locataire(s)'],fait:'Fait en deux exemplaires à '+(S.lieu||'…')+', le '+(dLong(E.date)||'…'),mention:'Signature',sig:null});
+    return B;
+  }
+  // ---- Bail ----
+  var MOBILIER=['Literie avec couette ou couverture','Volets ou rideaux occultants dans les chambres','Plaques de cuisson','Four ou four à micro-ondes','Réfrigérateur avec compartiment congélation (-6 °C au plus)','Vaisselle pour prendre les repas','Ustensiles de cuisine','Table et sièges','Étagères de rangement','Luminaires','Matériel d\u2019entretien ménager'];
+  function irlRef(dateIso,z){
+    var d=pDate(dateIso)||new Date(),best=null;
+    for(var y=Y0;y<=d.getFullYear();y++)for(var t=1;t<=4;t++){if(pub(y,t)<=d&&irl(z||'m',y,t)!==undefined)best={y:y,t:t,v:irl(z||'m',y,t)}}
+    return best;
+  }
+  function bailCheck(S,B){
+    var e=[],w=[],loyer=num(S.loyer),dep=num(B.depot),meuble=B.type==='meuble',dom=(S.rZone||'m')==='d';
+    if(B.dpe==='G'&&!dom)e.push('Un logement classé G au DPE ne peut plus être loué en France métropolitaine depuis le 1er janvier 2025 : il n\u2019est pas « décent ».');
+    if(B.dpe==='F')w.push('Classe F : location possible jusqu\u2019au 31 décembre 2027 en métropole, mais le loyer ne peut pas être augmenté (ni révision annuelle, ni hausse par rapport au précédent locataire).');
+    if(!num(B.surf))e.push('La surface habitable est une mention obligatoire.');
+    if(!B.fisc)e.push('L\u2019identifiant fiscal du logement doit figurer au bail (il se trouve dans votre espace « Gérer mes biens immobiliers » sur impots.gouv.fr).');
+    if(!B.dpe)e.push('Indiquez la classe énergie (DPE) : c\u2019est obligatoire.');
+    if(!num(B.enMin)&&!num(B.enMax))e.push('Indiquez l\u2019estimation des dépenses annuelles d\u2019énergie figurant sur le DPE.');
+    if(dep>loyer*(meuble?2:1)+0.001&&loyer)e.push('Dépôt de garantie trop élevé : '+(meuble?'2 mois':'1 mois')+' de loyer hors charges au maximum, soit '+eur(loyer*(meuble?2:1))+'.');
+    if(B.chMode==='forfait'&&!meuble)e.push('Le forfait de charges n\u2019est possible qu\u2019en location meublée ou en colocation : choisissez des provisions.');
+    if(meuble){var miss=MOBILIER.filter(function(m,i){return !(B.mob||[])[i]});if(miss.length)e.push('Pour être loué meublé, le logement doit comporter tous les équipements obligatoires. Il manque : '+miss.join(' ; ')+'.')}
+    if(B.encad&&num(B.lmaj)&&loyer>num(B.lmaj)+0.001&&!num(B.compl))e.push('Le loyer dépasse le loyer de référence majoré : c\u2019est interdit sans complément de loyer justifié.');
+    if(B.encad&&num(B.compl)&&Math.abs(loyer-num(B.lmaj))>0.01)w.push('Avec un complément de loyer, le loyer de base doit être égal au loyer de référence majoré.');
+    if(!loyer)e.push('Indiquez le montant du loyer.');
+    if(!S.bNom||!S.lNom||!S.lAdr)e.push('Indiquez le nom du bailleur, du ou des locataires et l\u2019adresse du logement.');
+    return {e:e,w:w};
+  }
+  function bailAnnexes(S,B){
+    var a=[['Notice d\u2019information sur les droits et obligations des parties (version de l\u2019arrêté du 9 octobre 2026)',1],
+      ['Dossier de diagnostic technique : diagnostic de performance énergétique (DPE)',1]];
+    if(B.per==='avant 1949')a.push(['Constat de risque d\u2019exposition au plomb (CREP)',1]);
+    if(B.elec15)a.push(['État de l\u2019installation intérieure d\u2019électricité (installation de plus de 15 ans)',1]);
+    if(B.gaz15)a.push(['État de l\u2019installation intérieure de gaz (installation de plus de 15 ans)',1]);
+    if(B.erp)a.push(['État des risques (ERP)',1]);
+    if(B.bruit)a.push(['Diagnostic « zones de bruit » (proximité d\u2019un aéroport)',1]);
+    if(B.reg==='copro')a.push(['Extrait du règlement de copropriété (destination de l\u2019immeuble, jouissance et usage des parties privatives et communes, quote-part de charges)',1]);
+    a.push(['État des lieux d\u2019entrée',1]);
+    if(B.type==='meuble')a.push(['Inventaire et état détaillé du mobilier',1]);
+    a.push(['Attestation d\u2019assurance habitation du locataire',1]);
+    if(B.caution)a.push(['Acte de cautionnement',1]);
+    if(B.permis)a.push(['Autorisation ou récépissé de déclaration de mise en location',1]);
+    return a.map(function(x){return x[0]});
+  }
+  function bailDoc(S,B){
+    var meuble=B.type==='meuble',loyer=num(S.loyer),ch=num(S.charges),Bk=[],locs=(S.lNom||'').split(/\n| et /).map(function(x){return x.trim()}).filter(Boolean);
+    var duree=meuble?(B.etud?'9 mois (bail étudiant, non reconductible)':'1 an'):(B.qual==='pm'?'6 ans':'3 ans');
+    Bk.push({h1:'Contrat de location'});
+    Bk.push({sub:'Logement '+(meuble?'meublé':'nu (non meublé)')+' à usage de résidence principale. Contrat établi selon le modèle type du décret n° 2015-587 du 29 mai 2015 modifié, dans sa version applicable aux baux conclus ou renouvelés à compter du 1er octobre 2026 (décret n° 2026-596 du 6 juillet 2026).'});
+    Bk.push({h2:'I. Désignation des parties'});
+    Bk.push({p:'Le présent contrat est conclu entre les soussignés :',small:false});
+    Bk.push({kv:[['Bailleur',(S.bNom||'')+((S.bAdr||'').trim()?', demeurant '+S.bAdr.replace(/\n/g,', '):'')],
+      ['Qualité du bailleur',{pp:'Personne physique',scif:'Société civile immobilière familiale',pm:'Personne morale'}[B.qual||'pp']],
+      ['Contact du bailleur',[S.bEmail,S.bTel].filter(Boolean).join(' · ')||'—'],
+      ['Locataire(s)',locs.join(', ')],['Contact du locataire',[S.lEmail,S.lTel].filter(Boolean).join(' · ')||'—']]});
+    Bk.push({p:'désignés ci-après « le bailleur » et « le locataire ». Il a été convenu ce qui suit.'});
+    Bk.push({h2:'II. Objet du contrat'});
+    Bk.push({p:'Le présent contrat a pour objet la location d\u2019un logement ainsi déterminé :'});
+    Bk.push({h3:'A. Consistance du logement'});
+    var kv=[['Adresse',(S.lAdr||'').replace(/\n/g,', ')+(B.loc?' — '+B.loc:'')],['Identifiant fiscal du logement',B.fisc],
+      ['Type d\u2019habitat',B.hab==='individuel'?'Individuel':'Immeuble collectif'],['Régime juridique de l\u2019immeuble',B.reg==='copro'?'Copropriété':'Mono-propriété'],
+      ['Période de construction',B.per],['Surface habitable',num(B.surf)?String(B.surf).replace('.',',')+' mètres carrés':''],['Nombre de pièces principales',B.pieces],
+      ['Autres parties du logement',B.autres||'Néant'],['Éléments d\u2019équipement',B.equip||'Néant'],
+      ['Chauffage',B.chauf==='collectif'?'Collectif'+(B.chaufRep?' — répartition : '+B.chaufRep:''):'Individuel'],['Eau chaude sanitaire',B.ecs==='collective'?'Collective':'Individuelle'],
+      ['Niveau de performance (classe DPE)',B.dpe?'Classe '+B.dpe:'']];
+    Bk.push({kv:kv});
+    if(meuble)Bk.push({p:'Le logement est loué meublé. La liste et l\u2019état du mobilier figurent dans l\u2019inventaire annexé au présent contrat.'});
+    Bk.push({p:'Rappel : pour être décent, un logement doit atteindre un niveau minimal de performance énergétique. En France métropolitaine, il doit être classé au moins F depuis le 1er janvier 2025, au moins E à compter du 1er janvier 2028 et au moins D à compter du 1er janvier 2034. Outre-mer, il doit être classé au moins F à compter du 1er janvier 2028 et au moins E à compter du 1er janvier 2031.',small:true});
+    Bk.push({h3:'B. Destination des locaux'});
+    Bk.push({p:B.dest==='mixte'?'Usage mixte professionnel et d\u2019habitation.':'Usage d\u2019habitation.'});
+    if(B.rp)Bk.push({p:'Le logement est réservé à l\u2019usage de résidence principale.',bold:true});
+    Bk.push({h3:'C. Locaux et équipements accessoires à usage privatif'});Bk.push({p:B.priv||'Néant.'});
+    Bk.push({h3:'D. Locaux, parties, équipements et accessoires à usage commun'});Bk.push({p:B.comm||'Néant.'});
+    Bk.push({h3:'E. Équipements d\u2019accès aux technologies de l\u2019information et de la communication'});Bk.push({p:B.tic||'Néant.'});
+    Bk.push({h2:'III. Date de prise d\u2019effet et durée du contrat'});
+    Bk.push({kv:[['Date de prise d\u2019effet',dLong(B.debut)],['Durée',duree]]});
+    Bk.push({p:meuble?(B.etud?'Le bail étudiant de neuf mois prend fin à son terme, sans reconduction.':'À défaut de congé, le contrat est reconduit tacitement pour un an, aux mêmes conditions.'):'À défaut de congé ou de proposition de renouvellement, le contrat est reconduit tacitement, aux mêmes conditions, pour '+duree+'.'});
+    Bk.push({p:'Le locataire peut mettre fin au bail à tout moment, en respectant un préavis '+(meuble?'d\u2019un mois':'de trois mois, réduit à un mois dans les cas prévus par la loi (notamment en zone tendue)')+'. Le bailleur peut donner congé pour la fin du bail, avec un préavis '+(meuble?'de trois mois':'de six mois')+', pour reprendre le logement, le vendre, ou pour un motif légitime et sérieux.'});
+    Bk.push({h2:'IV. Conditions financières'});
+    Bk.push({h3:'A. Loyer'});
+    var lk=[['Loyer mensuel hors charges',eur(loyer)]];
+    if(B.encad){lk.push(['Loyer de référence',num(B.lref)?eur(num(B.lref)):'']);lk.push(['Loyer de référence majoré',num(B.lmaj)?eur(num(B.lmaj)):'']);
+      if(num(B.compl)){lk.push(['Loyer de base',eur(loyer)]);lk.push(['Complément de loyer',eur(num(B.compl))]);lk.push(['Caractéristiques justifiant le complément',B.complJ])}}
+    if(B.prec)lk.push(['Dernier loyer acquitté par le précédent locataire',(num(B.precLoyer)?eur(num(B.precLoyer)):'')+(B.precDate?', versé le '+dLong(B.precDate):'')+(B.precRev?', dernière révision le '+dLong(B.precRev):'')]);
+    Bk.push({kv:lk});
+    if(B.encad)Bk.push({p:'Le logement est situé dans une commune où les loyers sont encadrés : le loyer est fixé dans la limite du loyer de référence majoré'+(num(B.compl)?', augmenté d\u2019un complément de loyer justifié par les caractéristiques indiquées ci-dessus.':'.')});
+    if(B.rev&&B.dpe!=='F'&&B.dpe!=='G'){var r=irlRef(B.sign,S.rZone);
+      Bk.push({p:'Révision : le loyer est révisé chaque année à la date '+(B.revDate?'du '+dLong(B.revDate).replace(/ \d{4}$/,''):'anniversaire du contrat')+', dans la limite de la variation de l\u2019indice de référence des loyers (IRL) publié par l\u2019Insee. Trimestre de référence : '+(r?triLib(r.t,r.y)+' (valeur : '+fr2(r.v)+')':'dernier indice publié à la date de signature')+'.'})}
+    else Bk.push({p:'Le loyer n\u2019est pas révisable en cours de bail.'});
+    Bk.push({h3:'B. Charges récupérables'});
+    Bk.push({p:B.chMode==='forfait'?'Les charges sont réglées par un forfait mensuel de '+eur(ch)+', versé avec le loyer. Ce forfait ne donne pas lieu à régularisation.':'Les charges récupérables sont réglées par des provisions mensuelles de '+eur(ch)+', versées avec le loyer, et font l\u2019objet d\u2019une régularisation annuelle sur justificatifs.'});
+    Bk.push({h3:'C. Dépenses énergétiques'});
+    Bk.push({p:'Montant estimé des dépenses annuelles d\u2019énergie pour un usage standard (chauffage, refroidissement, eau chaude sanitaire, éclairage, auxiliaires) : '+(num(B.enMin)||num(B.enMax)?'entre '+eur(num(B.enMin))+' et '+eur(num(B.enMax)):'…')+(B.enAn?', prix de l\u2019énergie de l\u2019année '+B.enAn:'')+' (source : diagnostic de performance énergétique).'});
+    Bk.push({h3:'D. Modalités de paiement'});
+    Bk.push({p:'Le loyer et les charges, soit '+eur(Math.round((loyer+ch)*100)/100)+' par mois, sont payables mensuellement '+(B.echoir==='echu'?'à terme échu':'d\u2019avance (à échoir)')+', le '+(B.jour||'1')+(String(B.jour||'1')==='1'?'er':'')+' de chaque mois, par '+(B.payMode||'virement')+'.'});
+    Bk.push({h2:'V. Travaux'});
+    Bk.push({p:B.travaux?'Travaux réalisés depuis la fin du dernier contrat de location ou depuis le dernier renouvellement : '+B.travaux+(num(B.travMt)?' (montant : '+eur(num(B.travMt))+').':'.'):'Néant.'});
+    Bk.push({h2:'VI. Garanties'});
+    Bk.push({p:num(B.depot)?'Le locataire verse au bailleur un dépôt de garantie de '+eur(num(B.depot))+', non productif d\u2019intérêts, restitué dans les conditions prévues par la loi.':'Aucun dépôt de garantie n\u2019est demandé.'});
+    if(B.caution)Bk.push({p:'Les obligations du locataire sont en outre garanties par un cautionnement, dont l\u2019acte est annexé au présent contrat.'});
+    if(B.solid&&locs.length>1){Bk.push({h2:'VII. Clause de solidarité'});
+      Bk.push({p:'Les locataires sont tenus solidairement et indivisiblement de l\u2019exécution du présent contrat, notamment du paiement du loyer et des charges, dans les limites prévues par la loi en cas de départ de l\u2019un d\u2019eux.'})}
+    Bk.push({h2:(B.solid&&locs.length>1?'VIII':'VII')+'. Clause résolutoire'});
+    Bk.push({p:'Le présent contrat sera résilié de plein droit en cas de défaut de paiement du loyer ou des charges aux termes convenus, ou de non-versement du dépôt de garantie, six semaines après un commandement de payer demeuré infructueux.'});
+    if(B.clAss)Bk.push({p:'Il sera également résilié de plein droit à défaut pour le locataire de justifier d\u2019une assurance contre les risques locatifs, un mois après un commandement demeuré infructueux.'});
+    if(B.clTr)Bk.push({p:'Il sera également résilié de plein droit en cas de manquement du locataire à son obligation d\u2019user paisiblement des locaux loués, résultant de troubles de voisinage constatés par une décision de justice passée en force de chose jugée.'});
+    if(B.rp&&B.clRp)Bk.push({p:'Il sera également résilié de plein droit en cas de non-respect de l\u2019obligation d\u2019occuper le logement à titre de résidence principale, après mise en demeure restée sans effet.'});
+    Bk.push({p:'La mise en œuvre de ces clauses nécessite une décision du juge si le locataire ne quitte pas les lieux de lui-même.',small:true});
+    var n=B.solid&&locs.length>1?9:8,R=function(){return ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI'][n++ -1]};
+    Bk.push({h2:R()+'. Honoraires de location'});Bk.push({p:'Sans objet : le contrat est conclu directement entre le bailleur et le locataire, sans intermédiaire.'});
+    Bk.push({h2:R()+'. Autres conditions particulières'});Bk.push({p:B.autresCond||'Néant.'});
+    Bk.push({h2:R()+'. Annexes'});Bk.push({p:'Sont annexés au présent contrat et remis au locataire :'});
+    Bk.push({table:{head:['Document annexé'],w:[1],rows:bailAnnexes(S,B).map(function(a){return [a]})}});
+    var nb=Math.max(2,1+locs.length);
+    Bk.push({sign:['Le bailleur'].concat(locs.length?locs.map(function(l){return 'Locataire : '+l}):['Le locataire']),fait:'Fait et signé à '+(S.lieu||'…')+', le '+(dLong(B.sign)||'…')+', en '+nb+' exemplaires originaux, dont un remis à chaque signataire.',mention:'Signature précédée de « lu et approuvé »'});
+    return Bk;
+  }
+  function pdfLettre(jsPDF,L,sigData){
+    var d=new jsPDF({unit:'mm',format:'a4'}),x=22,w=166,y=26;
+    d.setTextColor(17,24,46);d.setFont('helvetica','bold');d.setFontSize(11);
+    L.from.forEach(function(s,i){d.setFont('helvetica',i?'normal':'bold');d.text(s,x,y);y+=5.2});
+    var y2=Math.max(y+8,52);
+    L.to.forEach(function(s,i){d.setFont('helvetica',i?'normal':'bold');d.text(s,118,y2);y2+=5.2});
+    y=y2+8;d.setFont('helvetica','normal');d.text(L.lieuDate,118,y);y+=14;
+    if(L.mention){d.setFont('helvetica','bold');d.setFontSize(9.5);d.text(L.mention.toUpperCase(),x,y);d.setFontSize(11);y+=7}
+    d.setFont('helvetica','bold');d.text('Objet : '+L.objet,x,y);y+=11;
+    d.setFont('helvetica','normal');d.setFontSize(10.5);
+    L.paras.forEach(function(p,i){
+      var calc=p.indexOf('\n')>-1;
+      if(calc){d.setFillColor(243,245,252);var ls=p.split('\n');d.rect(x,y-5,w,ls.length*6+5,'F');
+        ls.forEach(function(s,j){d.setFont('helvetica',j===ls.length-1?'bold':'normal');d.text(s,x+5,y+1);y+=6});d.setFont('helvetica','normal');y+=7;return}
+      var t=d.splitTextToSize(p,w);d.text(t,x,y,{lineHeightFactor:1.45});y+=t.length*5.4+5;
+    });
+    y+=4;if(sigData){try{d.addImage(sigData,'PNG',118,y,55,22)}catch(e){}}
+    d.text(L.nom,118,y+28);
+    return d;
+  }
+  return {model:model,pdf:pdf,MOIS:MOIS,eur:eur,enLettres:enLettres,revision:revision,lettreRevision:lettreRevision,relance:relance,lettreRelance:lettreRelance,depot:depot,lettreDepot:lettreDepot,charges:charges,lettreCharges:lettreCharges,pdfDoc:pdfDoc,edlDoc:edlDoc,ETATS:ETATS,bailDoc:bailDoc,bailCheck:bailCheck,bailAnnexes:bailAnnexes,MOBILIER:MOBILIER,irlRef:irlRef,triLib:triLib,attestation:attestation,pdfAttest:pdfAttest,pdfLettre:pdfLettre,irl:irl,dLong:dLong};
+})();
+</script>
+<script>
+{
+  var $=function(id){return document.getElementById(id)};
+  var KEY='quittus-v1',ids=['bNom','bAdr','lNom','lAdr','mois','annee','loyer','charges','recu','datePay','lieu','dateDoc'];
+  var now=new Date(),iso=function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+  var sample={bNom:'Marie Lefèvre',bAdr:'8 avenue Foch\n69006 Lyon',lNom:'Karim Benali',lAdr:'12 rue des Lilas, appartement 3B\n69003 Lyon',mois:String(now.getMonth()),annee:String(now.getFullYear()),loyer:'650',charges:'50',recu:'',datePay:iso(new Date(now.getFullYear(),now.getMonth(),5)),lieu:'Lyon',dateDoc:iso(now),partiel:false,sig:''};
+  var S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  var isSample=!S;S=Object.assign({},sample,S||{});
+  $('mois').innerHTML=Q.MOIS.map(function(m,i){return '<option value="'+i+'">'+m.charAt(0).toUpperCase()+m.slice(1)+'</option>'}).join('');
+  ids.forEach(function(k){$(k).value=S[k]||''});
+  var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var br=function(s){return esc(s).replace(/\n/g,'<br>')};
+  function read(){ids.forEach(function(k){S[k]=$(k).value})}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+  function render(){
+    var M=Q.model(S);
+    $('totalOut').textContent=Q.eur(M.total);
+    $('segFull').setAttribute('aria-pressed',!S.partiel);$('segPart').setAttribute('aria-pressed',!!S.partiel);$('partBox').hidden=!S.partiel;
+    $('sampleNote').hidden=!isSample;
+    $('toolTitle').textContent=S.partiel?'Votre reçu de paiement partiel, prêt en 30 secondes':'Votre quittance de loyer, prête en 30 secondes';
+    $('paper').innerHTML=
+      '<h2>'+esc(M.titre)+'</h2><p class="per">'+esc(M.periode)+'</p>'+
+      '<div class="parties"><div><small>BAILLEUR</small><b>'+esc(M.bNom||'…')+'</b><br>'+br(M.bAdr)+'</div>'+
+      '<div><small>LOCATAIRE · LOGEMENT LOUÉ</small><b>'+esc(M.lNom||'…')+'</b><br>'+br(M.lAdr)+'</div></div>'+
+      '<p>'+esc(M.corps)+'</p><table>'+M.lignes.map(function(r,i){return '<tr'+(i===2?' class="t"':'')+'><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>'}).join('')+'</table>'+
+      (M.paye?'<p>'+esc(M.paye)+'</p>':'')+'<div class="fin"><div><p class="fait">'+esc(M.fait)+'</p>'+
+      (S.sig?'<img class="sigimg" alt="Signature" src="'+S.sig+'">':'')+'</div><div class="stamp'+(M.partiel?' partiel':'')+'">'+esc(M.tampon)+'</div></div>'+
+      '<p class="foot">'+esc(M.foot)+'</p>';
+    if(MAIL)setMail('qMail',{subject:M.titre+' – '+Q.MOIS[+S.mois]+' '+S.annee,body:'Bonjour,\n\nVeuillez trouver ci-joint '+(M.partiel?'le reçu de votre paiement partiel':'votre quittance de loyer')+' pour la période '+M.periode.replace('Période ','')+'.\n\nBien cordialement,\n'+(S.bNom||'')});
+  }
+  function update(){read();isSample=false;save();render()}
+  ids.forEach(function(k){$(k).addEventListener('input',update);$(k).addEventListener('change',update)});
+  $('f').addEventListener('submit',function(e){e.preventDefault()});
+  function setHash(h){try{history.replaceState(null,'','#'+h)}catch(e){}}
+  $('segFull').addEventListener('click',function(){S.partiel=false;setHash('quittance');update()});
+  $('segPart').addEventListener('click',function(){S.partiel=true;setHash('recu-partiel');update();$('recu').focus()});
+
+  // Signature
+  var cv=$('sig'),ctx=cv.getContext('2d'),drawing=false,dirty=false;
+  function sizeSig(){var r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;cv.width=Math.max(1,r.width*dpr);cv.height=Math.max(1,r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineWidth=2.2;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#11182e';
+    if(S.sig){var im=new Image();im.onload=function(){ctx.drawImage(im,0,0,r.width,r.height)};im.src=S.sig}
+    $('sigHint').hidden=!!S.sig}
+  var sigRO=new ResizeObserver(sizeSig);sigRO.observe($('sigBox'));
+  function pt(e){var r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+  cv.addEventListener('pointerdown',function(e){drawing=true;dirty=true;cv.setPointerCapture(e.pointerId);var p=pt(e);ctx.beginPath();ctx.moveTo(p[0],p[1]);$('sigHint').hidden=true});
+  cv.addEventListener('pointermove',function(e){if(!drawing)return;var p=pt(e);ctx.lineTo(p[0],p[1]);ctx.stroke()});
+  function end(){if(!drawing)return;drawing=false;if(dirty){S.sig=cv.toDataURL('image/png');save();render()}}
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  $('sigClear').addEventListener('click',function(){S.sig='';ctx.clearRect(0,0,cv.width,cv.height);$('sigHint').hidden=false;save();render()});
+
+  // Mois suivant
+  $('nextBtn').addEventListener('click',function(){
+    read();var m=+S.mois+1,y=+S.annee||now.getFullYear();if(m>11){m=0;y++}
+    S.mois=String(m);S.annee=String(y);
+    if(S.datePay){var a=S.datePay.split('-'),dd=Math.min(+a[2],new Date(y,m+1,0).getDate());S.datePay=y+'-'+String(m+1).padStart(2,'0')+'-'+String(dd).padStart(2,'0')}
+    S.dateDoc=iso(new Date());S.partiel=false;S.recu='';
+    ids.forEach(function(k){$(k).value=S[k]||''});isSample=false;save();render();
+    $('msg').textContent='Prêt pour '+Q.MOIS[m]+' '+y+'. Vérifiez la date du paiement.';
+  });
+
+  // Téléchargement
+  var dl=null;
+  if(window.claude&&window.claude.use){window.claude.use('downloads').then(function(n){dl=n}).catch(function(){})}
+  $('dlBtn').addEventListener('click',function(){
+    read();var M=Q.model(S);
+    if(!window.jspdf){$('msg').textContent='Le module PDF n’a pas pu se charger. Rechargez la page.';return}
+    if(!S.bNom||!S.lNom||!Q.model(S).total){$('msg').textContent='Ajoutez au moins le nom du bailleur, du locataire et le loyer.';return}
+    var doc=Q.pdf(window.jspdf.jsPDF,M,S.sig);
+    if(dl){
+      dl.save({filename:M.file,data:doc.output('blob')}).then(function(){$('msg').textContent='PDF enregistré : '+M.file}).catch(function(e){
+        $('msg').textContent=e&&e.code==='declined'?'Téléchargement annulé.':'Le téléchargement n’est pas disponible ici. Ouvrez la page dans un navigateur.'});
+    }else{
+      try{var u=URL.createObjectURL(doc.output('blob')),a=document.createElement('a');a.href=u;a.download=M.file;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);$('msg').textContent='PDF prêt : '+M.file}
+      catch(e){$('msg').textContent='Le téléchargement n’est pas disponible ici.'}
+    }
+  });
+  // ---- Accueil : outils et parcours ----
+  var ICO={
+    doc:'<path d="M8 3h13l6 6v20H8z" fill="#1d3aa6"/><path d="M21 3v6h6" fill="#8fa3ef"/><rect x="12" y="15" width="11" height="2" rx="1" fill="#fff"/><rect x="12" y="20" width="8" height="2" rx="1" fill="#fff"/>',
+    half:'<path d="M8 3h13l6 6v20H8z" fill="#1d3aa6"/><path d="M21 3v6h6" fill="#8fa3ef"/><path d="M12 20a5 5 0 0 1 10 0z" fill="#fff"/>',
+    up:'<rect x="4" y="4" width="24" height="24" rx="6" fill="#1d3aa6"/><path d="M10 20l5-5 3 3 5-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    bell:'<rect x="4" y="4" width="24" height="24" rx="6" fill="#e0313b"/><path d="M11 20h10l-1.5-2v-4a3.5 3.5 0 0 0-7 0v4z" fill="#fff"/><circle cx="16" cy="22.5" r="1.5" fill="#fff"/>',
+    key:'<rect x="4" y="4" width="24" height="24" rx="6" fill="#1d3aa6"/><circle cx="13" cy="16" r="4" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M17 16h7v3M21 16v2" stroke="#fff" stroke-width="2.2" fill="none"/>',
+    house:'<rect x="4" y="4" width="24" height="24" rx="6" fill="#1d3aa6"/><path d="M9 16l7-6 7 6v7H9z" fill="#fff"/>'
+  };
+  var TOOLS=[
+    {id:'quittance',t:'Quittance de loyer',d:'Le reçu du mois, quand tout est payé.',i:'doc',on:1},
+    {id:'recu-partiel',t:'Reçu de paiement partiel',d:'Quand le locataire n’a payé qu’une partie.',i:'half',on:1},
+    {id:'revision',t:'Révision du loyer',d:'Calculer la hausse annuelle autorisée.',i:'up',on:1},
+    {id:'relance',t:'Relance loyer impayé',d:'La lettre, du rappel aimable à la mise en demeure.',i:'bell',on:1},
+    {id:'attestation',t:'Attestation de loyer',d:'Pour la CAF ou la banque du locataire.',i:'doc',on:1},
+    {id:'charges',t:'Régularisation des charges',d:'Ce que le locataire doit en plus, ou ce qu’on lui rend.',i:'doc',on:1},
+    {id:'depot',t:'Rendre le dépôt de garantie',d:'Délais, retenues et lettre.',i:'key',on:1},
+    {id:'bail',t:'Bail de location',d:'Le contrat, vide ou meublé.',i:'doc',on:1},
+    {id:'edl',t:'État des lieux',d:'À l’entrée et à la sortie.',i:'house',on:1},
+    {id:'louable',t:'Mon logement est-il louable ?',d:'Diagnostics, DPE, décence : la check-list.',i:'house'}
+  ];
+  var byId={};TOOLS.forEach(function(x){byId[x.id]=x});
+  $('tiles').innerHTML=TOOLS.map(function(x){
+    var inner='<svg viewBox="0 0 32 32" aria-hidden="true">'+ICO[x.i]+'</svg><b>'+x.t+'</b><span>'+x.d+'</span><em>'+(x.on?'Gratuit':'Bientôt')+'</em>';
+    return x.on?'<a class="tile" href="#'+x.id+'">'+inner+'</a>':'<div class="tile off">'+inner+'</div>';
+  }).join('');
+  var ROAD=[
+    ['Avant de louer','Vérifier que le logement peut être loué','Diagnostics obligatoires, logement décent. Un logement classé G au DPE ne peut plus être loué depuis 2025.',['louable']],
+    ['À la signature','Signer le bail','Le contrat qui fixe le loyer, les charges et la durée : 3 ans en location vide, 1 an en meublé.',['bail']],
+    ['À la signature','Faire l’état des lieux d’entrée','La photo du logement le jour où le locataire arrive. Il vous protégera au départ.',['edl']],
+    ['Chaque mois','Donner la quittance','Le locataire peut vous la demander, et elle doit être gratuite. Pour la CAF ou sa banque, il vous demandera parfois une attestation de loyer.',['quittance','recu-partiel','attestation']],
+    ['Chaque année','Réviser le loyer','Si le bail le prévoit, une fois par an, selon l’indice officiel des loyers.',['revision']],
+    ['Chaque année','Régulariser les charges','Comparer les charges payées chaque mois avec les dépenses réelles.',['charges']],
+    ['En cas de souci','Loyer en retard','Réagir vite, par écrit, avec le bon ton.',['relance']],
+    ['Au départ','Rendre le dépôt de garantie','État des lieux de sortie, retenues justifiées, et un délai à respecter.',['edl','depot']]
+  ];
+  $('road').innerHTML=ROAD.map(function(r){
+    return '<li><div class="ph">'+r[0]+'</div><div><h3>'+r[1]+'</h3><p>'+r[2]+'</p><div class="go">'+r[3].map(function(id){var x=byId[id];
+      return x.on?'<a href="#'+id+'">'+x.t+' →</a>':'<span>'+x.t+' · bientôt</span>'}).join('')+'</div></div></li>';
+  }).join('');
+
+  // ---- Lettres et emails (partagé) ----
+  function letterHTML(L){
+    var lines=function(a){return a.map(function(l,i){return i?esc(l):'<b>'+esc(l)+'</b>'}).join('<br>')};
+    return '<div>'+lines(L.from)+'</div><div class="to">'+lines(L.to)+'<br><br>'+esc(L.lieuDate)+'</div>'+
+      (L.mention?'<p class="mention">'+esc(L.mention)+'</p>':'')+'<p class="obj">Objet : '+esc(L.objet)+'</p>'+
+      L.paras.map(function(p){return p.indexOf('\n')>-1?'<div class="calc">'+p.split('\n').map(function(l){return '<div>'+esc(l)+'</div>'}).join('')+'</div>':'<p>'+esc(p)+'</p>'}).join('')+
+      (S.sig?'<img class="sigimg sn" alt="Signature" src="'+S.sig+'">':'')+'<p class="sn">'+esc(L.nom)+'</p>';
+  }
+  var MAIL={};
+  function mailBox(id,key,qui){
+    $(id).innerHTML='<h3>Envoyer par email</h3><label><span>Email '+qui+'</span><input type="email" data-k="'+key+'" id="'+id+'To" autocomplete="off"></label>'+
+      '<div class="tools"><a class="btn" id="'+id+'Go" href="#">Ouvrir dans ma messagerie</a><button type="button" class="btn" id="'+id+'Copy">Copier le message</button></div>'+
+      '<p class="hint" id="'+id+'Note"></p><details><summary>Voir le message</summary><pre id="'+id+'Txt"></pre></details>';
+    $(id+'Copy').addEventListener('click',function(){
+      var m=MAIL[id];if(!m)return;var t='Objet : '+m.subject+'\n\n'+m.body;
+      try{navigator.clipboard.writeText(t).then(function(){$(id+'Note').textContent='Message copié. Collez-le dans votre messagerie et joignez le PDF.'},function(){$(id+'Note').textContent='Copie impossible ici : ouvrez « Voir le message » et copiez-le à la main.'})}
+      catch(e){$(id+'Note').textContent='Copie impossible ici : ouvrez « Voir le message » et copiez-le à la main.'}
+    });
+  }
+  function setMail(id,m){
+    MAIL[id]=m;var to=$(id+'To').value.trim();
+    $(id+'Go').href='mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent(m.subject)+'&body='+encodeURIComponent(m.body);
+    $(id+'Txt').textContent='À : '+(to||'…')+'\nObjet : '+m.subject+'\n\n'+m.body;
+    $(id+'Note').textContent=(m.note?m.note+' ':'')+'Téléchargez d\u2019abord le PDF, puis joignez-le au message.';
+  }
+  function plain(L){return L.paras.join('\n\n')+'\n\n'+(L.nom||'')}
+  mailBox('qMail','lEmail','du locataire');mailBox('rMail','lEmail','du locataire');mailBox('kMail','lEmail','du destinataire');mailBox('aMail','lEmail','du locataire');mailBox('dMail','lEmail','du locataire');mailBox('cMail','lEmail','du locataire');mailBox('eMail','lEmail','du locataire');mailBox('blMail','lEmail','du locataire');
+  function refreshAll(){render();renderRev();renderRel();renderAtt();renderDep();renderCh();renderEdl();renderBail()}
+
+  // ---- Révision du loyer ----
+  var nx=new Date(now.getFullYear(),now.getMonth()+1,1);
+  var RD={rLoyer:S.loyer||'650',rTri:'3',rDate:iso(nx),rZone:'m',rDpe:'D',rClause:true,rDateL:iso(now)};
+  Object.keys(RD).forEach(function(k){if(S[k]===undefined||S[k]==='')S[k]=RD[k]});
+  ['rLoyer','rTri','rDate','rZone','rDpe','rDateL'].forEach(function(k){$(k).value=S[k];
+    var f=function(){S[k]=$(k).value;save();renderRev()};$(k).addEventListener('input',f);$(k).addEventListener('change',f)});
+  document.querySelectorAll('[data-k]').forEach(function(el){el.value=S[el.dataset.k]||'';var f=function(){S[el.dataset.k]=el.value;save();refreshAll()};el.addEventListener('input',f)});
+  $('rClY').addEventListener('click',function(){S.rClause=true;save();renderRev()});
+  $('rClN').addEventListener('click',function(){S.rClause=false;save();renderRev()});
+  function Rst(){return {clause:S.rClause!==false,loyer:S.rLoyer,tri:S.rTri,date:S.rDate,zone:S.rZone,dpe:S.rDpe,dateL:S.rDateL}}
+  var lastRev=null;
+  function renderRev(){
+    var R=Rst(),r=Q.revision(R);lastRev=r;
+    $('rClY').setAttribute('aria-pressed',R.clause);$('rClN').setAttribute('aria-pressed',!R.clause);
+    $('rDl').hidden=$('rApply').hidden=$('rMail').hidden=!r.ok;
+    if(!r.ok){
+      $('rRes').className='result stop';$('rRes').innerHTML='<b>'+esc(r.titre)+'</b>'+esc(r.txt);
+      $('rPaper').classList.add('dim');return;
+    }
+    $('rPaper').classList.remove('dim');
+    $('rRes').className='result';
+    $('rRes').innerHTML='<small>Nouveau loyer hors charges, à partir du '+esc(Q.dLong(r.effet))+'</small><div class="big">'+esc(Q.eur(r.nouveau))+'</div>'+
+      '<span class="plus">+'+esc(Q.eur(r.delta))+' par mois · +'+esc(Q.eur(Math.round(r.delta*1200)/100))+' par an</span>'+
+      '<p class="det">Hausse de '+r.pct.toFixed(2).replace('.',',')+' % : indice du '+esc(r.idxN.lib)+' ('+r.idxN.v.toFixed(2).replace('.',',')+') comparé à celui du '+esc(r.idxO.lib)+' ('+r.idxO.v.toFixed(2).replace('.',',')+').</p>'+
+      (r.retard?'<p class="warn">La date de révision est passée : la hausse s’applique à partir de la date de votre lettre, sans rattrapage des mois écoulés. Envoyez-la vite.</p>':'')+
+      (r.dpeInconnu?'<p class="warn">Vérifiez votre DPE : si le logement est classé F ou G, aucune hausse n’est permise.</p>':'');
+    var L=Q.lettreRevision(S,R,r);
+    $('rPaper').innerHTML=letterHTML(L);
+    setMail('rMail',{subject:'Révision annuelle du loyer',body:'Bonjour,\n\nComme le prévoit votre bail, votre loyer est révisé une fois par an selon l\u2019indice de référence des loyers publié par l\u2019Insee.\n\nÀ compter du '+Q.dLong(r.effet)+', le loyer hors charges passe de '+Q.eur(r.loyer)+' à '+Q.eur(r.nouveau)+' (+'+Q.eur(r.delta)+' par mois). Vous trouverez le détail du calcul dans le courrier joint.\n\nBien cordialement,\n'+(S.bNom||'')});
+  }
+  $('rDl').addEventListener('click',function(){
+    var R=Rst(),r=Q.revision(R);if(!r.ok)return;
+    if(!window.jspdf){$('rMsg').textContent='Le module PDF n\u2019a pas pu se charger. Rechargez la page.';return}
+    if(!S.bNom||!S.lNom){$('rMsg').textContent='Ajoutez votre nom et celui du locataire.';return}
+    var doc=Q.pdfLettre(window.jspdf.jsPDF,Q.lettreRevision(S,R,r),S.sig),fn='revision-loyer-'+R.date+'.pdf';
+    if(dl){dl.save({filename:fn,data:doc.output('blob')}).then(function(){$('rMsg').textContent='Lettre enregistrée : '+fn}).catch(function(e){$('rMsg').textContent=e&&e.code==='declined'?'Téléchargement annulé.':'Le téléchargement n\u2019est pas disponible ici.'})}
+    else{try{var u=URL.createObjectURL(doc.output('blob')),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();$('rMsg').textContent='Lettre prête : '+fn}catch(e){$('rMsg').textContent='Le téléchargement n\u2019est pas disponible ici.'}}
+  });
+  $('rApply').addEventListener('click',function(){
+    if(!lastRev||!lastRev.ok)return;
+    S.loyer=String(lastRev.nouveau).replace('.',',');S.rLoyer=S.loyer;$('rLoyer').value=S.loyer;save();renderRev();
+    $('rMsg').textContent='C\u2019est noté : vos prochaines quittances utiliseront '+Q.eur(lastRev.nouveau)+'.';
+  });
+
+  // ---- Relance loyer impayé ----
+  $('kMois').innerHTML=$('mois').innerHTML;
+  var KD={kNiv:'1',kMois:String(now.getMonth()),kAnnee:String(now.getFullYear()),kNb:'1',kMontant:'',kRecu:'',kApl:false,kDelai:'8',kRelDate:'',kDateL:iso(now)};
+  Object.keys(KD).forEach(function(k){if(S[k]===undefined)S[k]=KD[k]});
+  if(!S.kMontant){var mm=(parseFloat(String(S.loyer||'').replace(',','.'))||0)+(parseFloat(String(S.charges||'').replace(',','.'))||0);S.kMontant=mm?String(mm).replace('.',','):''}
+  var kIds=['kMois','kAnnee','kNb','kMontant','kRecu','kDelai','kRelDate','kDateL'];
+  kIds.forEach(function(k){$(k).value=S[k]||'';var f=function(){S[k]=$(k).value;save();renderRel()};$(k).addEventListener('input',f);$(k).addEventListener('change',f)});
+  $('kApl').checked=!!S.kApl;$('kApl').addEventListener('change',function(){S.kApl=$('kApl').checked;save();renderRel()});
+  document.querySelectorAll('[data-niv]').forEach(function(b){b.addEventListener('click',function(){S.kNiv=b.dataset.niv;save();renderRel()})});
+  var NIVH={'1':'Dès le premier retard. Lettre simple ou email : le ton reste cordial.','2':'Si le rappel n\u2019a rien donné. À envoyer en recommandé avec accusé de réception : c\u2019est votre preuve.','3':'Pour demander au garant d\u2019intervenir, comme son engagement de caution le prévoit.'};
+  function Kst(){return {niv:S.kNiv,mois:S.kMois,annee:S.kAnnee,nb:S.kNb,montant:S.kMontant,recu:S.kRecu,apl:S.kApl,delai:S.kDelai,relDate:S.kRelDate,dateL:S.kDateL}}
+  function renderRel(){
+    var K=Kst(),r=Q.relance(K),niv=K.niv||'1';
+    document.querySelectorAll('[data-niv]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.niv===niv)});
+    $('kNivHint').textContent=NIVH[niv];$('kMedFs').hidden=niv!=='2';$('kGarFs').hidden=niv!=='3';
+    $('kTotal').textContent=Q.eur(r.dette);
+    var w='';
+    if(r.caf)w+='<p class="warn"><b>À faire :</b> la dette atteint deux mois de loyer et votre locataire touche une aide au logement. Vous avez 2 mois pour signaler l\u2019impayé à la CAF (ou à la MSA), sinon vous risquez une amende.</p>';
+    else if(K.apl)w+='<p class="warn">Si la dette atteint deux mois de loyer, vous devrez signaler l\u2019impayé à la CAF dans les 2 mois.</p>';
+    if(niv==='2')w+='<p class="warn">Envoyez cette lettre en recommandé avec accusé de réception. Un email seul ne prouve rien.</p>';
+    if(niv==='3'&&!S.gNom)w+='<p class="warn">Indiquez le nom et l\u2019adresse du garant.</p>';
+    $('kRes').className='result';
+    $('kRes').innerHTML='<small>Somme à réclamer</small><div class="big">'+esc(Q.eur(r.dette))+'</div><p class="det">'+esc(r.pp.txt.charAt(0).toUpperCase()+r.pp.txt.slice(1))+' · '+r.n+' mois</p>'+w;
+    var L=Q.lettreRelance(S,K,r);$('kPaper').innerHTML=letterHTML(L);
+    var mb={'1':{subject:'Rappel : loyer non réglé',body:plain(L)},
+      '2':{subject:'Mise en demeure de payer – copie',body:'Bonjour,\n\nVous trouverez ci-joint la copie de la mise en demeure qui vous est adressée ce jour par lettre recommandée avec accusé de réception, concernant un impayé de '+Q.eur(r.dette)+'.\n\nCordialement,\n'+(S.bNom||''),note:'Le recommandé reste obligatoire : l\u2019email n\u2019est qu\u2019une copie.'},
+      '3':{subject:'Impayés de loyer de '+(S.lNom||'votre proche'),body:plain(L)}}[niv];
+    $('kMailTo').dataset.k=niv==='3'?'gEmail':'lEmail';$('kMailTo').value=S[$('kMailTo').dataset.k]||'';
+    $('kMail').querySelector('span').textContent=niv==='3'?'Email du garant':'Email du locataire';
+    setMail('kMail',mb);
+  }
+  $('kDl').addEventListener('click',function(){
+    var K=Kst(),r=Q.relance(K);
+    if(!window.jspdf){$('kMsg').textContent='Le module PDF n\u2019a pas pu se charger. Rechargez la page.';return}
+    if(!r.dette){$('kMsg').textContent='Indiquez le montant dû.';return}
+    if(!S.bNom||!S.lNom){$('kMsg').textContent='Ajoutez votre nom et celui du locataire.';return}
+    var doc=Q.pdfLettre(window.jspdf.jsPDF,Q.lettreRelance(S,K,r),S.sig),fn={'1':'rappel-loyer','2':'mise-en-demeure','3':'lettre-garant'}[K.niv||'1']+'-'+(K.dateL||'')+'.pdf';
+    if(dl){dl.save({filename:fn,data:doc.output('blob')}).then(function(){$('kMsg').textContent='Lettre enregistrée : '+fn}).catch(function(e){$('kMsg').textContent=e&&e.code==='declined'?'Téléchargement annulé.':'Le téléchargement n\u2019est pas disponible ici.'})}
+    else{try{var u=URL.createObjectURL(doc.output('blob')),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();$('kMsg').textContent='Lettre prête : '+fn}catch(e){$('kMsg').textContent='Le téléchargement n\u2019est pas disponible ici.'}}
+  });
+
+  // ---- Outil générique : enregistrer un PDF ----
+  function savePdf(doc,fn,msgId){
+    if(dl){dl.save({filename:fn,data:doc.output('blob')}).then(function(){$(msgId).textContent='PDF enregistré : '+fn}).catch(function(e){$(msgId).textContent=e&&e.code==='declined'?'Téléchargement annulé.':'Le téléchargement n\u2019est pas disponible ici.'})}
+    else{try{var u=URL.createObjectURL(doc.output('blob')),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();$(msgId).textContent='PDF prêt : '+fn}catch(e){$(msgId).textContent='Le téléchargement n\u2019est pas disponible ici.'}}
+  }
+  function bindSimple(keys,fn){keys.forEach(function(k){$(k).value=S[k]||'';var f=function(){S[k]=$(k).value;save();fn()};$(k).addEventListener('input',f);$(k).addEventListener('change',f)})}
+
+  // ---- Attestation de loyer ----
+  if(S.aType===undefined){S.aType='vide';S.aEntree='';S.aJour=true;S.aDate=iso(now)}
+  bindSimple(['aType','aEntree','aDate'],function(){renderAtt()});
+  $('aJour').checked=!!S.aJour;$('aJour').addEventListener('change',function(){S.aJour=$('aJour').checked;save();renderAtt()});
+  function Ast(){return {type:S.aType,entree:S.aEntree,aJour:S.aJour,date:S.aDate}}
+  function renderAtt(){
+    var T=Q.attestation(S,Ast());
+    $('aPaper').innerHTML='<h2>'+esc(T.titre)+'</h2><div style="height:18px"></div>'+T.paras.map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+
+      '<div class="fin"><div></div><div><p class="fait">'+esc(T.fait)+'</p>'+(S.sig?'<img class="sigimg" alt="Signature" src="'+S.sig+'">':'')+'<p>'+esc(T.nom)+'</p></div></div><p class="foot">'+esc(T.foot)+'</p>';
+    setMail('aMail',{subject:'Attestation de loyer',body:'Bonjour,\n\nVeuillez trouver ci-joint l\u2019attestation de loyer que vous m\u2019avez demandée.\n\nBien cordialement,\n'+(S.bNom||'')});
+  }
+  $('aDl').addEventListener('click',function(){
+    if(!window.jspdf){$('aMsg').textContent='Le module PDF n\u2019a pas pu se charger. Rechargez la page.';return}
+    if(!S.bNom||!S.lNom||!S.loyer){$('aMsg').textContent='Ajoutez votre nom, celui du locataire et le loyer.';return}
+    savePdf(Q.pdfAttest(window.jspdf.jsPDF,Q.attestation(S,Ast()),S.sig),'attestation-loyer-'+(S.aDate||'')+'.pdf','aMsg');
+  });
+
+  // ---- Dépôt de garantie ----
+  if(S.dType===undefined){S.dType='vide';S.dVerse=S.loyer||'';S.dCles='';S.dConf=true;S.dRet=[];S.dCopro=false;S.dProv='20';S.dRest=iso(now);S.dMode='virement';S.dDateL=iso(now)}
+  bindSimple(['dType','dVerse','dCles','dProv','dRest','dMode','dDateL'],function(){renderDep()});
+  $('dCopro').checked=!!S.dCopro;$('dCopro').addEventListener('change',function(){S.dCopro=$('dCopro').checked;save();renderDep()});
+  $('dConfY').addEventListener('click',function(){S.dConf=true;save();renderDep()});
+  $('dConfN').addEventListener('click',function(){S.dConf=false;save();renderDep()});
+  function drawRet(){
+    $('dRetList').innerHTML=(S.dRet||[]).map(function(x,i){return '<div class="retrow"><input aria-label="Motif" placeholder="Motif (ex. trou dans le mur)" data-ri="'+i+'" data-rf="m" value="'+esc(x.m||'')+'"><input aria-label="Montant" placeholder="€" inputmode="decimal" data-ri="'+i+'" data-rf="v" value="'+esc(x.v||'')+'"><button type="button" class="rm" data-rm="'+i+'" aria-label="Supprimer">×</button></div>'}).join('');
+  }
+  $('dRetList').addEventListener('input',function(e){var t=e.target;if(t.dataset.ri===undefined)return;S.dRet[+t.dataset.ri][t.dataset.rf]=t.value;save();renderDep()});
+  $('dRetList').addEventListener('click',function(e){var t=e.target.closest('[data-rm]');if(!t)return;S.dRet.splice(+t.dataset.rm,1);save();drawRet();renderDep()});
+  $('dRetAdd').addEventListener('click',function(){S.dRet=S.dRet||[];S.dRet.push({m:'',v:''});save();drawRet();renderDep();var ins=$('dRetList').querySelectorAll('input[data-rf="m"]');if(ins.length)ins[ins.length-1].focus()});
+  drawRet();
+  function Dst(){return {type:S.dType,loyer:S.loyer,verse:S.dVerse,cles:S.dCles,conforme:S.dConf!==false,ret:S.dRet||[],copro:S.dCopro,prov:S.dProv,rest:S.dRest,mode:S.dMode,dateL:S.dDateL}}
+  function renderDep(){
+    var D=Dst(),r=Q.depot(D);
+    $('dConfY').setAttribute('aria-pressed',D.conforme);$('dConfN').setAttribute('aria-pressed',!D.conforme);$('dProvBox').hidden=!D.copro;
+    var w='';
+    if(!D.cles)w+='<p class="warn">Indiquez la date de remise des clés pour connaître votre date limite.</p>';
+    if(r.k)w+='<p class="warn"><b>En retard :</b> la date limite était le '+esc(Q.dLong(r.lim))+'. La loi ajoute '+r.k+' × 10 % du loyer hors charges, soit '+esc(Q.eur(r.pen))+', déjà inclus ci-dessus. Pas de pénalité si le retard vient d\u2019une nouvelle adresse non transmise par le locataire.</p>';
+    if(r.trop)w+='<p class="warn">Le dépôt versé dépasse le maximum légal ('+(D.type==='meuble'?'2 mois':'1 mois')+' de loyer hors charges, soit '+esc(Q.eur(r.plafond))+').</p>';
+    if(r.depasse)w+='<p class="warn">Les retenues dépassent le dépôt : il reste '+esc(Q.eur(r.manque))+' à réclamer au locataire.</p>';
+    if(r.ret.length)w+='<p class="warn">Gardez les preuves de chaque retenue (devis, factures, photos, états des lieux) : sans elles, le locataire peut les contester.</p>';
+    $('dRes').className='result';
+    $('dRes').innerHTML='<small>À rendre au locataire</small><div class="big">'+esc(Q.eur(r.aRendre))+'</div>'+
+      (r.lim?'<span class="plus" style="background:#eef1fb;color:#1d3aa6">Au plus tard le '+esc(Q.dLong(r.lim))+'</span>':'')+
+      '<p class="det">Dépôt '+esc(Q.eur(r.verse))+(r.totRet?' · retenues '+esc(Q.eur(r.totRet)):'')+(r.prov?' · provision copropriété '+esc(Q.eur(r.prov)):'')+'</p>'+w;
+    var L=Q.lettreDepot(S,D,r);$('dPaper').innerHTML=letterHTML(L);
+    setMail('dMail',{subject:'Restitution de votre dépôt de garantie',body:plain(L)});
+  }
+  $('dDl').addEventListener('click',function(){
+    if(!window.jspdf){$('dMsg').textContent='Le module PDF n\u2019a pas pu se charger. Rechargez la page.';return}
+    if(!S.bNom||!S.lNom||!num0(S.dVerse)){$('dMsg').textContent='Ajoutez votre nom, celui du locataire et le dépôt versé.';return}
+    var D=Dst();savePdf(Q.pdfLettre(window.jspdf.jsPDF,Q.lettreDepot(S,D,Q.depot(D)),S.sig),'depot-de-garantie-'+(D.dateL||'')+'.pdf','dMsg');
+  });
+  function num0(v){return parseFloat(String(v||'').replace(',','.'))||0}
+
+  // ---- Régularisation des charges ----
+  if(S.cAnnee===undefined){var py=now.getFullYear()-1;S.cAnnee=String(py);S.cProv=S.charges||'';S.cDu=py+'-01-01';S.cAu=py+'-12-31';S.cNbMois='';S.cPro=true;
+    S.cDep=[{m:'Charges de copropriété récupérables',v:''},{m:'Taxe d\u2019enlèvement des ordures ménagères',v:''}];S.cMode='loyer';S.cDateL=iso(now);S.cAdj=true}
+  bindSimple(['cAnnee','cProv','cDu','cAu','cNbMois','cMode','cDateL'],function(){renderCh()});
+  $('cAnnee').addEventListener('change',function(){var y=$('cAnnee').value;if(/^\d{4}$/.test(y)){S.cDu=y+'-01-01';S.cAu=y+'-12-31';$('cDu').value=S.cDu;$('cAu').value=S.cAu;save();renderCh()}});
+  [['cPro','cPro'],['cAdj','cAdj']].forEach(function(a){$(a[0]).checked=!!S[a[1]];$(a[0]).addEventListener('change',function(){S[a[1]]=$(a[0]).checked;save();renderCh()})});
+  var CPRE=['Eau froide','Chauffage collectif','Entretien des parties communes','Ascenseur','Électricité des parties communes'];
+  function drawDep(){
+    $('cDepList').innerHTML=(S.cDep||[]).map(function(x,i){return '<div class="retrow"><input aria-label="Nature" placeholder="Nature de la charge" data-ci="'+i+'" data-cf="m" value="'+esc(x.m||'')+'"><input aria-label="Montant annuel" placeholder="€" inputmode="decimal" data-ci="'+i+'" data-cf="v" value="'+esc(x.v||'')+'"><button type="button" class="rm" data-crm="'+i+'" aria-label="Supprimer">×</button></div>'}).join('');
+    $('cChips').innerHTML=CPRE.filter(function(c){return !(S.cDep||[]).some(function(x){return x.m===c})}).map(function(c){return '<button type="button" class="chip" data-chip="'+esc(c)+'">+ '+esc(c)+'</button>'}).join('');
+  }
+  $('cDepList').addEventListener('input',function(e){var t=e.target;if(t.dataset.ci===undefined)return;S.cDep[+t.dataset.ci][t.dataset.cf]=t.value;save();renderCh()});
+  $('cDepList').addEventListener('click',function(e){var t=e.target.closest('[data-crm]');if(!t)return;S.cDep.splice(+t.dataset.crm,1);save();drawDep();renderCh()});
+  $('cChips').addEventListener('click',function(e){var t=e.target.closest('[data-chip]');if(!t)return;S.cDep.push({m:t.dataset.chip,v:''});save();drawDep();renderCh();var ins=$('cDepList').querySelectorAll('input[data-cf="v"]');ins[ins.length-1].focus()});
+  $('cDepAdd').addEventListener('click',function(){S.cDep.push({m:'',v:''});save();drawDep();renderCh();var ins=$('cDepList').querySelectorAll('input[data-cf="m"]');ins[ins.length-1].focus()});
+  drawDep();
+  function Cst(){return {annee:S.cAnnee,du:S.cDu,au:S.cAu,prorata:S.cPro,dep:S.cDep,provision:S.cProv,nbMois:S.cNbMois,dateL:S.cDateL,mode:S.cMode,ajuste:S.cAdj}}
+  function renderCh(){
+    var C=Cst(),r=Q.charges(C),w='';
+    if(r.tardif)w+='<p class="warn">Régularisation tardive : l\u2019année suivante est terminée. Si le locataire le demande, il peut payer en 12 mensualités.</p>';
+    if(r.prescrit)w+='<p class="warn">Charges anciennes : au-delà de 3 ans, le locataire peut refuser de payer (prescription).</p>';
+    if(!r.reel)w+='<p class="warn">Ajoutez les montants des dépenses réelles de l\u2019année.</p>';
+    $('cRes').className='result';
+    $('cRes').innerHTML='<small>'+(r.solde>=0?'Le locataire vous doit':'Vous devez rembourser au locataire')+'</small><div class="big">'+esc(Q.eur(Math.abs(r.solde)))+'</div>'+
+      '<p class="det">Charges réelles '+esc(Q.eur(r.reel))+' − provisions versées '+esc(Q.eur(r.prov))+(r.nouvelle?' · provision conseillée : '+esc(Q.eur(r.nouvelle))+' par mois':'')+'</p>'+
+      '<p class="det">Envoyez ce décompte au moins un mois avant de régulariser, soit avec le loyer de '+esc(r.regMois)+'.</p>'+w;
+    var L=Q.lettreCharges(S,C,r);$('cPaper').innerHTML=letterHTML(L);
+    setMail('cMail',{subject:'Régularisation des charges '+r.y,body:plain(L)});
+  }
+  $('cDl').addEventListener('click',function(){
+    if(!window.jspdf){$('cMsg').textContent='Le module PDF n\u2019a pas pu se charger. Rechargez la page.';return}
+    var C=Cst(),r=Q.charges(C);
+    if(!S.bNom||!S.lNom||!r.reel){$('cMsg').textContent='Ajoutez votre nom, celui du locataire et les dépenses.';return}
+    savePdf(Q.pdfLettre(window.jspdf.jsPDF,Q.lettreCharges(S,C,r),S.sig),'regularisation-charges-'+r.y+'.pdf','cMsg');
+  });
+
+  // ---- Documents longs : aperçu HTML ----
+  function blocksHTML(B){
+    return B.map(function(b){
+      if(b.h1)return '<h2>'+esc(b.h1)+'</h2>';
+      if(b.sub)return '<p class="per">'+esc(b.sub)+'</p>';
+      if(b.h2)return '<h3 class="dh2">'+esc(b.h2)+'</h3>';
+      if(b.h3)return '<h4 class="dh3">'+esc(b.h3)+'</h4>';
+      if(b.p!==undefined)return '<p'+(b.small?' class="sm"':'')+(b.bold?' style="font-weight:700"':'')+'>'+esc(b.p).replace(/\n/g,'<br>')+'</p>';
+      if(b.kv)return '<table class="kv">'+b.kv.map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1]||'—')+'</td></tr>'}).join('')+'</table>';
+      if(b.table)return '<table class="dt"><tr>'+b.table.head.map(function(h){return '<th>'+esc(h)+'</th>'}).join('')+'</tr>'+b.table.rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+esc(c||'')+'</td>'}).join('')+'</tr>'}).join('')+'</table>';
+      if(b.sign)return (b.fait?'<p>'+esc(b.fait)+'</p>':'')+'<div class="signs">'+b.sign.map(function(l,i){return '<div><b>'+esc(l)+'</b>'+(i===0&&b.sig?'<img class="sigimg" alt="" src="'+b.sig+'">':'')+'</div>'}).join('')+'</div>';
+      return '';
+    }).join('');
+  }
+  // ---- Éditeur de listes simple ----
+  function listEditor(box,key,fields,onChange){
+    function draw(){$(box).innerHTML=(S[key]||[]).map(function(x,i){return '<div class="lrow" style="grid-template-columns:'+fields.map(function(f){return f.w}).join(' ')+' 46px">'+
+      fields.map(function(f){return '<input aria-label="'+esc(f.ph)+'" placeholder="'+esc(f.ph)+'"'+(f.num?' inputmode="decimal"':'')+' data-li="'+i+'" data-lf="'+f.f+'" value="'+esc(x[f.f]||'')+'">'}).join('')+
+      '<button type="button" class="rm" data-lrm="'+i+'" aria-label="Supprimer">×</button></div>'}).join('')}
+    $(box).addEventListener('input',function(e){var t=e.target;if(t.dataset.li===undefined)return;S[key][+t.dataset.li][t.dataset.lf]=t.value;save();onChange()});
+    $(box).addEventListener('click',function(e){var t=e.target.closest('[data-lrm]');if(!t)return;S[key].splice(+t.dataset.lrm,1);save();draw();onChange()});
+    return draw;
+  }
+
+  // ---- État des lieux ----
+  var BASEI=['Sols','Murs','Plafond','Porte','Fenêtres et volets','Prises et interrupteurs','Éclairage','Chauffage'];
+  var ROOMT={'Entrée / couloir':BASEI,'Séjour':BASEI,'Chambre':BASEI.concat(['Placard']),'Cuisine':BASEI.concat(['Évier et robinetterie','Plan de travail','Placards','Plaques et four','Hotte','Réfrigérateur']),
+    'Salle de bain':BASEI.concat(['Lavabo et robinetterie','Douche ou baignoire','Joints et faïence','Ventilation','Miroir']),'WC':['Sols','Murs','Plafond','Porte','Cuvette et abattant','Chasse d\u2019eau','Ventilation'],
+    'Balcon / terrasse':['Sol','Garde-corps','Éclairage'],'Cave':['Porte','Sol','Murs','Éclairage'],'Parking / garage':['Porte ou barrière','Sol','Éclairage']};
+  function newRoom(n){return {n:n,items:(ROOMT[n]||BASEI).map(function(e){return {e:e,s:'',c:''}})}}
+  if(S.eType===undefined){S.eType='entree';S.eDate=iso(now);S.eDateIn='';S.eMeuble=false;S.eObs='';
+    S.eCpt=[{t:'Électricité',n:'',i:''},{t:'Eau froide',n:'',i:''}];S.eCles=[{t:'Porte d\u2019entrée',nb:''},{t:'Boîte aux lettres',nb:''}];
+    S.eRooms=['Entrée / couloir','Séjour','Chambre','Cuisine','Salle de bain','WC'].map(newRoom);S.eSnap=null}
+  bindSimple(['eDate','eDateIn','eObs'],function(){renderEdl()});
+  $('eMeuble').checked=!!S.eMeuble;$('eMeuble').addEventListener('change',function(){S.eMeuble=$('eMeuble').checked;save();renderEdl()});
+  $('eTypeIn').addEventListener('click',function(){S.eType='entree';save();drawRooms();renderEdl()});
+  $('eTypeOut').addEventListener('click',function(){S.eType='sortie';if(S.eSnap&&!S.eDateIn)S.eDateIn=S.eSnap.date||'';$('eDateIn').value=S.eDateIn||'';save();drawRooms();renderEdl()});
+  var drawCpt=listEditor('eCptList','eCpt',[{f:'t',ph:'Compteur',w:'minmax(0,1.2fr)'},{f:'n',ph:'N°',w:'minmax(0,.8fr)'},{f:'i',ph:'Index',w:'minmax(0,.8fr)',num:1}],function(){renderEdl()});
+  var drawCles=listEditor('eClesList','eCles',[{f:'t',ph:'Clé, badge, télécommande…',w:'minmax(0,1fr)'},{f:'nb',ph:'Nombre',w:'6em',num:1}],function(){renderEdl()});
+  $('eCptAdd').addEventListener('click',function(){S.eCpt.push({t:'',n:'',i:''});save();drawCpt();renderEdl()});
+  $('eClesAdd').addEventListener('click',function(){S.eCles.push({t:'',nb:''});save();drawCles();renderEdl()});
+  function snapState(rn,e){if(!S.eSnap)return '';var r=S.eSnap.rooms.filter(function(x){return x.n===rn})[0];if(!r)return '';var it=r.items.filter(function(x){return x.e===e})[0];return it?it.s:''}
+  function drawRooms(){
+    var out=S.eType==='sortie';
+    $('eRooms').innerHTML=(S.eRooms||[]).map(function(r,i){
+      return '<div class="room"><div class="roomhead"><input aria-label="Nom de la pièce" data-rn="'+i+'" value="'+esc(r.n)+'"><button type="button" class="rm" data-rrm="'+i+'" aria-label="Supprimer la pièce">×</button></div>'+
+        r.items.map(function(it,j){var ps=out?snapState(r.n,it.e):'';
+          return '<div class="irow"><input aria-label="Élément" data-ri="'+i+'" data-ii="'+j+'" data-f="e" value="'+esc(it.e)+'">'+
+          '<select aria-label="État" data-ri="'+i+'" data-ii="'+j+'" data-f="s"><option value="">État…</option>'+Q.ETATS.map(function(o){return '<option'+(o===it.s?' selected':'')+'>'+o+'</option>'}).join('')+'</select>'+
+          '<input aria-label="Observations" placeholder="Observations" data-ri="'+i+'" data-ii="'+j+'" data-f="c" value="'+esc(it.c||'')+'">'+
+          '<button type="button" class="rm" data-irm="'+i+'_'+j+'" aria-label="Supprimer">×</button>'+(out&&ps?'<small class="was">À l\u2019entrée : '+esc(ps)+'</small>':'')+'</div>'}).join('')+
+        '<button type="button" class="chip" data-iadd="'+i+'">+ Élément</button></div>'}).join('');
+    $('eRoomChips').innerHTML=Object.keys(ROOMT).map(function(n){return '<button type="button" class="chip" data-radd="'+esc(n)+'">+ '+esc(n)+'</button>'}).join('');
+  }
+  $('eRooms').addEventListener('input',function(e){var t=e.target;
+    if(t.dataset.rn!==undefined){S.eRooms[+t.dataset.rn].n=t.value}
+    else if(t.dataset.ri!==undefined){S.eRooms[+t.dataset.ri].items[+t.dataset.ii][t.dataset.f]=t.value}else return;save();renderEdl()});
+  $('eRooms').addEventListener('change',function(e){var t=e.target;if(t.tagName==='SELECT'){S.eRooms[+t.dataset.ri].items[+t.dataset.ii].s=t.value;save();renderEdl()}});
+  $('eRooms').addEventListener('click',function(e){var t;
+    if(t=e.target.closest('[data-rrm]')){S.eRooms.splice(+t.dataset.rrm,1)}
+    else if(t=e.target.closest('[data-irm]')){var a=t.dataset.irm.split('_');S.eRooms[+a[0]].items.splice(+a[1],1)}
+    else if(t=e.target.closest('[data-iadd]')){S.eRooms[+t.dataset.iadd].items.push({e:'',s:'',c:''})}else return;
+    save();drawRooms();renderEdl()});
+  $('eRoomChips').addEventListener('click',function(e){var t=e.target.closest('[data-radd]');if(!t)return;var n=t.dataset.radd,c=S.eRooms.filter(function(r){return r.n.indexOf(n)===0}).length;
+    S.eRooms.push(newRoom(n));if(c)S.eRooms[S.eRooms.length-1].n=n+' '+(c+1);save();drawRooms();renderEdl()});
+  function Est(){return {type:S.eType,date:S.eDate,dateEntree:S.eDateIn,meuble:S.eMeuble,cpt:S.eCpt,cles:S.eCles,rooms:S.eRooms,obs:S.eObs}}
+  function renderEdl(){
+    var E=Est(),out=E.type==='sortie';
+    $('eTypeIn').setAttribute('aria-pressed',!out);$('eTypeOut').setAttribute('aria-pressed',out);$('eDateInBox').hidden=!out;$('eNewAdrBox').hidden=!out;
+    $('eSnapBox').innerHTML=out?(S.eSnap?'<p class="hint">État d\u2019entrée du '+esc(Q.dLong(S.eSnap.date))+' retrouvé : il s\u2019affiche sous chaque élément pour comparer.</p><button type="button" class="btn" id="eFromSnap">Reprendre les pièces de l\u2019entrée</button>':'<p class="hint">Aucun état des lieux d\u2019entrée enregistré sur cet appareil : remplissez la date d\u2019entrée et comparez avec votre exemplaire papier.</p>'):'';
+    var n=0,done=0,bad=0;(E.rooms||[]).forEach(function(r){r.items.forEach(function(it){if(!it.e)return;n++;if(it.s)done++;if(it.s==='Usé'||it.s==='Mauvais')bad++})});
+    $('eRes').className='result';
+    $('eRes').innerHTML='<small>'+(out?'État des lieux de sortie':'État des lieux d\u2019entrée')+'</small><div class="big">'+done+' / '+n+'</div><p class="det">éléments vérifiés dans '+(E.rooms||[]).length+' pièces'+(bad?' · '+bad+' usé(s) ou en mauvais état':'')+'</p>'+
+      (done<n?'<p class="warn">Il reste '+(n-done)+' élément(s) sans état.'+(out?'':' Sans description, un élément est présumé reçu en bon état : c\u2019est une source fréquente de litiges à la sortie.')+'</p>':'');
+    $('ePaper').innerHTML=blocksHTML(Q.edlDoc(S,E,out?S.eSnap:null));
+    setMail('eMail',{subject:'État des lieux '+(out?'de sortie':'d\u2019entrée'),body:'Bonjour,\n\nVeuillez trouver ci-joint l\u2019état des lieux '+(out?'de sortie':'d\u2019entrée')+' établi ensemble le '+Q.dLong(E.date)+'.\n\nBien cordialement,\n'+(S.bNom||'')});
+  }
+  document.addEventListener('click',function(e){if(e.target&&e.target.id==='eFromSnap'&&S.eSnap){
+    S.eRooms=JSON.parse(JSON.stringify(S.eSnap.rooms)).map(function(r){r.items.forEach(function(it){it.s='';it.c=''});return r});
+    S.eCles=JSON.parse(JSON.stringify(S.eSnap.cles||S.eCles));save();drawRooms();drawCles();renderEdl()}});
+  $('eDl').addEventListener('click',function(){
+    if(!window.jspdf){$('eMsg').textContent='Le module PDF n\u2019a pas pu se charger. Rechargez la page.';return}
+    if(!S.bNom||!S.lNom||!S.lAdr){$('eMsg').textContent='Ajoutez votre nom, celui du locataire et l\u2019adresse du logement.';return}
+    var E=Est(),out=E.type==='sortie';
+    if(!out){S.eSnap={date:E.date,rooms:JSON.parse(JSON.stringify(E.rooms)),cles:JSON.parse(JSON.stringify(E.cles))};save()}
+    savePdf(Q.pdfDoc(window.jspdf.jsPDF,Q.edlDoc(S,E,out?S.eSnap:null),{foot:'État des lieux '+(out?'de sortie':'d\u2019entrée')}),'etat-des-lieux-'+(out?'sortie':'entree')+'-'+(E.date||'')+'.pdf','eMsg');
+    if(!out)$('eMsg').textContent+=' · Gardé sur cet appareil pour comparer à la sortie.';
+  });
+  drawCpt();drawCles();drawRooms();
+
+  // ---- Bail ----
+  var blTxt=['blLoc','blFisc','blHab','blReg','blPer','blSurf','blPieces','blDest','blAutres','blEquip','blChauf','blEcs','blChaufRep','blPriv','blComm','blTic','blDpe','blEnAn','blEnMin','blEnMax','blDebut','blSign','blChMode','blDepot','blJour','blPayMode','blEchoir','blLref','blLmaj','blCompl','blComplJ','blPrecLoyer','blPrecDate','blPrecRev','blTravaux','blTravMt','blAutresCond','blQual'];
+  var blChk=['blEtud','blRp','blRev','blEncad','blPrec','blSolid','blClAss','blClTr','blClRp','blCaution','blElec15','blGaz15','blErp','blBruit','blPermis'];
+  $('blJour').innerHTML=Array.from({length:10},function(_,i){return '<option value="'+(i+1)+'">'+(i?i+1:'1er')+' du mois</option>'}).join('');
+  if(S.blType===undefined){var nm=new Date(now.getFullYear(),now.getMonth()+1,1);
+    Object.assign(S,{blType:'vide',blQual:'pp',blHab:'collectif',blReg:'copro',blPer:'1975 à 1989',blDest:'habitation',blChauf:'individuel',blEcs:'individuelle',blDebut:iso(nm),blSign:iso(now),
+      blChMode:'provisions',blDepot:S.loyer||'',blJour:'1',blPayMode:'virement',blEchoir:'echoir',blRev:true,blSolid:true,blMob:[]})}
+  bindSimple(blTxt,function(){renderBail()});
+  blChk.forEach(function(k){$(k).checked=!!S[k];$(k).addEventListener('change',function(){S[k]=$(k).checked;save();renderBail()})});
+  $('blVide').addEventListener('click',function(){S.blType='vide';if(S.blChMode==='forfait')S.blChMode='provisions';$('blChMode').value=S.blChMode;save();renderBail()});
+  $('blMeuble').addEventListener('click',function(){S.blType='meuble';save();renderBail()});
+  $('blMob').innerHTML=Q.MOBILIER.map(function(m,i){return '<label class="check"><input type="checkbox" data-mob="'+i+'"> <span>'+esc(m)+'</span></label>'}).join('');
+  $('blMob').addEventListener('change',function(e){var t=e.target;if(t.dataset.mob===undefined)return;S.blMob=S.blMob||[];S.blMob[+t.dataset.mob]=t.checked;save();renderBail()});
+  function Bst(){var B={};blTxt.concat(blChk).forEach(function(k){B[k.charAt(2).toLowerCase()+k.slice(3)]=S[k]});B.type=S.blType;B.mob=S.blMob||[];B.revDate='';return B}
+  function renderBail(){
+    var B=Bst(),meuble=B.type==='meuble';
+    $('blVide').setAttribute('aria-pressed',!meuble);$('blMeuble').setAttribute('aria-pressed',meuble);
+    $('blEtudBox').hidden=!meuble;$('blMobFs').hidden=!meuble;$('blEncadBox').hidden=!B.encad;$('blPrecBox').hidden=!B.prec;$('blChaufRepBox').hidden=B.chauf!=='collectif';$('blClRpBox').hidden=!B.rp;
+    (S.blMob||[]).forEach(function(v,i){var c=$('blMob').querySelector('[data-mob="'+i+'"]');if(c)c.checked=!!v});
+    var r=Q.irlRef(B.sign,S.rZone);$('blIrlHint').textContent=B.rev?(B.dpe==='F'||B.dpe==='G'?'Classe '+B.dpe+' : la révision est interdite, elle ne figurera pas au bail.':r?'Indice de référence à la signature : '+Q.triLib(r.t,r.y)+' ('+r.v.toFixed(2).replace('.',',')+').':''):'';
+    var c=Q.bailCheck(S,B),ok=!c.e.length;
+    $('blRes').className='result'+(ok?'':' stop');
+    $('blRes').innerHTML=(ok?'<small>Vérification</small><div class="big" style="font-size:34px">Prêt à signer</div>':'<b>'+c.e.length+' point'+(c.e.length>1?'s':'')+' à corriger</b>')+
+      c.e.map(function(x){return '<p class="warn" style="background:#fde8ea;color:#8a1520">'+esc(x)+'</p>'}).join('')+c.w.map(function(x){return '<p class="warn">'+esc(x)+'</p>'}).join('')+
+      '<p class="det"><b>À joindre au bail :</b></p><ul class="annex">'+Q.bailAnnexes(S,B).map(function(a){return '<li>'+esc(a)+'</li>'}).join('')+'</ul>'+
+      '<p class="det">La notice d\u2019information officielle se télécharge gratuitement sur service-public.fr.</p>';
+    $('blDl').disabled=!ok;$('blDl').style.opacity=ok?'':'.5';
+    $('blPaper').innerHTML=blocksHTML(Q.bailDoc(S,B));
+    setMail('blMail',{subject:'Votre contrat de location',body:'Bonjour,\n\nVeuillez trouver ci-joint le projet de contrat de location du logement situé '+(S.lAdr||'').replace(/\n/g,', ')+', ainsi que ses annexes. Prenez le temps de le relire avant la signature.\n\nBien cordialement,\n'+(S.bNom||'')});
+  }
+  $('blDl').addEventListener('click',function(){
+    if(!window.jspdf){$('blMsg').textContent='Le module PDF n\u2019a pas pu se charger. Rechargez la page.';return}
+    var B=Bst();if(Q.bailCheck(S,B).e.length){$('blMsg').textContent='Corrigez d\u2019abord les points signalés.';return}
+    savePdf(Q.pdfDoc(window.jspdf.jsPDF,Q.bailDoc(S,B),{foot:'Contrat de location – '+(S.lAdr||'').replace(/\n/g,', '),paraphe:true}),'bail-'+(B.type==='meuble'?'meuble':'vide')+'-'+(B.sign||'')+'.pdf','blMsg');
+  });
+
+  // ---- Pages légales ----
+  $('wipeBtn').addEventListener('click',function(){try{localStorage.removeItem(KEY)}catch(e){}$('wipeMsg').textContent='Données effacées. La page va se recharger.';setTimeout(function(){location.hash='accueil';location.reload()},1200)});
+
+  // ---- Navigation ----
+  function syncFields(){ids.forEach(function(k){$(k).value=S[k]||''});document.querySelectorAll('[data-k]').forEach(function(el){el.value=S[el.dataset.k]||''})}
+  function route(){
+    var h=(location.hash||'').slice(1),tool=h==='quittance'||h==='recu-partiel',rev=h==='revision',rel=h==='relance',att=h==='attestation',dep=h==='depot',chg=h==='charges',edl=h==='edl',bail=h==='bail',leg=h==='mentions'||h==='confidentialite';
+    $('v-accueil').hidden=tool||rev||rel||att||dep||chg||edl||bail||leg;$('v-legal').hidden=!leg;$('v-bail').hidden=!bail;$('v-charges').hidden=!chg;$('v-edl').hidden=!edl;$('v-outil').hidden=!tool;$('v-revision').hidden=!rev;$('v-relance').hidden=!rel;$('v-attestation').hidden=!att;$('v-depot').hidden=!dep;
+    syncFields();
+    if(tool){
+      S.partiel=h==='recu-partiel';save();render();
+      setTimeout(sizeSig,0);window.scrollTo(0,0);
+      document.title=(S.partiel?'Reçu de paiement partiel':'Quittance de loyer')+' – Proprio Serein';
+    }else if(rev){
+      renderRev();window.scrollTo(0,0);document.title='Révision du loyer – Proprio Serein';
+    }else if(att){
+      renderAtt();window.scrollTo(0,0);document.title='Attestation de loyer – Proprio Serein';
+    }else if(leg){
+      $(h).scrollIntoView();document.title=(h==='mentions'?'Mentions légales':'Confidentialité')+' – Proprio Serein';
+    }else if(bail){
+      renderBail();window.scrollTo(0,0);document.title='Bail de location – Proprio Serein';
+    }else if(edl){
+      drawCpt();drawCles();drawRooms();renderEdl();window.scrollTo(0,0);document.title='État des lieux – Proprio Serein';
+    }else if(chg){
+      drawDep();renderCh();window.scrollTo(0,0);document.title='Régularisation des charges – Proprio Serein';
+    }else if(dep){
+      drawRet();renderDep();window.scrollTo(0,0);document.title='Dépôt de garantie – Proprio Serein';
+    }else if(rel){
+      renderRel();window.scrollTo(0,0);document.title='Loyer impayé – Proprio Serein';
+    }else{
+      document.title='Proprio Serein – La paperasse de votre location';
+      var el=h&&h!=='accueil'?$(h):null;
+      if(el)el.scrollIntoView();else window.scrollTo(0,0);
+    }
+  }
+  window.addEventListener('hashchange',route);
+  render();route();
+}
+</script>
+</body>
+</html>
