@@ -1,4 +1,5 @@
-/* Indices de référence des loyers (Insee). Seul fichier à modifier chaque trimestre. */
+/* Indices de référence des loyers (Insee). Seul fichier à modifier chaque trimestre.
+   Mis à jour automatiquement après chaque publication trimestrielle de l'Insee. */
 window.IRL_DATA={
   maj:"3e trimestre 2026, publié le 15 octobre 2026. Prochaine publication : 15 janvier 2027.",
   m:[133.93,135.84,136.27,137.26,138.61,140.59,141.03,142.06,143.46,145.17,144.51,144.64,145.47,146.68,145.77,145.78,146.60,148.37,148.06],
