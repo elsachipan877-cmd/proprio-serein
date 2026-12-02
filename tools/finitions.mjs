@@ -25,6 +25,8 @@ for (const f of files) {
   h = h.replace("|\\.netlify\\.app$/.test(location.hostname)", "|\\.netlify\\.app$|\\.pages\\.dev$/.test(location.hostname)");
   if (process.env.CF_PAGES) h = h.replace('<p>Netlify, Inc., 101 2nd Street, Suite 575, San Francisco, CA 94105, États-Unis. Téléphone : +1 415 691 1573. Contact : privacy@netlify.com.</p>', '<p>Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis. Téléphone : +1 (650) 319-8930. Contact : privacyquestions@cloudflare.com.</p>');
   if (process.env.CF_PAGES) h = h.replace('Comme tout hébergeur, Netlify enregistre', 'Comme tout hébergeur, Cloudflare enregistre').replace('Ces données sont traitées par Netlify, situé aux États-Unis', 'Ces données sont traitées par Cloudflare, situé aux États-Unis');
+  // Typographie française : espace insécable avant ? ! : ; dans les titres (évite un « ? » seul en début de ligne)
+  h = h.replace(/(<h[1-3][^>]*>)([^<]*)(<\/h[1-3]>)/g, (m, a, b, c) => a + b.replace(/ ([?!:;])/g, '&nbsp;$1') + c);
   fs.writeFileSync(f, h);
 }
 if (fs.existsSync('robots.txt')) fs.writeFileSync('robots.txt', fs.readFileSync('robots.txt', 'utf8').replace('Disallow: /.netlify/\n', 'Disallow: /.netlify/\nDisallow: /api/\n'));
