@@ -20,6 +20,12 @@ for (const f of files) {
   h = h.replace('datePay:iso(new Date(now.getFullYear(),now.getMonth(),5))', 'datePay:iso(new Date(now.getFullYear(),now.getMonth(),Math.min(5,now.getDate())))');
   h = h.replace('<label><span>Date du paiement</span><input id="datePay" type="date"></label>\n', '<label><span>Date du paiement</span><input id="datePay" type="date"></label>\n<p class="hint" id="dateWarn" role="status" hidden style="background:#fff6dc;color:#6b4e00;border-radius:10px;padding:8px 12px;margin:-4px 0 12px">La date du paiement est après la date de signature. Une quittance se remet une fois le loyer reçu : vérifiez les deux dates.</p>\n');
   h = h.replace("    $('sampleNote').hidden=!isSample;\n", "    $('sampleNote').hidden=!isSample;\n    if($('dateWarn'))$('dateWarn').hidden=!(S.datePay&&S.dateDoc&&S.datePay>S.dateDoc);\n");
+  // Hébergement Cloudflare Pages : compteur sur /api/compte, mentions légales de l'hébergeur
+  h = h.replace("var u='/.netlify/functions/compte?t='", "var u='/api/compte?t='");
+  h = h.replace("|\\.netlify\\.app$/.test(location.hostname)", "|\\.netlify\\.app$|\\.pages\\.dev$/.test(location.hostname)");
+  if (process.env.CF_PAGES) h = h.replace('<p>Netlify, Inc., 101 2nd Street, Suite 575, San Francisco, CA 94105, États-Unis. Téléphone : +1 415 691 1573. Contact : privacy@netlify.com.</p>', '<p>Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis. Téléphone : +1 (650) 319-8930. Contact : privacyquestions@cloudflare.com.</p>');
+  if (process.env.CF_PAGES) h = h.replace('Comme tout hébergeur, Netlify enregistre', 'Comme tout hébergeur, Cloudflare enregistre').replace('Ces données sont traitées par Netlify, situé aux États-Unis', 'Ces données sont traitées par Cloudflare, situé aux États-Unis');
   fs.writeFileSync(f, h);
 }
+if (fs.existsSync('robots.txt')) fs.writeFileSync('robots.txt', fs.readFileSync('robots.txt', 'utf8').replace('Disallow: /.netlify/\n', 'Disallow: /.netlify/\nDisallow: /api/\n'));
 console.log('finitions.mjs :', files.length, 'pages');

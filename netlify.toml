@@ -9,3 +9,8 @@
   from = "/favicon.ico"
   to = "/favicon.svg"
   status = 200
+
+[[redirects]]
+  from = "/api/compte"
+  to = "/.netlify/functions/compte"
+  status = 200
