@@ -7,3 +7,5 @@ Site statique (`index.html`), hébergé sur Cloudflare Pages (projet `proprio-se
 Statistiques anonymes (pages vues et PDF créés par outil, sans cookie ni adresse IP) : fonctions `functions/api/compte.js` et `functions/api/stats.js`, qui utilisent l'espace KV `proprio-serein-stats` lié sous le nom `STATS`. Le tableau de bord (`/api/stats?k=…`) demande la clé `STATS_KEY`, à définir dans les variables du projet Cloudflare Pages.
 
 L'ancienne configuration Netlify (`netlify.toml`, `netlify/functions/`) reste en place tant que le domaine n'a pas été basculé.
+
+Liste d'attente « Me prévenir » (sous la quittance) : les emails sont enregistrés par `netlify/functions/attente.mjs` (Netlify Blobs, magasin `attente`) ou `functions/api/attente.js` (Cloudflare, clés `attente:<email>` dans le KV `STATS`). La liste s'affiche en bas du tableau de bord des statistiques.

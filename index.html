@@ -153,6 +153,7 @@ a.tile em{background:#1d3aa6;color:#fff}
 .mailbox h3{margin:0 0 10px;font-size:17px}
 .mailbox .tools{margin-top:0}
 .mailbox .hint{margin:10px 0 6px}
+.wait .hint.small{font-size:13px;color:var(--soft)}.wait .hint.small a{color:inherit}
 .mailbox summary{cursor:pointer;font-size:14px;color:var(--soft)}
 .mailbox pre{white-space:pre-wrap;font:13px/1.5 "Public Sans",system-ui,sans-serif;background:#fff;color:#11182e;border-radius:10px;padding:12px;margin:8px 0 0}
 .letter .mention{font-weight:700;font-size:11px;letter-spacing:.03em;margin:14px 0 0}
@@ -252,6 +253,15 @@ a.tile em{background:#1d3aa6;color:#fff}
 </div>
 <p class="msg" id="msg"></p>
 <div class="mailbox" id="qMail"></div>
+<form class="mailbox wait" id="waitForm" novalidate>
+<h3>Bientôt : vos quittances envoyées toutes seules</h3>
+<p class="hint">Chaque mois, la quittance part automatiquement chez votre locataire. Laissez votre email pour être prévenu(e) du lancement.</p>
+<label><span>Votre email</span><input type="email" id="waitEmail" autocomplete="email" placeholder="vous@exemple.fr"></label>
+<p hidden><label>Ne pas remplir : <input id="waitHp" tabindex="-1" autocomplete="off"></label></p>
+<div class="tools"><button type="submit" class="btn main" id="waitBtn">Me prévenir</button></div>
+<p class="msg" id="waitMsg" role="status"></p>
+<p class="hint small">Votre email sert uniquement à vous prévenir du lancement. Pas de pub, pas de revente. Détails dans la <a href="#confidentialite">politique de confidentialité</a>.</p>
+</form>
 </aside>
 </div>
 </div></div>
@@ -271,7 +281,7 @@ a.tile em{background:#1d3aa6;color:#fff}
 <button type="button" id="rClN" aria-pressed="false">Il n'en parle pas</button>
 </div>
 <div class="row">
-<label><span>Loyer actuel hors charges (€)</span><input id="rLoyer" inputmode="decimal"></label>
+<label><span>Loyer actuel hors charges (€)</span><input id="rLoyer" inputmode="decimal" placeholder="Ex. : 650"></label>
 <label><span>Charges mensuelles (€)</span><input data-k="charges" inputmode="decimal"></label>
 </div>
 <div class="row">
@@ -792,7 +802,7 @@ a.tile em{background:#1d3aa6;color:#fff}
 <section id="confidentialite">
 <h1>Politique de confidentialité</h1>
 <h2>En bref</h2>
-<p>Proprio Serein n'a pas de compte utilisateur. Les informations que vous saisissez ne sont jamais envoyées sur nos serveurs : tout est calculé dans votre navigateur.</p>
+<p>Proprio Serein n'a pas de compte utilisateur. Les informations que vous saisissez dans les outils ne sont jamais envoyées sur nos serveurs : tout est calculé dans votre navigateur. Seule exception : l'email que vous laissez volontairement pour être prévenu(e) d'une nouveauté (voir « Liste d'attente » ci-dessous).</p>
 <h2>Ce qui est conservé, et où</h2>
 <p>Pour vous éviter de tout retaper, vos saisies (noms, adresses, montants, signature dessinée) sont enregistrées dans la mémoire de votre navigateur, sur votre appareil uniquement (stockage local). Elles ne nous sont jamais transmises. Vous pouvez les effacer à tout moment avec le bouton ci-dessous, ou en vidant les données du site dans les réglages de votre navigateur.</p>
 <p><button type="button" class="btn" id="wipeBtn">Effacer toutes mes données de cet appareil</button> <span class="msg" id="wipeMsg" style="display:inline"></span></p>
@@ -802,6 +812,8 @@ a.tile em{background:#1d3aa6;color:#fff}
 <p>Comme tout hébergeur, Netlify enregistre des données techniques de connexion (adresse IP, date, page demandée) pour faire fonctionner et sécuriser le service. Ces données sont traitées par Netlify, situé aux États-Unis, selon sa propre politique de confidentialité. Les polices de caractères (Bunny Fonts) et le module de création des PDF (cdnjs, de Cloudflare) sont chargés depuis ces services, qui reçoivent eux aussi l’adresse IP de votre appareil pour vous les transmettre.</p>
 <h2>Cookies</h2>
 <p>Le site n'utilise aucun cookie. Le stockage local décrit ci-dessus sert uniquement au fonctionnement des outils que vous utilisez.</p>
+<h2>Liste d'attente</h2>
+<p>Si vous laissez votre email dans le formulaire « Me prévenir », il est enregistré chez notre hébergeur. Il sert uniquement à vous informer du lancement de l'envoi automatique des quittances : il n'est ni vendu, ni utilisé pour de la publicité. Il est conservé jusqu'à ce lancement, et au plus 12 mois. Vous pouvez demander sa suppression à tout moment en répondant au message que vous recevrez.</p>
 <h2>Statistiques de fréquentation</h2>
 <p>Pour savoir quels outils sont utiles, le site compte, de façon anonyme, le nombre de pages vues et de PDF créés par outil et par jour. Rien d'autre n'est enregistré : ni ce que vous saisissez, ni votre adresse IP, ni aucun identifiant. Ce comptage n'utilise ni cookie ni autre traceur sur votre appareil.</p>
 <h2>Vos droits</h2>
@@ -1363,15 +1375,19 @@ var Q = (function(){
   var now=new Date(),iso=function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
   var sample={bNom:'Marie Lefèvre',bAdr:'8 avenue Foch\n69006 Lyon',lNom:'Karim Benali',lAdr:'12 rue des Lilas, appartement 3B\n69003 Lyon',mois:String(now.getMonth()),annee:String(now.getFullYear()),loyer:'650',charges:'50',recu:'',datePay:iso(new Date(now.getFullYear(),now.getMonth(),5)),lieu:'Lyon',dateDoc:iso(now),partiel:false,sig:''};
   var S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-  var isSample=!S;S=Object.assign({},sample,S||{});
+  var EX=['bNom','bAdr','lNom','lAdr','loyer','charges','lieu'];
+  var isSample=!S;S=Object.assign({},sample,S||{});if(isSample)EX.forEach(function(k){S[k]=''});
+  function demo(){return EX.every(function(k){return !S[k]})}
+  function V(){if(!demo())return S;var o=Object.assign({},S);EX.forEach(function(k){o[k]=sample[k]});return o}
   $('mois').innerHTML=Q.MOIS.map(function(m,i){return '<option value="'+i+'">'+m.charAt(0).toUpperCase()+m.slice(1)+'</option>'}).join('');
   ids.forEach(function(k){$(k).value=S[k]||''});
+  EX.forEach(function(k){$(k).placeholder='Ex. : '+sample[k].replace(/\n/g,', ')});
   var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
   var br=function(s){return esc(s).replace(/\n/g,'<br>')};
   function read(){ids.forEach(function(k){S[k]=$(k).value})}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
   function render(){
-    var M=Q.model(S);
+    var M=Q.model(V());
     $('totalOut').textContent=Q.eur(M.total);
     $('segFull').setAttribute('aria-pressed',!S.partiel);$('segPart').setAttribute('aria-pressed',!!S.partiel);$('partBox').hidden=!S.partiel;
     $('sampleNote').hidden=!isSample;
@@ -1386,7 +1402,7 @@ var Q = (function(){
       '<p class="foot">'+esc(M.foot)+'</p>';
     if(MAIL)setMail('qMail',{subject:M.titre+' – '+Q.MOIS[+S.mois]+' '+S.annee,body:'Bonjour,\n\nVeuillez trouver ci-joint '+(M.partiel?'le reçu de votre paiement partiel':'votre quittance de loyer')+' pour la période '+M.periode.replace('Période ','')+'.\n\nBien cordialement,\n'+(S.bNom||'')});
   }
-  function update(){read();isSample=false;save();render()}
+  function update(){read();isSample=demo();save();render()}
   ids.forEach(function(k){$(k).addEventListener('input',update);$(k).addEventListener('change',update)});
   $('f').addEventListener('submit',function(e){e.preventDefault()});
   function setHash(h){try{history.replaceState(null,'','#'+h)}catch(e){}}
@@ -1422,7 +1438,10 @@ var Q = (function(){
   $('dlBtn').addEventListener('click',function(){
     read();var M=Q.model(S);
     if(!window.jspdf){$('msg').textContent='Le module PDF n’a pas pu se charger. Rechargez la page.';return}
-    if(!S.bNom||!S.lNom||!Q.model(S).total){$('msg').textContent='Ajoutez au moins le nom du bailleur, du locataire et le loyer.';return}
+    var miss=[['bNom','votre nom'],['bAdr','votre adresse'],['lNom','le nom du locataire'],['lAdr','l\u2019adresse du logement'],['lieu','la ville (« Fait à »)']].filter(function(x){return !String(S[x[0]]||'').trim()}).map(function(x){return x[1]});
+    if(!Q.model(S).total)miss.push('le loyer');
+    if(miss.length){$('msg').textContent='Il manque : '+miss.join(', ')+'.';return}
+    if(S.datePay&&S.datePay>iso(new Date())){$('msg').textContent='La date du paiement est dans le futur : on ne peut pas donner quittance d\u2019un loyer pas encore reçu.';return}
     var doc=Q.pdf(window.jspdf.jsPDF,M,S.sig);
     if(dl){
       dl.save({filename:M.file,data:doc.output('blob')}).then(function(){$('msg').textContent='PDF enregistré : '+M.file}).catch(function(e){
@@ -1504,7 +1523,7 @@ var Q = (function(){
 
   // ---- Révision du loyer ----
   var nx=new Date(now.getFullYear(),now.getMonth()+1,1);
-  var RD={rLoyer:S.loyer||'650',rTri:'3',rDate:iso(nx),rZone:'m',rDpe:'D',rClause:true,rDateL:iso(now)};
+  var RD={rLoyer:S.loyer||'',rTri:'3',rDate:iso(nx),rZone:'m',rDpe:'?',rClause:true,rDateL:iso(now)};
   Object.keys(RD).forEach(function(k){if(S[k]===undefined||S[k]==='')S[k]=RD[k]});
   ['rLoyer','rTri','rDate','rZone','rDpe','rDateL'].forEach(function(k){$(k).value=S[k];
     var f=function(){S[k]=$(k).value;save();renderRev()};$(k).addEventListener('input',f);$(k).addEventListener('change',f)});
@@ -1528,7 +1547,7 @@ var Q = (function(){
       '<p class="det">Hausse de '+r.pct.toFixed(2).replace('.',',')+' % : indice du '+esc(r.idxN.lib)+' ('+r.idxN.v.toFixed(2).replace('.',',')+') comparé à celui du '+esc(r.idxO.lib)+' ('+r.idxO.v.toFixed(2).replace('.',',')+').</p>'+
       (r.retard?'<p class="warn">La date de révision est passée : la hausse s’applique à partir de la date de votre lettre, sans rattrapage des mois écoulés. Envoyez-la vite.</p>':'')+
       (r.dpeInconnu?'<p class="warn">Vérifiez votre DPE : si le logement est classé F ou G, aucune hausse n’est permise.</p>':'');
-    var L=Q.lettreRevision(S,R,r);
+    var L=Q.lettreRevision(V(),R,r);
     $('rPaper').innerHTML=letterHTML(L);
     setMail('rMail',{subject:'Révision annuelle du loyer',body:'Bonjour,\n\nComme le prévoit votre bail, votre loyer est révisé une fois par an selon l\u2019indice de référence des loyers publié par l\u2019Insee.\n\nÀ compter du '+Q.dLong(r.effet)+', le loyer hors charges passe de '+Q.eur(r.loyer)+' à '+Q.eur(r.nouveau)+' (+'+Q.eur(r.delta)+' par mois). Vous trouverez le détail du calcul dans le courrier joint.\n\nBien cordialement,\n'+(S.bNom||'')});
   }
@@ -1569,7 +1588,7 @@ var Q = (function(){
     if(niv==='3'&&!S.gNom)w+='<p class="warn">Indiquez le nom et l\u2019adresse du garant.</p>';
     $('kRes').className='result';
     $('kRes').innerHTML='<small>Somme à réclamer</small><div class="big">'+esc(Q.eur(r.dette))+'</div><p class="det">'+esc(r.pp.txt.charAt(0).toUpperCase()+r.pp.txt.slice(1))+' · '+r.n+' mois</p>'+w;
-    var L=Q.lettreRelance(S,K,r);$('kPaper').innerHTML=letterHTML(L);
+    var L=Q.lettreRelance(V(),K,r);$('kPaper').innerHTML=letterHTML(L);
     var mb={'1':{subject:'Rappel : loyer non réglé',body:plain(L)},
       '2':{subject:'Mise en demeure de payer – copie',body:'Bonjour,\n\nVous trouverez ci-joint la copie de la mise en demeure qui vous est adressée ce jour par lettre recommandée avec accusé de réception, concernant un impayé de '+Q.eur(r.dette)+'.\n\nCordialement,\n'+(S.bNom||''),note:'Le recommandé reste obligatoire : l\u2019email n\u2019est qu\u2019une copie.'},
       '3':{subject:'Impayés de loyer de '+(S.lNom||'votre proche'),body:plain(L)}}[niv];
@@ -1603,7 +1622,7 @@ var Q = (function(){
   $('aJour').checked=!!S.aJour;$('aJour').addEventListener('change',function(){S.aJour=$('aJour').checked;save();renderAtt()});
   function Ast(){return {type:S.aType,entree:S.aEntree,aJour:S.aJour,date:S.aDate}}
   function renderAtt(){
-    var T=Q.attestation(S,Ast());
+    var T=Q.attestation(V(),Ast());
     $('aPaper').innerHTML='<h2>'+esc(T.titre)+'</h2><div style="height:18px"></div>'+T.paras.map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+
       '<div class="fin"><div></div><div><p class="fait">'+esc(T.fait)+'</p>'+(S.sig?'<img class="sigimg" alt="Signature" src="'+S.sig+'">':'')+'<p>'+esc(T.nom)+'</p></div></div><p class="foot">'+esc(T.foot)+'</p>';
     setMail('aMail',{subject:'Attestation de loyer',body:'Bonjour,\n\nVeuillez trouver ci-joint l\u2019attestation de loyer que vous m\u2019avez demandée.\n\nBien cordialement,\n'+(S.bNom||'')});
@@ -1641,7 +1660,7 @@ var Q = (function(){
     $('dRes').innerHTML='<small>À rendre au locataire</small><div class="big">'+esc(Q.eur(r.aRendre))+'</div>'+
       (r.lim?'<span class="plus" style="background:#eef1fb;color:#1d3aa6">Au plus tard le '+esc(Q.dLong(r.lim))+'</span>':'')+
       '<p class="det">Dépôt '+esc(Q.eur(r.verse))+(r.totRet?' · retenues '+esc(Q.eur(r.totRet)):'')+(r.prov?' · provision copropriété '+esc(Q.eur(r.prov)):'')+'</p>'+w;
-    var L=Q.lettreDepot(S,D,r);$('dPaper').innerHTML=letterHTML(L);
+    var L=Q.lettreDepot(V(),D,r);$('dPaper').innerHTML=letterHTML(L);
     setMail('dMail',{subject:'Restitution de votre dépôt de garantie',body:plain(L)});
   }
   $('dDl').addEventListener('click',function(){
@@ -1677,7 +1696,7 @@ var Q = (function(){
     $('cRes').innerHTML='<small>'+(r.solde>=0?'Le locataire vous doit':'Vous devez rembourser au locataire')+'</small><div class="big">'+esc(Q.eur(Math.abs(r.solde)))+'</div>'+
       '<p class="det">Charges réelles '+esc(Q.eur(r.reel))+' − provisions versées '+esc(Q.eur(r.prov))+(r.nouvelle?' · provision conseillée : '+esc(Q.eur(r.nouvelle))+' par mois':'')+'</p>'+
       '<p class="det">Envoyez ce décompte au moins un mois avant de régulariser, soit avec le loyer de '+esc(r.regMois)+'.</p>'+w;
-    var L=Q.lettreCharges(S,C,r);$('cPaper').innerHTML=letterHTML(L);
+    var L=Q.lettreCharges(V(),C,r);$('cPaper').innerHTML=letterHTML(L);
     setMail('cMail',{subject:'Régularisation des charges '+r.y,body:plain(L)});
   }
   $('cDl').addEventListener('click',function(){
@@ -1761,7 +1780,7 @@ var Q = (function(){
     $('eRes').className='result';
     $('eRes').innerHTML='<small>'+(out?'État des lieux de sortie':'État des lieux d\u2019entrée')+'</small><div class="big">'+done+' / '+n+'</div><p class="det">éléments vérifiés dans '+(E.rooms||[]).length+' pièces'+(bad?' · '+bad+' usé(s) ou en mauvais état':'')+'</p>'+
       (done<n?'<p class="warn">Il reste '+(n-done)+' élément(s) sans état.'+(out?'':' Sans description, un élément est présumé reçu en bon état : c\u2019est une source fréquente de litiges à la sortie.')+'</p>':'');
-    $('ePaper').innerHTML=blocksHTML(Q.edlDoc(S,E,out?S.eSnap:null));
+    $('ePaper').innerHTML=blocksHTML(Q.edlDoc(V(),E,out?S.eSnap:null));
     setMail('eMail',{subject:'État des lieux '+(out?'de sortie':'d\u2019entrée'),body:'Bonjour,\n\nVeuillez trouver ci-joint l\u2019état des lieux '+(out?'de sortie':'d\u2019entrée')+' établi ensemble le '+Q.dLong(E.date)+'.\n\nBien cordialement,\n'+(S.bNom||'')});
   }
   document.addEventListener('click',function(e){if(e.target&&e.target.id==='eFromSnap'&&S.eSnap){
@@ -1804,7 +1823,7 @@ var Q = (function(){
       '<p class="det"><b>À joindre au bail :</b></p><ul class="annex">'+Q.bailAnnexes(S,B).map(function(a){return '<li>'+esc(a)+'</li>'}).join('')+'</ul>'+
       '<p class="det">La notice d\u2019information officielle se télécharge gratuitement sur service-public.fr.</p>';
     $('blDl').disabled=!ok;$('blDl').style.opacity=ok?'':'.5';
-    $('blPaper').innerHTML=blocksHTML(Q.bailDoc(S,B));
+    $('blPaper').innerHTML=blocksHTML(Q.bailDoc(V(),B));
     setMail('blMail',{subject:'Votre contrat de location',body:'Bonjour,\n\nVeuillez trouver ci-joint le projet de contrat de location du logement situé '+(S.lAdr||'').replace(/\n/g,', ')+', ainsi que ses annexes. Prenez le temps de le relire avant la signature.\n\nBien cordialement,\n'+(S.bNom||'')});
   }
   $('blDl').addEventListener('click',function(){
@@ -1884,6 +1903,22 @@ var Q = (function(){
   window.addEventListener('hashchange',route);
   render();route();
 }
+</script>
+<script>
+/* Liste d'attente « Me prévenir » : envoie l'email à /api/attente */
+(function(){
+  var $=function(id){return document.getElementById(id)},f=$('waitForm');if(!f)return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();if($('waitHp').value)return;
+    var em=$('waitEmail').value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$('waitMsg').textContent='Vérifiez votre adresse email.';return}
+    $('waitBtn').disabled=true;$('waitMsg').textContent='Envoi…';
+    fetch('/api/attente',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,outil:(location.hash||'#quittance').slice(1)})})
+      .then(function(r){if(!r.ok)throw 0;$('waitMsg').textContent='C\u2019est noté ! Vous serez prévenu(e) dès le lancement.';f.reset()})
+      .catch(function(){$('waitMsg').textContent='L\u2019envoi n\u2019a pas marché. Réessayez dans un instant.'})
+      .then(function(){$('waitBtn').disabled=false});
+  });
+})();
 </script>
 </body>
 </html>

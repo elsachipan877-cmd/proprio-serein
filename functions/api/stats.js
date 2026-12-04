@@ -4,7 +4,10 @@ export async function onRequest({ request, env }) {
   const k = new URL(request.url).searchParams.get('k');
   if (!env.STATS || !env.STATS_KEY || k !== env.STATS_KEY) return new Response('Accès refusé', { status: 403 });
   const { keys } = await env.STATS.list();
-  const jours = keys.map(b => b.name).sort().reverse().slice(0, 60);
+  const jours = keys.map(b => b.name).filter(n => !n.startsWith('attente:')).sort().reverse().slice(0, 60);
+  const inscrits = [];
+  for (const b of (await env.STATS.list({ prefix: 'attente:' })).keys) { const v = (await env.STATS.get(b.name, { type: 'json' })) || {}; inscrits.push([b.name.slice(8), v.jour || '']); }
+  inscrits.sort((a, b) => b[1].localeCompare(a[1]));
   const rows = [], tot = { page: {}, pdf: {} };
   for (const j of jours) {
     const d = (await env.STATS.get(j, { type: 'json' })) || { page: {}, pdf: {} };
@@ -19,6 +22,7 @@ export async function onRequest({ request, env }) {
 <h2>Par outil</h2><table border="1" cellpadding="6" style="border-collapse:collapse"><tr><th>Outil</th><th>Pages vues</th><th>PDF créés</th></tr>
 ${outils.map(o => `<tr><td>${esc(o)}</td><td>${tot.page[o] || 0}</td><td>${tot.pdf[o] || 0}</td></tr>`).join('')}</table>
 <h2>Par jour</h2><table border="1" cellpadding="6" style="border-collapse:collapse"><tr><th>Jour</th><th>Pages vues</th><th>PDF créés</th></tr>${rows.join('')}</table>
+<h2>Liste d'attente : ${inscrits.length} inscrit(s)</h2><table border="1" cellpadding="6" style="border-collapse:collapse"><tr><th>Email</th><th>Inscrit le</th></tr>${inscrits.map(i => `<tr><td>${esc(i[0])}</td><td>${esc(i[1])}</td></tr>`).join('')}</table>
 <p style="color:#555">Un « PDF créé » = quelqu'un a vraiment utilisé l'outil. C'est le meilleur signal.</p></body>`;
   return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
 }
