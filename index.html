@@ -154,6 +154,7 @@ a.tile em{background:#1d3aa6;color:#fff}
 .mailbox .tools{margin-top:0}
 .mailbox .hint{margin:10px 0 6px}
 .wait .hint.small{font-size:13px;color:var(--soft)}.wait .hint.small a{color:inherit}
+.duo{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}.duo .mailbox{margin-top:0}.mailbox textarea{width:100%}.sharerow{text-align:center;margin:24px 0 0}
 .mailbox summary{cursor:pointer;font-size:14px;color:var(--soft)}
 .mailbox pre{white-space:pre-wrap;font:13px/1.5 "Public Sans",system-ui,sans-serif;background:#fff;color:#11182e;border-radius:10px;padding:12px;margin:8px 0 0}
 .letter .mention{font-weight:700;font-size:11px;letter-spacing:.03em;margin:14px 0 0}
@@ -189,6 +190,31 @@ a.tile em{background:#1d3aa6;color:#fff}
 <h2>Louer son appartement, étape par étape</h2>
 <p class="lead">Les étapes d'une location à l'année, dans l'ordre. Chaque étape vous mène au bon outil.</p>
 <ol class="road" id="road"></ol>
+</div></section>
+
+<section class="band" id="bientot"><div class="wrap">
+<div class="duo">
+<form class="mailbox wait js-wait" novalidate>
+<h3>Bientôt : vos quittances envoyées toutes seules</h3>
+<p class="hint">Chaque mois, la quittance part automatiquement chez votre locataire. Laissez votre email pour être prévenu(e) du lancement.</p>
+<label><span>Votre email</span><input type="email" class="w-email" autocomplete="email" placeholder="vous@exemple.fr"></label>
+<p hidden><label>Ne pas remplir : <input class="w-hp" tabindex="-1" autocomplete="off"></label></p>
+<div class="tools"><button type="submit" class="btn main w-btn">Me prévenir</button></div>
+<p class="msg w-msg" role="status"></p>
+<p class="hint small">Votre email sert uniquement à vous prévenir du lancement. Pas de pub, pas de revente. Détails dans la <a href="#confidentialite">politique de confidentialité</a>.</p>
+</form>
+<form class="mailbox wait js-sugg" novalidate>
+<h3>Il vous manque un document&nbsp;?</h3>
+<p class="hint">Dites-nous quel document ou quel outil vous aiderait. On lit toutes les suggestions.</p>
+<label><span>Votre idée</span><textarea class="s-text" maxlength="600" rows="3" placeholder="Ex. : un modèle de congé pour vendre le logement"></textarea></label>
+<label><span>Votre email (facultatif, pour qu'on vous réponde)</span><input type="email" class="s-email" autocomplete="email" placeholder="vous@exemple.fr"></label>
+<p hidden><label>Ne pas remplir : <input class="s-hp" tabindex="-1" autocomplete="off"></label></p>
+<div class="tools"><button type="submit" class="btn main s-btn">Envoyer</button></div>
+<p class="msg s-msg" role="status"></p>
+</form>
+</div>
+<p class="sharerow"><button type="button" class="btn" id="shareBtn">Partager Proprio Serein à un propriétaire</button></p>
+<p class="msg" id="shareMsg" role="status"></p>
 </div></section>
 </main>
 
@@ -253,13 +279,13 @@ a.tile em{background:#1d3aa6;color:#fff}
 </div>
 <p class="msg" id="msg"></p>
 <div class="mailbox" id="qMail"></div>
-<form class="mailbox wait" id="waitForm" novalidate>
+<form class="mailbox wait js-wait" novalidate>
 <h3>Bientôt : vos quittances envoyées toutes seules</h3>
 <p class="hint">Chaque mois, la quittance part automatiquement chez votre locataire. Laissez votre email pour être prévenu(e) du lancement.</p>
-<label><span>Votre email</span><input type="email" id="waitEmail" autocomplete="email" placeholder="vous@exemple.fr"></label>
-<p hidden><label>Ne pas remplir : <input id="waitHp" tabindex="-1" autocomplete="off"></label></p>
-<div class="tools"><button type="submit" class="btn main" id="waitBtn">Me prévenir</button></div>
-<p class="msg" id="waitMsg" role="status"></p>
+<label><span>Votre email</span><input type="email" class="w-email" autocomplete="email" placeholder="vous@exemple.fr"></label>
+<p hidden><label>Ne pas remplir : <input class="w-hp" tabindex="-1" autocomplete="off"></label></p>
+<div class="tools"><button type="submit" class="btn main w-btn">Me prévenir</button></div>
+<p class="msg w-msg" role="status"></p>
 <p class="hint small">Votre email sert uniquement à vous prévenir du lancement. Pas de pub, pas de revente. Détails dans la <a href="#confidentialite">politique de confidentialité</a>.</p>
 </form>
 </aside>
@@ -814,6 +840,8 @@ a.tile em{background:#1d3aa6;color:#fff}
 <p>Le site n'utilise aucun cookie. Le stockage local décrit ci-dessus sert uniquement au fonctionnement des outils que vous utilisez.</p>
 <h2>Liste d'attente</h2>
 <p>Si vous laissez votre email dans le formulaire « Me prévenir », il est enregistré chez notre hébergeur. Il sert uniquement à vous informer du lancement de l'envoi automatique des quittances : il n'est ni vendu, ni utilisé pour de la publicité. Il est conservé jusqu'à ce lancement, et au plus 12 mois. Vous pouvez demander sa suppression à tout moment en répondant au message que vous recevrez.</p>
+<h2>Suggestions</h2>
+<p>Si vous nous envoyez une suggestion, son texte (et votre email, seulement si vous le donnez) est enregistré chez notre hébergeur pour que nous puissions la lire et, si vous le souhaitez, vous répondre. N'y mettez pas d'informations personnelles sur vos locataires. Les suggestions sont conservées au plus 12 mois.</p>
 <h2>Statistiques de fréquentation</h2>
 <p>Pour savoir quels outils sont utiles, le site compte, de façon anonyme, le nombre de pages vues et de PDF créés par outil et par jour. Rien d'autre n'est enregistré : ni ce que vous saisissez, ni votre adresse IP, ni aucun identifiant. Ce comptage n'utilise ni cookie ni autre traceur sur votre appareil.</p>
 <h2>Vos droits</h2>
@@ -829,7 +857,7 @@ a.tile em{background:#1d3aa6;color:#fff}
 <p class="flinks"><a href="#mentions">Mentions légales</a> · <a href="#confidentialite">Confidentialité</a></p>
 </div></footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="/irl.js"></script>
 <script>document.addEventListener("DOMContentLoaded",function(){var e=document.getElementById("irlMaj");if(e&&window.IRL_DATA)e.textContent="Indices Insee à jour : "+window.IRL_DATA.maj})</script>
 <script id="core">
@@ -1905,18 +1933,43 @@ var Q = (function(){
 }
 </script>
 <script>
-/* Liste d'attente « Me prévenir » : envoie l'email à /api/attente */
+/* Liste d'attente « Me prévenir » (/api/attente), suggestions (/api/suggestion) et bouton Partager */
 (function(){
-  var $=function(id){return document.getElementById(id)},f=$('waitForm');if(!f)return;
-  f.addEventListener('submit',function(e){
-    e.preventDefault();if($('waitHp').value)return;
-    var em=$('waitEmail').value.trim();
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$('waitMsg').textContent='Vérifiez votre adresse email.';return}
-    $('waitBtn').disabled=true;$('waitMsg').textContent='Envoi…';
-    fetch('/api/attente',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,outil:(location.hash||'#quittance').slice(1)})})
-      .then(function(r){if(!r.ok)throw 0;$('waitMsg').textContent='C\u2019est noté ! Vous serez prévenu(e) dès le lancement.';f.reset()})
-      .catch(function(){$('waitMsg').textContent='L\u2019envoi n\u2019a pas marché. Réessayez dans un instant.'})
-      .then(function(){$('waitBtn').disabled=false});
+  var EM=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+  function post(url,data){return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){if(!r.ok)throw 0})}
+  [].forEach.call(document.querySelectorAll('.js-wait'),function(f){
+    var q=function(c){return f.querySelector(c)};
+    f.addEventListener('submit',function(e){
+      e.preventDefault();if(q('.w-hp').value)return;
+      var em=q('.w-email').value.trim(),m=q('.w-msg'),b=q('.w-btn');
+      if(!EM.test(em)){m.textContent='Vérifiez votre adresse email.';return}
+      b.disabled=true;m.textContent='Envoi…';
+      post('/api/attente',{email:em,outil:(location.hash||'#accueil').slice(1)})
+        .then(function(){m.textContent='C\u2019est noté ! Vous serez prévenu(e) dès le lancement.';f.reset()})
+        .catch(function(){m.textContent='L\u2019envoi n\u2019a pas marché. Réessayez dans un instant.'})
+        .then(function(){b.disabled=false});
+    });
+  });
+  [].forEach.call(document.querySelectorAll('.js-sugg'),function(f){
+    var q=function(c){return f.querySelector(c)};
+    f.addEventListener('submit',function(e){
+      e.preventDefault();if(q('.s-hp').value)return;
+      var tx=q('.s-text').value.trim(),em=q('.s-email').value.trim(),m=q('.s-msg'),b=q('.s-btn');
+      if(tx.length<3){m.textContent='Écrivez votre idée en quelques mots.';return}
+      if(em&&!EM.test(em)){m.textContent='Vérifiez votre adresse email (ou laissez la case vide).';return}
+      b.disabled=true;m.textContent='Envoi…';
+      post('/api/suggestion',{texte:tx,email:em})
+        .then(function(){m.textContent='Merci ! On a bien reçu votre idée.';f.reset()})
+        .catch(function(){m.textContent='L\u2019envoi n\u2019a pas marché. Réessayez dans un instant.'})
+        .then(function(){b.disabled=false});
+    });
+  });
+  var sb=document.getElementById('shareBtn');
+  if(sb)sb.addEventListener('click',function(){
+    var d={title:'Proprio Serein',text:'Les documents du propriétaire (quittance, révision du loyer, bail…), gratuits et sans inscription :',url:'https://proprioserein.fr/'},m=document.getElementById('shareMsg');
+    if(navigator.share){navigator.share(d).catch(function(){});return}
+    var t=d.text+' '+d.url;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){m.textContent='Lien copié ! Collez-le dans un message.'}).catch(function(){m.textContent='Copiez ce lien : '+d.url});
   });
 })();
 </script>

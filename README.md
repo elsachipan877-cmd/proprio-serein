@@ -9,3 +9,5 @@ Statistiques anonymes (pages vues et PDF créés par outil, sans cookie ni adres
 L'ancienne configuration Netlify (`netlify.toml`, `netlify/functions/`) reste en place tant que le domaine n'a pas été basculé.
 
 Liste d'attente « Me prévenir » (sous la quittance) : les emails sont enregistrés par `netlify/functions/attente.mjs` (Netlify Blobs, magasin `attente`) ou `functions/api/attente.js` (Cloudflare, clés `attente:<email>` dans le KV `STATS`). La liste s'affiche en bas du tableau de bord des statistiques.
+
+Accueil : formulaire « Me prévenir », suggestions « Il vous manque un document ? » (`functions/api/suggestion.js`, clés `suggestion:` dans le KV `STATS`, visibles dans le tableau de bord) et bouton Partager. Le module PDF (jsPDF) est chargé en `defer` pour afficher la page plus vite sur mobile.
